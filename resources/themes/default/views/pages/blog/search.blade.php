@@ -1,7 +1,7 @@
 @extends($fcTheme->layout('app'))
 
 @php
-    $pageTitle = ($query ? 'Search: '.$query : 'Search').' — '.config('app.name');
+    $pageTitle = ($query ? 'Search: '.$query : 'Search').' - '.config('app.name');
     $pageDescription = $query !== ''
         ? ($posts->total() === 1
             ? '1 article matched your search for “'.$query.'”.'

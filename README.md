@@ -1,12 +1,23 @@
 # Filament Content
 
-A modular, extensible content management plugin for the Filament ecosystem.
+A modular content management plugin for [Filament](https://filamentphp.com) and Laravel. Manage blog posts, categories, tags, and more from your admin panel, with an optional public frontend, SEO tools, and a headless API.
 
-## Status
+## Features
 
-Early development. This package provides the foundational architecture; features from the proposal are being implemented incrementally.
+- **Blog posts** - rich text or block-based editor, excerpts, featured images, scheduling, password protection, and revisions
+- **Taxonomies** - categories (hierarchical) and tags out of the box
+- **Public frontend** - ready-made blog theme with index, single post, search, and taxonomy archives
+- **SEO** - per-post meta tags, Open Graph, JSON-LD structured data, and sitemap
+- **Modular** - enable only what you need: comments, newsletter, analytics, API, localization, AI, search, and media
+- **Customizable** - publish and override themes, register your own content types and taxonomies
 
-## Installation
+## Requirements
+
+- PHP 8.3+
+- Laravel 11, 12, or 13
+- Filament 4
+
+## Quick start
 
 ```bash
 composer require xentixar/filament-content
@@ -17,6 +28,7 @@ php artisan migrate
 Register the plugin in your Filament panel provider:
 
 ```php
+use Filament\Panel;
 use Xentixar\FilamentContent\FilamentContentPlugin;
 
 public function panel(Panel $panel): Panel
@@ -28,71 +40,43 @@ public function panel(Panel $panel): Panel
 }
 ```
 
-## Architecture
+Visit your Filament admin panel. Content resources appear under the **Filament Content** navigation group (default URL prefix: `/admin/content/blog-posts`).
 
-```
-src/
-├── Contracts/          # Extension points (ContentType, Taxonomy, Module, Theme, drivers)
-├── ContentTypes/       # Content type registry and base classes
-├── Taxonomies/         # Taxonomy registry
-├── Modules/            # Optional feature modules (frontend, seo, api, etc.)
-├── Models/             # ContentEntry, Term, ContentRevision
-├── Enums/              # PublicationStatus
-└── FilamentContentPlugin.php
-```
+With the frontend module enabled (default), your blog is available at `/blog` (configurable).
 
-### Modules
+## Documentation
 
-Enable or disable optional features in `config/filament-content.php`:
+Full user documentation lives in the [`docs/`](docs/) directory:
 
-| Module | Default | Description |
-|--------|---------|-------------|
-| `frontend` | on | Production-ready public frontend |
+| Guide | Description |
+|-------|-------------|
+| [Installation](docs/installation.md) | Setup, migrations, storage, and first steps |
+| [Configuration](docs/configuration.md) | Environment variables and config reference |
+| [Admin panel](docs/admin-panel.md) | Navigation, resources, and admin workflow |
+| [Managing content](docs/managing-content.md) | Posts, statuses, authors, SEO, passwords, and revisions |
+| [Frontend & themes](docs/frontend-and-themes.md) | Public routes, theme publishing, and customization |
+| [Modules](docs/modules.md) | Optional features: search, API, comments, newsletter, and more |
+| [API](docs/api.md) | Headless content API |
+| [Customization](docs/customization.md) | Custom content types, taxonomies, blocks, and themes |
+
+## Default modules
+
+| Module | Default | What it does |
+|--------|---------|--------------|
+| `frontend` | on | Public blog routes and pages |
 | `themes` | on | Theme system for layouts and components |
-| `block_builder` | on | Block-based page builder |
-| `seo` | on | Meta tags, sitemap, structured data |
-| `search` | off | Pluggable search drivers |
-| `media` | off | Media library integration |
-| `api` | off | REST API / headless mode |
+| `block_builder` | on | Block-based page builder (when editor driver is `block`) |
+| `seo` | on | Meta tags, structured data, sitemap |
+| `search` | off | Site search (database driver by default) |
+| `media` | off | Featured image uploads |
+| `api` | off | REST API for headless use |
 | `localization` | off | Multilingual content |
-| `comments` | off | Comment system |
-| `analytics` | off | Analytics integration |
-| `ai` | off | AI-assisted content tools |
+| `comments` | off | Visitor comments with moderation |
+| `newsletter` | off | Email subscription form and subscriber management |
+| `analytics` | off | Page view tracking |
+| `ai` | off | AI-assisted excerpt and SEO description generation |
 
-### Content Types
-
-Register custom content types in config or at runtime:
-
-```php
-use Xentixar\FilamentContent\Facades\FilamentContent;
-
-FilamentContent::contentTypes()->register(BlogPost::class);
-```
-
-A built-in `BlogPost` content type is registered by default. It provides:
-
-- Filament admin resource at `/admin/blog-posts`
-- Fields: title, slug, status, scheduling, excerpt, rich text body
-- SEO section (when the `seo` module is enabled)
-- Automatic `content_type` and `author_id` on create
-
-Each content type implements `ContentType` and defines its own Filament form schema and table.
-
-### Taxonomies
-
-Flexible taxonomies (categories, tags, series, etc.) are registered similarly:
-
-```php
-FilamentContent::taxonomies()->register(Category::class);
-```
-
-## Development
-
-This package is developed alongside the `core` test application via Composer path repository.
-
-```bash
-cd filament-content && composer install && vendor/bin/phpunit
-```
+Enable modules in `config/filament-content.php` or via environment variables. See [Modules](docs/modules.md) for details.
 
 ## License
 
