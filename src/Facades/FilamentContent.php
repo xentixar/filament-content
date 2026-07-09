@@ -9,6 +9,7 @@ use Xentixar\FilamentContent\FilamentContentManager;
  * @method static \Xentixar\FilamentContent\Modules\ModuleManager modules()
  * @method static \Xentixar\FilamentContent\ContentTypes\ContentTypeRegistry contentTypes()
  * @method static \Xentixar\FilamentContent\Taxonomies\TaxonomyRegistry taxonomies()
+ * @method static \Xentixar\FilamentContent\Themes\ThemeRegistry themes()
  * @method static mixed config(string $key, mixed $default = null)
  *
  * @see \Xentixar\FilamentContent\FilamentContentManager

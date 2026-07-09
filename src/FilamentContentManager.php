@@ -5,6 +5,7 @@ namespace Xentixar\FilamentContent;
 use Xentixar\FilamentContent\ContentTypes\ContentTypeRegistry;
 use Xentixar\FilamentContent\Modules\ModuleManager;
 use Xentixar\FilamentContent\Taxonomies\TaxonomyRegistry;
+use Xentixar\FilamentContent\Themes\ThemeRegistry;
 
 class FilamentContentManager
 {
@@ -12,6 +13,7 @@ class FilamentContentManager
         protected ModuleManager $modules,
         protected ContentTypeRegistry $contentTypes,
         protected TaxonomyRegistry $taxonomies,
+        protected ThemeRegistry $themes,
     ) {}
 
     public function modules(): ModuleManager
@@ -27,6 +29,11 @@ class FilamentContentManager
     public function taxonomies(): TaxonomyRegistry
     {
         return $this->taxonomies;
+    }
+
+    public function themes(): ThemeRegistry
+    {
+        return $this->themes;
     }
 
     public function config(string $key, mixed $default = null): mixed

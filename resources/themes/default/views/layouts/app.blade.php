@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@yield('title', config('app.name'))</title>
+    @stack('meta')
+    <style>
+        :root {
+            color-scheme: light dark;
+            --text: #111827;
+            --muted: #6b7280;
+            --border: #e5e7eb;
+            --surface: #ffffff;
+            --accent: #2563eb;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --text: #f9fafb;
+                --muted: #9ca3af;
+                --border: #374151;
+                --surface: #111827;
+                --accent: #60a5fa;
+            }
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: ui-sans-serif, system-ui, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background: var(--surface);
+        }
+
+        a { color: var(--accent); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+
+        .container {
+            width: min(100% - 2rem, 48rem);
+            margin-inline: auto;
+            padding-block: 2rem;
+        }
+
+        .site-header {
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+        }
+
+        .site-title {
+            margin: 0;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .site-title a { color: inherit; text-decoration: none; }
+
+        .muted { color: var(--muted); }
+
+        .post-list { list-style: none; padding: 0; margin: 0; }
+
+        .post-list li {
+            padding-block: 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .post-list h2 {
+            margin: 0 0 0.5rem;
+            font-size: 1.25rem;
+        }
+
+        .post-meta {
+            font-size: 0.875rem;
+            color: var(--muted);
+            margin-bottom: 0.75rem;
+        }
+
+        .post-body :first-child { margin-top: 0; }
+        .post-body :last-child { margin-bottom: 0; }
+
+        .badge {
+            display: inline-block;
+            font-size: 0.75rem;
+            padding: 0.125rem 0.5rem;
+            border-radius: 9999px;
+            border: 1px solid var(--border);
+            margin-right: 0.25rem;
+        }
+
+        .pagination {
+            display: flex;
+            gap: 0.5rem;
+            list-style: none;
+            padding: 0;
+            margin-top: 2rem;
+        }
+    </style>
+    @stack('styles')
+</head>
+<body>
+    <div class="container">
+        <header class="site-header">
+            <h1 class="site-title">
+                <a href="{{ route('filament-content.blog.index') }}">{{ config('app.name') }}</a>
+            </h1>
+        </header>
+
+        <main>
+            @yield('content')
+        </main>
+    </div>
+</body>
+</html>

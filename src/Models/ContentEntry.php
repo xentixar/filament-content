@@ -88,6 +88,26 @@ class ContentEntry extends Model
         return filled($this->password);
     }
 
+    public function getRouteKeyName(): string
+    {
+        return 'slug';
+    }
+
+    public function url(): string
+    {
+        return route('filament-content.blog.show', $this->slug);
+    }
+
+    public function excerpt(): ?string
+    {
+        return $this->data['excerpt'] ?? null;
+    }
+
+    public function body(): ?string
+    {
+        return $this->data['body'] ?? null;
+    }
+
     /** @return array<int> */
     public function termIdsForTaxonomy(string $taxonomy): array
     {

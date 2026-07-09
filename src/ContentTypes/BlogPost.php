@@ -46,7 +46,7 @@ class BlogPost extends BaseContentType
                 ->columnSpanFull(),
             RichEditor::make('body')
                 ->columnSpanFull()
-                ->extraInputAttributes(['style' => 'min-height: 20rem']),
+                ->extraInputAttributes(['style' => 'min-height: 20rem;max-height: 50rem;overflow-y: auto;']),
         ];
     }
 

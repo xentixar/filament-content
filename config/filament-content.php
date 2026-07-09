@@ -64,13 +64,26 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Themes
+    |--------------------------------------------------------------------------
+    |
+    | Register theme classes. Each class must implement
+    | Xentixar\FilamentContent\Contracts\Theme.
+    |
+    */
+
+    'themes' => [
+        Xentixar\FilamentContent\Themes\DefaultTheme::class,
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | Frontend
     |--------------------------------------------------------------------------
     */
 
     'frontend' => [
-        'enabled' => env('FILAMENT_CONTENT_FRONTEND', true),
-        'route_prefix' => env('FILAMENT_CONTENT_ROUTE_PREFIX', ''),
+        'route_prefix' => env('FILAMENT_CONTENT_ROUTE_PREFIX', 'blog'),
         'middleware' => ['web'],
     ],
 

@@ -8,6 +8,8 @@ interface Theme
 
     public function layout(string $name): string;
 
+    public function page(string $name): string;
+
     public function component(string $name): string;
 
     public function assets(): array;

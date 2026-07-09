@@ -2,6 +2,8 @@
 
 namespace Xentixar\FilamentContent\Modules\Modules;
 
+use Illuminate\Support\Facades\Route;
+use Xentixar\FilamentContent\Http\Controllers\BlogPostController;
 use Xentixar\FilamentContent\Modules\BaseModule;
 
 class FrontendModule extends BaseModule
@@ -9,5 +11,18 @@ class FrontendModule extends BaseModule
     public static function name(): string
     {
         return 'frontend';
+    }
+
+    public function boot(): void
+    {
+        Route::middleware(config('filament-content.frontend.middleware', ['web']))
+            ->prefix(config('filament-content.frontend.route_prefix', 'blog'))
+            ->name('filament-content.')
+            ->group(function (): void {
+                Route::get('/', [BlogPostController::class, 'index'])->name('blog.index');
+                Route::get('/{slug}', [BlogPostController::class, 'show'])
+                    ->name('blog.show')
+                    ->where('slug', '[a-z0-9\-]+');
+            });
     }
 }

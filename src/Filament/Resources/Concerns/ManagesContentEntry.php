@@ -26,8 +26,6 @@ trait ManagesContentEntry
     protected function afterCreate(): void
     {
         $this->syncTaxonomies($this->record, $this->pendingTaxonomyIds);
-
-        parent::afterCreate();
     }
 
     protected function mutateFormDataBeforeFill(array $data): array
@@ -55,8 +53,6 @@ trait ManagesContentEntry
             $this->syncTaxonomies($this->record, $this->pendingTaxonomyIds);
             $this->shouldSyncTaxonomies = false;
         }
-
-        parent::afterSave();
     }
 
     /** @return array<string, array<int>> */

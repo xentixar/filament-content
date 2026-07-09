@@ -8,6 +8,7 @@ use Xentixar\FilamentContent\Commands\InstallCommand;
 use Xentixar\FilamentContent\ContentTypes\ContentTypeRegistry;
 use Xentixar\FilamentContent\Modules\ModuleManager;
 use Xentixar\FilamentContent\Taxonomies\TaxonomyRegistry;
+use Xentixar\FilamentContent\Themes\ThemeRegistry;
 
 class FilamentContentServiceProvider extends PackageServiceProvider
 {
@@ -31,6 +32,7 @@ class FilamentContentServiceProvider extends PackageServiceProvider
         $this->app->singleton(ModuleManager::class);
         $this->app->singleton(ContentTypeRegistry::class);
         $this->app->singleton(TaxonomyRegistry::class);
+        $this->app->singleton(ThemeRegistry::class);
         $this->app->singleton(FilamentContentManager::class);
         $this->app->alias(FilamentContentManager::class, 'filament-content');
     }
