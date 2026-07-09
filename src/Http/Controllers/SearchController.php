@@ -16,7 +16,7 @@ class SearchController extends Controller
 
         $posts = FilamentContent::search()
             ->search($query, BlogPost::slug())
-            ->with('author')
+            ->with(['author', 'terms'])
             ->latest('published_at')
             ->paginate(12)
             ->withQueryString();

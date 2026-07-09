@@ -20,6 +20,7 @@ class ModuleManager
         'comments' => Modules\CommentsModule::class,
         'analytics' => Modules\AnalyticsModule::class,
         'ai' => Modules\AiModule::class,
+        'newsletter' => Modules\NewsletterModule::class,
     ];
 
     /** @var Collection<string, Module> */

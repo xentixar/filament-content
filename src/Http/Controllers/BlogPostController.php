@@ -21,7 +21,7 @@ class BlogPostController extends Controller
             ->published()
             ->ofType(BlogPost::slug())
             ->forLocale()
-            ->with('author')
+            ->with(['author', 'terms'])
             ->latest('published_at')
             ->paginate(12);
 
@@ -95,7 +95,7 @@ class BlogPostController extends Controller
             ->ofType(BlogPost::slug())
             ->forLocale()
             ->forTerm($term)
-            ->with('author')
+            ->with(['author', 'terms'])
             ->latest('published_at')
             ->paginate(12);
 

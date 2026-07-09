@@ -7,6 +7,14 @@ use Xentixar\FilamentContent\Models\ContentEntry;
 
 class SeoTest extends TestCase
 {
+    protected function defineEnvironment($app): void
+    {
+        parent::defineEnvironment($app);
+
+        $app['config']->set('filament-content.modules.frontend', true);
+        $app['config']->set('filament-content.modules.search', true);
+    }
+
     public function test_sitemap_lists_published_posts(): void
     {
         ContentEntry::query()->create([
@@ -72,5 +80,51 @@ class SeoTest extends TestCase
             ->assertSee('BlogPosting', false)
             ->assertSee('rel="canonical"', false)
             ->assertSee('og:title', false);
+    }
+
+    public function test_blog_index_includes_page_meta_tags(): void
+    {
+        $this->get(route('filament-content.blog.index'))
+            ->assertOk()
+            ->assertSee('<meta name="description"', false)
+            ->assertSee('rel="canonical"', false)
+            ->assertSee('property="og:title"', false)
+            ->assertSee('property="og:description"', false)
+            ->assertSee('WebSite', false);
+    }
+
+    public function test_search_page_includes_page_meta_tags(): void
+    {
+        ContentEntry::query()->create([
+            'content_type' => BlogPost::slug(),
+            'slug' => 'hello-world',
+            'title' => 'Hello World',
+            'status' => 'published',
+            'published_at' => now()->subDay(),
+            'data' => ['body' => '<p>Filament content management.</p>'],
+        ]);
+
+        $this->get(route('filament-content.blog.search', ['q' => 'Filament']))
+            ->assertOk()
+            ->assertSee('<meta name="description"', false)
+            ->assertSee('property="og:title"', false)
+            ->assertSee('Search: Filament', false);
+    }
+
+    public function test_taxonomy_page_includes_page_meta_tags(): void
+    {
+        $term = \Xentixar\FilamentContent\Models\Term::query()->create([
+            'taxonomy' => \Xentixar\FilamentContent\Taxonomies\Category::slug(),
+            'slug' => 'news',
+            'name' => 'News',
+            'description' => 'Latest news and updates.',
+        ]);
+
+        $this->get(route('filament-content.taxonomy.category', 'news'))
+            ->assertOk()
+            ->assertSee('<meta name="description"', false)
+            ->assertSee('Latest news and updates.', false)
+            ->assertSee('property="og:title"', false)
+            ->assertSee('CollectionPage', false);
     }
 }

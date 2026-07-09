@@ -1,37 +1,35 @@
-@extends('filament-content-themes.default::layouts.app')
+@extends($fcTheme->layout('app'))
 
-@section('title', $post->title.' - '.config('app.name'))
+@php
+    $pageTitle = $post->metaTitle().' - '.config('app.name');
+@endphp
+
+@section('title', $pageTitle)
+
+@push('meta')
+    @include($fcTheme->component('page-seo'), [
+        'title' => $pageTitle,
+        'description' => 'This post is password protected on '.config('app.name').'.',
+        'url' => $post->url(),
+        'robots' => 'noindex, nofollow',
+    ])
+@endpush
 
 @section('content')
-    <article>
-        <header>
+    <div class="container">
+        <div class="panel">
             <h1>{{ $post->title }}</h1>
-            <p class="muted">This post is password protected.</p>
-        </header>
+            <p class="muted" style="margin: 0.5rem 0 1.25rem;">This post is password protected.</p>
 
-        <form method="post" action="{{ route('filament-content.blog.unlock', $post->slug) }}" style="max-width: 24rem;">
-            @csrf
+            <form method="post" action="{{ route('filament-content.blog.unlock', $post->slug) }}" class="form-stack">
+                @csrf
+                <label for="password">Password</label>
+                <input id="password" class="input" type="password" name="password" required>
+                @error('password')<p class="form-error">{{ $message }}</p>@enderror
+                <button type="submit" class="button">Unlock</button>
+            </form>
+        </div>
 
-            <label for="password" style="display: block; margin-bottom: 0.5rem;">Password</label>
-            <input
-                id="password"
-                type="password"
-                name="password"
-                required
-                style="width: 100%; padding: 0.5rem 0.75rem; margin-bottom: 0.75rem; border: 1px solid var(--border); border-radius: 0.375rem; background: var(--surface); color: var(--text);"
-            >
-
-            @error('password')
-                <p style="color: #dc2626; margin: 0 0 0.75rem;">{{ $message }}</p>
-            @enderror
-
-            <button type="submit" style="padding: 0.5rem 1rem; border: 0; border-radius: 0.375rem; background: var(--accent); color: #fff; cursor: pointer;">
-                Unlock
-            </button>
-        </form>
-    </article>
-
-    <p>
-        <a href="{{ route('filament-content.blog.index') }}">← Back to blog</a>
-    </p>
+        <a href="{{ route('filament-content.blog.index') }}" class="back-link">← Back to blog</a>
+    </div>
 @endsection

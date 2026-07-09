@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\Route;
 use Xentixar\FilamentContent\Facades\FilamentContent;
 use Xentixar\FilamentContent\Http\Controllers\BlogPostController;
 use Xentixar\FilamentContent\Http\Controllers\SearchController;
+use Xentixar\FilamentContent\Http\Controllers\ThemeController;
 use Xentixar\FilamentContent\Modules\BaseModule;
 
 class FrontendModule extends BaseModule
@@ -22,6 +23,11 @@ class FrontendModule extends BaseModule
             ->name('filament-content.')
             ->group(function (): void {
                 Route::get('/', [BlogPostController::class, 'index'])->name('blog.index');
+
+                if (FilamentContent::modules()->enabled('themes') && config('filament-content.appearance.switcher', true)) {
+                    Route::post('/theme/appearance', [ThemeController::class, 'appearance'])
+                        ->name('blog.theme.appearance');
+                }
                 Route::get('/category/{slug}', [BlogPostController::class, 'categoryArchive'])
                     ->name('taxonomy.category')
                     ->where('slug', '[a-z0-9\-]+');

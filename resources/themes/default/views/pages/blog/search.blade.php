@@ -1,34 +1,49 @@
-@extends('filament-content-themes.default::layouts.app')
+@extends($fcTheme->layout('app'))
 
-@section('title', ($query ? 'Search: '.$query : 'Search').' — '.config('app.name'))
+@php
+    $pageTitle = ($query ? 'Search: '.$query : 'Search').' — '.config('app.name');
+    $pageDescription = $query !== ''
+        ? ($posts->total() === 1
+            ? '1 article matched your search for “'.$query.'”.'
+            : $posts->total().' articles matched your search for “'.$query.'”.')
+        : 'Search blog articles by title, excerpt, or content on '.config('app.name').'.';
+@endphp
+
+@section('title', $pageTitle)
+
+@push('meta')
+    @include($fcTheme->component('page-seo'), [
+        'title' => $pageTitle,
+        'description' => $pageDescription,
+        'url' => request()->fullUrl(),
+        'robots' => $query === '' ? 'noindex, follow' : null,
+    ])
+@endpush
 
 @section('content')
-    <h1>Search</h1>
+    @include($fcTheme->component('archive-hero'), [
+        'eyebrow' => 'Search',
+        'title' => $query !== '' ? 'Results for “'.$query.'”' : 'Search Articles',
+        'subtitle' => $query !== ''
+            ? ($posts->total() === 1 ? '1 article matched your search.' : $posts->total().' articles matched your search.')
+            : 'Find posts by title, excerpt, or body content.',
+        'below' => view($fcTheme->component('search-form'), ['query' => $query])->render(),
+    ])
 
-    <form method="get" action="{{ route('filament-content.blog.search') }}" style="margin-bottom: 2rem;">
-        <label for="q" class="muted">Search posts</label>
-        <div style="display: flex; gap: 0.5rem; margin-top: 0.5rem;">
-            <input
-                id="q"
-                type="search"
-                name="q"
-                value="{{ $query }}"
-                placeholder="Search by title or content..."
-                style="flex: 1; padding: 0.5rem 0.75rem; border: 1px solid var(--border); border-radius: 0.375rem; background: var(--surface); color: var(--text);"
-            >
-            <button type="submit" style="padding: 0.5rem 1rem; border: 1px solid var(--border); border-radius: 0.375rem; background: var(--surface); color: var(--text); cursor: pointer;">
-                Search
-            </button>
-        </div>
-    </form>
+    <div class="container container--wide blog-main">
+        @if ($query === '')
+            <div class="empty-state">
+                <p class="empty-state__title">Start typing to search</p>
+                <p class="empty-state__text">Enter a keyword above to browse matching articles from the blog.</p>
+            </div>
+        @else
+            @include($fcTheme->component('post-list'), [
+                'featured' => false,
+                'emptyMessage' => 'No posts matched “'.$query.'”. Try a different keyword or browse all articles.',
+                'emptyTitle' => 'No results found',
+            ])
+        @endif
+    </div>
 
-    @if ($query === '')
-        <p class="muted">Enter a search term to find posts.</p>
-    @else
-        <p class="muted">Results for “{{ $query }}”</p>
-
-        @include('filament-content-themes.default::components.post-list', [
-            'emptyMessage' => 'No posts matched your search.',
-        ])
-    @endif
+    @include($fcTheme->component('newsletter'))
 @endsection

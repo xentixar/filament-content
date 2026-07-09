@@ -93,7 +93,7 @@ class PasswordProtectedPostTest extends TestCase
         $this->get(route('filament-content.blog.index'))
             ->assertOk()
             ->assertSee('Secret Post')
-            ->assertSee('Password protected.')
+            ->assertSee('Password protected', false)
             ->assertDontSee('Hidden excerpt.');
     }
 }

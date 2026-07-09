@@ -86,7 +86,7 @@ class MediaTest extends TestCase
 
         $this->get(route('filament-content.blog.index'))
             ->assertOk()
-            ->assertSee('class="post-card-image"', false)
+            ->assertSee('class="post-featured__image"', false)
             ->assertSee(MediaPath::url('content/hero.jpg'), false);
     }
 }

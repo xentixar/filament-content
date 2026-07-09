@@ -7,6 +7,7 @@
 <meta property="og:title" content="{{ $post->metaTitle() }}">
 <meta property="og:type" content="article">
 <meta property="og:url" content="{{ $post->url() }}">
+<meta property="og:site_name" content="{{ config('app.name') }}">
 
 @if ($description)
     <meta property="og:description" content="{{ $description }}">

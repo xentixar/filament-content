@@ -237,6 +237,13 @@ class ContentEntry extends Model
         return trim(html_entity_decode(strip_tags($html), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
     }
 
+    public function readingTime(): int
+    {
+        $text = $this->plainTextBody() ?: ($this->excerpt() ?? '');
+
+        return max(1, (int) ceil(str_word_count($text) / 200));
+    }
+
     public function metaTitle(): string
     {
         return $this->seo['meta_title'] ?? $this->title;

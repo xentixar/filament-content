@@ -23,6 +23,7 @@ return [
         'comments' => env('FILAMENT_CONTENT_COMMENTS', false),
         'analytics' => env('FILAMENT_CONTENT_ANALYTICS', false),
         'ai' => env('FILAMENT_CONTENT_AI', false),
+        'newsletter' => env('FILAMENT_CONTENT_NEWSLETTER', false),
     ],
 
     /*
@@ -61,6 +62,11 @@ return [
     */
 
     'theme' => env('FILAMENT_CONTENT_THEME', 'default'),
+
+    'appearance' => [
+        'default' => env('FILAMENT_CONTENT_THEME_APPEARANCE', 'system'),
+        'switcher' => env('FILAMENT_CONTENT_THEME_SWITCHER', true),
+    ],
 
     /*
     |--------------------------------------------------------------------------

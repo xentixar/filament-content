@@ -1,38 +1,39 @@
+@php
+    $featured = $featured ?? ($posts->currentPage() === 1);
+@endphp
+
 @if ($posts->isEmpty())
-    <p class="muted">{{ $emptyMessage ?? 'No posts published yet.' }}</p>
+    <div class="empty-state">
+        <p class="empty-state__title">{{ $emptyTitle ?? 'Nothing here yet' }}</p>
+        <p class="empty-state__text">{{ $emptyMessage ?? 'No posts published yet.' }}</p>
+        <a href="{{ route('filament-content.blog.index') }}" class="btn btn--dark">Browse all articles</a>
+    </div>
 @else
-    <ul class="post-list">
-        @foreach ($posts as $post)
-            <li class="post-card">
-                @if ($featuredImage = $post->featuredImageUrl())
-                    <a href="{{ $post->url() }}" class="post-card-image" aria-hidden="true" tabindex="-1">
-                        <img src="{{ $featuredImage }}" alt="" loading="lazy">
-                    </a>
-                @endif
+    @if ($featured)
+        @php $lead = $posts->first(); $rest = $posts->slice(1); @endphp
 
-                <div class="post-card-body">
-                    <h2>
-                        <a href="{{ $post->url() }}">{{ $post->title }}</a>
-                    </h2>
+        <section class="section">
+            <h2 class="section__label">Recent Post ({{ str_pad((string) $posts->total(), 2, '0', STR_PAD_LEFT) }})</h2>
+            @include($fcTheme->component('post-featured'), ['post' => $lead])
+        </section>
 
-                    @if ($post->published_at)
-                        <p class="post-meta">
-                            {{ $post->published_at->format('F j, Y') }}
-                            @if ($post->author)
-                                · {{ $post->author->name }}
-                            @endif
-                        </p>
-                    @endif
-
-                    @if ($post->isPasswordProtected())
-                        <p class="muted">Password protected.</p>
-                    @elseif ($post->excerpt())
-                        <p>{{ $post->excerpt() }}</p>
-                    @endif
+        @if ($rest->isNotEmpty())
+            <section class="section">
+                <h2 class="section__title">Weekly Most Read <span aria-hidden="true">🔥</span></h2>
+                <div class="post-grid">
+                    @foreach ($rest as $post)
+                        @include($fcTheme->component('post-card'), ['post' => $post])
+                    @endforeach
                 </div>
-            </li>
-        @endforeach
-    </ul>
+            </section>
+        @endif
+    @else
+        <div class="post-grid">
+            @foreach ($posts as $post)
+                @include($fcTheme->component('post-card'), ['post' => $post])
+            @endforeach
+        </div>
+    @endif
 
-    {{ $posts->links() }}
+    {{ $posts->links($fcTheme->component('pagination')) }}
 @endif

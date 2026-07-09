@@ -11,6 +11,7 @@ use Xentixar\FilamentContent\Localization\LocaleManager;
 use Xentixar\FilamentContent\Modules\ModuleManager;
 use Xentixar\FilamentContent\Search\SearchManager;
 use Xentixar\FilamentContent\Taxonomies\TaxonomyRegistry;
+use Xentixar\FilamentContent\Themes\ThemeAppearance;
 use Xentixar\FilamentContent\Themes\ThemeRegistry;
 
 class FilamentContentServiceProvider extends PackageServiceProvider
@@ -38,6 +39,7 @@ class FilamentContentServiceProvider extends PackageServiceProvider
         $this->app->singleton(ContentTypeRegistry::class);
         $this->app->singleton(TaxonomyRegistry::class);
         $this->app->singleton(ThemeRegistry::class);
+        $this->app->singleton(ThemeAppearance::class);
         $this->app->singleton(SearchManager::class);
         $this->app->singleton(FilamentContentManager::class);
         $this->app->alias(FilamentContentManager::class, 'filament-content');
@@ -46,8 +48,38 @@ class FilamentContentServiceProvider extends PackageServiceProvider
     public function packageBooted(): void
     {
         $this->registerThemePublishPaths();
+        $this->registerMigrationPublishPaths();
 
         $this->app->make(ModuleManager::class)->bootEnabledModules();
+    }
+
+    protected function registerMigrationPublishPaths(): void
+    {
+        $migrations = glob(dirname(__DIR__).'/database/migrations/*.stub') ?: [];
+
+        if ($migrations === []) {
+            return;
+        }
+
+        $publish = [];
+
+        foreach ($migrations as $path) {
+            $basename = str_replace('.php.stub', '.php', basename($path));
+            $publish[$path] = $this->migrationPublishPath($basename);
+        }
+
+        $this->publishes($publish, 'filament-content-migrations');
+    }
+
+    protected function migrationPublishPath(string $basename): string
+    {
+        $existing = glob(database_path('migrations/*_'.$basename)) ?: [];
+
+        if ($existing !== []) {
+            return $existing[0];
+        }
+
+        return database_path('migrations/'.now()->format('Y_m_d_His').'_'.$basename);
     }
 
     protected function registerThemePublishPaths(): void

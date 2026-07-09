@@ -6,6 +6,7 @@ use Filament\Contracts\Plugin;
 use Filament\Panel;
 use Xentixar\FilamentContent\Facades\FilamentContent;
 use Xentixar\FilamentContent\Filament\Resources\Comments\CommentResource;
+use Xentixar\FilamentContent\Filament\Resources\NewsletterSubscribers\NewsletterSubscriberResource;
 
 class FilamentContentPlugin implements Plugin
 {
@@ -40,6 +41,10 @@ class FilamentContentPlugin implements Plugin
 
         if (FilamentContent::modules()->enabled('comments')) {
             $resources[] = CommentResource::class;
+        }
+
+        if (FilamentContent::modules()->enabled('newsletter')) {
+            $resources[] = NewsletterSubscriberResource::class;
         }
 
         if ($resources !== []) {
