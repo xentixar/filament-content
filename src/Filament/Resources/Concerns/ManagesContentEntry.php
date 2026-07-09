@@ -20,6 +20,10 @@ trait ManagesContentEntry
         $data['content_type'] = static::getResource()::getContentTypeSlug();
         $data['author_id'] ??= auth()->id();
 
+        if (FilamentContent::modules()->enabled('localization')) {
+            $data['locale'] ??= FilamentContent::locale()->default();
+        }
+
         return $data;
     }
 

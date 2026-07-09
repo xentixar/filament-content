@@ -13,11 +13,12 @@ class DatabaseSearchDriver implements SearchDriver
         return 'database';
     }
 
-    public function search(string $query, ?string $contentType = null): Builder
+    public function search(string $query, ?string $contentType = null, ?string $locale = null): Builder
     {
         $builder = ContentEntry::query()
             ->published()
-            ->whereNull('password');
+            ->whereNull('password')
+            ->forLocale($locale);
 
         if ($contentType !== null) {
             $builder->ofType($contentType);

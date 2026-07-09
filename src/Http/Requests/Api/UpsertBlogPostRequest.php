@@ -29,6 +29,13 @@ class UpsertBlogPostRequest extends FormRequest
             $slugRule->ignore($post->id);
         }
 
+        if (FilamentContent::modules()->enabled('localization')) {
+            $slugRule->where(
+                'locale',
+                $this->input('locale', FilamentContent::locale()->default()),
+            );
+        }
+
         $rules = [
             'title' => ['required', 'string', 'max:255'],
             'slug' => ['nullable', 'string', 'max:255', $slugRule],
@@ -43,6 +50,14 @@ class UpsertBlogPostRequest extends FormRequest
             'scheduled_at' => ['nullable', 'date'],
             'password' => ['nullable', 'string', 'max:255'],
         ];
+
+        if (FilamentContent::modules()->enabled('localization')) {
+            $rules['locale'] = [
+                'nullable',
+                'string',
+                Rule::in(array_keys(FilamentContent::locale()->supported())),
+            ];
+        }
 
         foreach (FilamentContent::taxonomies()->all() as $taxonomy) {
             $slug = $taxonomy::slug();
@@ -67,6 +82,12 @@ class UpsertBlogPostRequest extends FormRequest
 
         return ContentEntry::query()
             ->ofType(BlogPost::slug())
+            ->when(
+                FilamentContent::modules()->enabled('localization'),
+                fn ($query) => $query->forLocale(
+                    FilamentContent::locale()->resolve($this->query('locale')),
+                ),
+            )
             ->where('slug', $slug)
             ->first();
     }

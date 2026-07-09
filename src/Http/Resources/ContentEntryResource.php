@@ -4,6 +4,7 @@ namespace Xentixar\FilamentContent\Http\Resources;
 
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Xentixar\FilamentContent\Facades\FilamentContent;
 use Xentixar\FilamentContent\Models\ContentEntry;
 
 /** @mixin ContentEntry */
@@ -16,6 +17,10 @@ class ContentEntryResource extends JsonResource
             'id' => $this->id,
             'content_type' => $this->content_type,
             'slug' => $this->slug,
+            'locale' => $this->when(
+                FilamentContent::modules()->enabled('localization'),
+                $this->locale ?? FilamentContent::locale()->default(),
+            ),
             'title' => $this->title,
             'password_protected' => $this->isPasswordProtected(),
             'excerpt' => $this->when(! $this->isPasswordProtected(), $this->excerpt()),

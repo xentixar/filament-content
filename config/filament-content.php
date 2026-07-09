@@ -165,4 +165,18 @@ return [
         'limit' => env('FILAMENT_CONTENT_REVISION_LIMIT', 50),
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Localization
+    |--------------------------------------------------------------------------
+    */
+
+    'localization' => [
+        'default' => env('FILAMENT_CONTENT_DEFAULT_LOCALE'),
+        'locales' => [
+            'en' => 'English',
+            'es' => 'Spanish',
+        ],
+    ],
+
 ];

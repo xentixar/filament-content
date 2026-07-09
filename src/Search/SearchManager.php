@@ -26,8 +26,8 @@ class SearchManager
         return app($class);
     }
 
-    public function search(string $query, ?string $contentType = null): \Illuminate\Database\Eloquent\Builder
+    public function search(string $query, ?string $contentType = null, ?string $locale = null): \Illuminate\Database\Eloquent\Builder
     {
-        return $this->driver()->search($query, $contentType);
+        return $this->driver()->search($query, $contentType, $locale);
     }
 }

@@ -8,5 +8,5 @@ interface SearchDriver
 {
     public static function name(): string;
 
-    public function search(string $query, ?string $contentType = null): Builder;
+    public function search(string $query, ?string $contentType = null, ?string $locale = null): Builder;
 }

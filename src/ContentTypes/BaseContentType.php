@@ -17,6 +17,7 @@ use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Components\Section;
+use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
@@ -170,39 +171,58 @@ abstract class BaseContentType implements ContentType
     /** @return array<int, \Filament\Schemas\Components\Component> */
     protected function publishingFields(): array
     {
-        return [
-            TextInput::make('slug')
+        $fields = [];
+
+        if (FilamentContent::modules()->enabled('localization')) {
+            $fields[] = Select::make('locale')
+                ->label('Locale')
+                ->options(FilamentContent::locale()->supported())
+                ->default(FilamentContent::locale()->default())
                 ->required()
-                ->maxLength(255)
-                ->columnSpanFull()
-                ->unique(
-                    table: ContentEntry::class,
-                    column: 'slug',
-                    ignoreRecord: true,
-                    modifyRuleUsing: fn (Unique $rule) => $rule->where('content_type', static::slug()),
-                ),
-            Select::make('status')
-                ->enum(PublicationStatus::class)
-                ->options(collect(PublicationStatus::cases())->mapWithKeys(
-                    fn (PublicationStatus $status) => [$status->value => $status->label()],
-                ))
-                ->default(PublicationStatus::Draft)
-                ->required(),
-            DateTimePicker::make('published_at'),
-            DateTimePicker::make('scheduled_at'),
-            TextInput::make('password')
-                ->password()
-                ->revealable()
-                ->maxLength(255)
-                ->columnSpanFull()
-                ->dehydrated(fn (?string $state): bool => filled($state))
-                ->helperText('Visitors must enter this password to read the post. Leave blank to keep unchanged.'),
-            Toggle::make('remove_password')
-                ->label('Remove password protection')
-                ->default(false)
-                ->visibleOn('edit')
-                ->columnSpanFull(),
-        ];
+                ->columnSpanFull();
+        }
+
+        $fields[] = TextInput::make('slug')
+            ->required()
+            ->maxLength(255)
+            ->columnSpanFull()
+            ->unique(
+                table: ContentEntry::class,
+                column: 'slug',
+                ignoreRecord: true,
+                modifyRuleUsing: function (Unique $rule, Get $get): Unique {
+                    $rule->where('content_type', static::slug());
+
+                    if (FilamentContent::modules()->enabled('localization')) {
+                        $rule->where('locale', $get('locale') ?? FilamentContent::locale()->default());
+                    }
+
+                    return $rule;
+                },
+            );
+        $fields[] = Select::make('status')
+            ->enum(PublicationStatus::class)
+            ->options(collect(PublicationStatus::cases())->mapWithKeys(
+                fn (PublicationStatus $status) => [$status->value => $status->label()],
+            ))
+            ->default(PublicationStatus::Draft)
+            ->required();
+        $fields[] = DateTimePicker::make('published_at');
+        $fields[] = DateTimePicker::make('scheduled_at');
+        $fields[] = TextInput::make('password')
+            ->password()
+            ->revealable()
+            ->maxLength(255)
+            ->columnSpanFull()
+            ->dehydrated(fn (?string $state): bool => filled($state))
+            ->helperText('Visitors must enter this password to read the post. Leave blank to keep unchanged.');
+        $fields[] = Toggle::make('remove_password')
+            ->label('Remove password protection')
+            ->default(false)
+            ->visibleOn('edit')
+            ->columnSpanFull();
+
+        return $fields;
     }
 
     /** @return array<int, \Filament\Schemas\Components\Component> */

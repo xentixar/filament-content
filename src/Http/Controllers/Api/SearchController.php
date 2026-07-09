@@ -16,7 +16,11 @@ class SearchController extends Controller
         $query = (string) $request->query('q', '');
 
         $posts = FilamentContent::search()
-            ->search($query, BlogPost::slug())
+            ->search(
+                $query,
+                BlogPost::slug(),
+                FilamentContent::locale()->resolve($request->query('locale')),
+            )
             ->with('author')
             ->latest('published_at')
             ->paginate();

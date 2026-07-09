@@ -14,6 +14,7 @@ class SitemapController extends Controller
         $posts = ContentEntry::query()
             ->published()
             ->ofType(BlogPost::slug())
+            ->forLocale()
             ->orderByDesc('updated_at')
             ->get(['slug', 'updated_at']);
 

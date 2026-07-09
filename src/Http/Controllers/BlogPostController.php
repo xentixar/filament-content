@@ -20,6 +20,7 @@ class BlogPostController extends Controller
         $posts = ContentEntry::query()
             ->published()
             ->ofType(BlogPost::slug())
+            ->forLocale()
             ->with('author')
             ->latest('published_at')
             ->paginate(12);
@@ -85,6 +86,7 @@ class BlogPostController extends Controller
         $posts = ContentEntry::query()
             ->published()
             ->ofType(BlogPost::slug())
+            ->forLocale()
             ->forTerm($term)
             ->with('author')
             ->latest('published_at')
@@ -100,6 +102,7 @@ class BlogPostController extends Controller
         return ContentEntry::query()
             ->published()
             ->ofType(BlogPost::slug())
+            ->forLocale()
             ->where('slug', $slug)
             ->with(['author', 'terms'])
             ->firstOrFail();

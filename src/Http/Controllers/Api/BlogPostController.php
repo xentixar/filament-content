@@ -3,11 +3,13 @@
 namespace Xentixar\FilamentContent\Http\Controllers\Api;
 
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Str;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Xentixar\FilamentContent\ContentTypes\BlogPost;
+use Xentixar\FilamentContent\Facades\FilamentContent;
 use Xentixar\FilamentContent\Http\Concerns\SyncsContentEntryTaxonomies;
 use Xentixar\FilamentContent\Http\Requests\Api\UpsertBlogPostRequest;
 use Xentixar\FilamentContent\Http\Resources\ContentEntryResource;
@@ -17,11 +19,12 @@ class BlogPostController extends Controller
 {
     use SyncsContentEntryTaxonomies;
 
-    public function index(): AnonymousResourceCollection
+    public function index(Request $request): AnonymousResourceCollection
     {
         $posts = ContentEntry::query()
             ->published()
             ->ofType(BlogPost::slug())
+            ->forLocale($this->resolvedLocale($request))
             ->with('author')
             ->latest('published_at')
             ->paginate();
@@ -29,11 +32,12 @@ class BlogPostController extends Controller
         return ContentEntryResource::collection($posts);
     }
 
-    public function show(string $slug): ContentEntryResource
+    public function show(Request $request, string $slug): ContentEntryResource
     {
         $post = ContentEntry::query()
             ->published()
             ->ofType(BlogPost::slug())
+            ->forLocale($this->resolvedLocale($request))
             ->where('slug', $slug)
             ->with(['author', 'terms'])
             ->firstOrFail();
@@ -53,6 +57,10 @@ class BlogPostController extends Controller
         $attributes['author_id'] = $request->user()->getKey();
         $attributes['slug'] ??= Str::slug($attributes['title']);
 
+        if (FilamentContent::modules()->enabled('localization')) {
+            $attributes['locale'] ??= FilamentContent::locale()->default();
+        }
+
         $post = ContentEntry::query()->create($attributes);
         $this->syncTaxonomies($post, $data);
 
@@ -63,7 +71,7 @@ class BlogPostController extends Controller
 
     public function update(UpsertBlogPostRequest $request, string $slug): ContentEntryResource
     {
-        $post = $this->findWritablePost($slug);
+        $post = $this->findWritablePost($request, $slug);
         $data = $request->validated();
 
         $post->storeRevision();
@@ -73,18 +81,24 @@ class BlogPostController extends Controller
         return new ContentEntryResource($post->load(['author', 'terms']));
     }
 
-    public function destroy(string $slug): JsonResponse
+    public function destroy(Request $request, string $slug): JsonResponse
     {
-        $this->findWritablePost($slug)->delete();
+        $this->findWritablePost($request, $slug)->delete();
 
         return response()->json(null, 204);
     }
 
-    protected function findWritablePost(string $slug): ContentEntry
+    protected function findWritablePost(Request $request, string $slug): ContentEntry
     {
         return ContentEntry::query()
             ->ofType(BlogPost::slug())
+            ->forLocale($this->resolvedLocale($request))
             ->where('slug', $slug)
             ->firstOrFail();
+    }
+
+    protected function resolvedLocale(Request $request): ?string
+    {
+        return FilamentContent::locale()->resolve($request->query('locale'));
     }
 }

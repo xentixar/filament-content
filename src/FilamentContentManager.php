@@ -4,6 +4,7 @@ namespace Xentixar\FilamentContent;
 
 use Xentixar\FilamentContent\Blocks\BlockRegistry;
 use Xentixar\FilamentContent\ContentTypes\ContentTypeRegistry;
+use Xentixar\FilamentContent\Localization\LocaleManager;
 use Xentixar\FilamentContent\Modules\ModuleManager;
 use Xentixar\FilamentContent\Search\SearchManager;
 use Xentixar\FilamentContent\Taxonomies\TaxonomyRegistry;
@@ -18,6 +19,7 @@ class FilamentContentManager
         protected ThemeRegistry $themes,
         protected SearchManager $search,
         protected BlockRegistry $blocks,
+        protected LocaleManager $locale,
     ) {}
 
     public function modules(): ModuleManager
@@ -48,6 +50,11 @@ class FilamentContentManager
     public function blocks(): BlockRegistry
     {
         return $this->blocks;
+    }
+
+    public function locale(): LocaleManager
+    {
+        return $this->locale;
     }
 
     public function config(string $key, mixed $default = null): mixed

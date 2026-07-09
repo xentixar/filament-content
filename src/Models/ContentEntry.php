@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Xentixar\FilamentContent\Enums\PublicationStatus;
 use Xentixar\FilamentContent\Blocks\BlockRegistry;
+use Xentixar\FilamentContent\Localization\LocaleManager;
 use Xentixar\FilamentContent\Taxonomies\TaxonomyRegistry;
 
 class ContentEntry extends Model
@@ -94,6 +95,25 @@ class ContentEntry extends Model
     public function scopeForTerm(Builder $query, Term $term): Builder
     {
         return $query->whereHas('terms', fn (Builder $query) => $query->whereKey($term->getKey()));
+    }
+
+    public function scopeForLocale(Builder $query, ?string $locale = null): Builder
+    {
+        $manager = app(LocaleManager::class);
+
+        if (! $manager->enabled()) {
+            return $query;
+        }
+
+        $locale = $locale === null ? $manager->current() : $manager->resolve($locale);
+
+        return $query->where(function (Builder $query) use ($locale, $manager): void {
+            $query->where('locale', $locale);
+
+            if ($locale === $manager->default()) {
+                $query->orWhereNull('locale');
+            }
+        });
     }
 
     public function isPasswordProtected(): bool
