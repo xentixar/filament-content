@@ -9,19 +9,22 @@ class ThemePublishingTest extends TestCase
     public function test_theme_registry_prefers_published_views(): void
     {
         $published = resource_path('views/vendor/filament-content/themes/default');
+        $layout = $published.'/layouts';
 
-        if (! is_dir($published)) {
-            mkdir($published, 0777, true);
+        if (! is_dir($layout)) {
+            mkdir($layout, 0777, true);
         }
 
-        file_put_contents($published.'/published-theme.txt', 'published');
+        file_put_contents($layout.'/app.blade.php', '{{-- published theme --}}');
 
         $registry = app(ThemeRegistry::class);
 
         $this->assertSame($published, $registry->pathFor($registry->active()));
-        $this->assertFileExists($registry->pathFor($registry->active()).'/published-theme.txt');
+        $this->assertFileExists($registry->pathFor($registry->active()).'/layouts/app.blade.php');
 
-        unlink($published.'/published-theme.txt');
+        unlink($layout.'/app.blade.php');
+        rmdir($layout);
+        rmdir($published);
     }
 
     public function test_theme_views_are_publishable(): void

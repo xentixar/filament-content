@@ -113,6 +113,46 @@ class ContentEntry extends Model
         return $this->data['body'] ?? null;
     }
 
+    public function metaTitle(): string
+    {
+        return $this->seo['meta_title'] ?? $this->title;
+    }
+
+    public function metaDescription(): ?string
+    {
+        return $this->seo['meta_description'] ?? $this->excerpt();
+    }
+
+    /** @return array<string, mixed> */
+    public function structuredData(): array
+    {
+        $data = [
+            '@context' => 'https://schema.org',
+            '@type' => 'BlogPosting',
+            'headline' => $this->metaTitle(),
+            'url' => $this->url(),
+            'mainEntityOfPage' => $this->url(),
+            'dateModified' => $this->updated_at?->toIso8601String(),
+        ];
+
+        if ($description = $this->metaDescription()) {
+            $data['description'] = $description;
+        }
+
+        if ($this->published_at) {
+            $data['datePublished'] = $this->published_at->toIso8601String();
+        }
+
+        if ($this->author) {
+            $data['author'] = [
+                '@type' => 'Person',
+                'name' => $this->author->name,
+            ];
+        }
+
+        return array_filter($data, fn (mixed $value): bool => $value !== null);
+    }
+
     /** @return array<int> */
     public function termIdsForTaxonomy(string $taxonomy): array
     {

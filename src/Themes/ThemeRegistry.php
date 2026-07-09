@@ -48,7 +48,7 @@ class ThemeRegistry
         if (function_exists('resource_path')) {
             $published = resource_path("views/vendor/filament-content/themes/{$name}");
 
-            if (is_dir($published)) {
+            if (is_file($published.'/layouts/app.blade.php')) {
                 return $published;
             }
         }

@@ -1,6 +1,6 @@
 @extends('filament-content-themes.default::layouts.app')
 
-@section('title', $term->name.' — '.config('app.name'))
+@section('title', $term->name.' - '.config('app.name'))
 
 @section('content')
     <h1>{{ $term->name }}</h1>

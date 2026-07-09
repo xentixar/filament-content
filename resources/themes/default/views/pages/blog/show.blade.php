@@ -1,11 +1,9 @@
 @extends('filament-content-themes.default::layouts.app')
 
-@section('title', ($post->seo['meta_title'] ?? $post->title).' — '.config('app.name'))
+@section('title', $post->metaTitle().' - '.config('app.name'))
 
 @push('meta')
-    @if ($description = $post->seo['meta_description'] ?? $post->excerpt())
-        <meta name="description" content="{{ $description }}">
-    @endif
+    @include('filament-content-themes.default::components.entry-seo', ['post' => $post])
 @endpush
 
 @section('content')
