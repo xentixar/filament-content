@@ -35,7 +35,7 @@ abstract class BaseContentType implements ContentType
 {
     public static function pluralLabel(): string
     {
-        return static::label().'s';
+        return Str::plural(static::label());
     }
 
     public static function navigationIcon(): string|BackedEnum|Htmlable|null
