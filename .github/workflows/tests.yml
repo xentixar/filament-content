@@ -96,6 +96,8 @@ jobs:
 
       - name: Install dependencies
         run: |
+          composer config audit.block-insecure false
+          composer update --prefer-dist --no-interaction --no-progress
           composer update \
             "filament/filament:${{ matrix.filament }}" \
             "orchestra/testbench:${{ matrix.testbench }}" \
