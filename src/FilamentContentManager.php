@@ -2,6 +2,7 @@
 
 namespace Xentixar\FilamentContent;
 
+use Xentixar\FilamentContent\Blocks\BlockRegistry;
 use Xentixar\FilamentContent\ContentTypes\ContentTypeRegistry;
 use Xentixar\FilamentContent\Modules\ModuleManager;
 use Xentixar\FilamentContent\Search\SearchManager;
@@ -16,6 +17,7 @@ class FilamentContentManager
         protected TaxonomyRegistry $taxonomies,
         protected ThemeRegistry $themes,
         protected SearchManager $search,
+        protected BlockRegistry $blocks,
     ) {}
 
     public function modules(): ModuleManager
@@ -41,6 +43,11 @@ class FilamentContentManager
     public function search(): SearchManager
     {
         return $this->search;
+    }
+
+    public function blocks(): BlockRegistry
+    {
+        return $this->blocks;
     }
 
     public function config(string $key, mixed $default = null): mixed

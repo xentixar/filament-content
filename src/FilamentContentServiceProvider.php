@@ -5,6 +5,7 @@ namespace Xentixar\FilamentContent;
 use Spatie\LaravelPackageTools\Package;
 use Spatie\LaravelPackageTools\PackageServiceProvider;
 use Xentixar\FilamentContent\Commands\InstallCommand;
+use Xentixar\FilamentContent\Blocks\BlockRegistry;
 use Xentixar\FilamentContent\ContentTypes\ContentTypeRegistry;
 use Xentixar\FilamentContent\Modules\ModuleManager;
 use Xentixar\FilamentContent\Search\SearchManager;
@@ -30,6 +31,7 @@ class FilamentContentServiceProvider extends PackageServiceProvider
 
     public function packageRegistered(): void
     {
+        $this->app->singleton(BlockRegistry::class);
         $this->app->singleton(ModuleManager::class);
         $this->app->singleton(ContentTypeRegistry::class);
         $this->app->singleton(TaxonomyRegistry::class);

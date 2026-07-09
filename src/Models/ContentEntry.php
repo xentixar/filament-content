@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Xentixar\FilamentContent\Enums\PublicationStatus;
+use Xentixar\FilamentContent\Blocks\BlockRegistry;
 use Xentixar\FilamentContent\Taxonomies\TaxonomyRegistry;
 
 class ContentEntry extends Model
@@ -154,8 +155,20 @@ class ContentEntry extends Model
         return $this->data['excerpt'] ?? null;
     }
 
+    /** @return array<int, array<string, mixed>> */
+    public function blocks(): array
+    {
+        return $this->data['blocks'] ?? [];
+    }
+
     public function body(): ?string
     {
+        if ($this->blocks() !== []) {
+            $html = app(BlockRegistry::class)->render($this->blocks());
+
+            return $html !== '' ? $html : null;
+        }
+
         return $this->data['body'] ?? null;
     }
 

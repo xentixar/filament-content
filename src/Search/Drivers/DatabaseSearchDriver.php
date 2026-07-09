@@ -36,7 +36,8 @@ class DatabaseSearchDriver implements SearchDriver
                 ->where('title', 'like', $like)
                 ->orWhere('slug', 'like', $like)
                 ->orWhere('data->excerpt', 'like', $like)
-                ->orWhere('data->body', 'like', $like);
+                ->orWhere('data->body', 'like', $like)
+                ->orWhere('data->blocks', 'like', $like);
         });
     }
 }

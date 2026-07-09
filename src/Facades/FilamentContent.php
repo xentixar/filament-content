@@ -11,6 +11,7 @@ use Xentixar\FilamentContent\FilamentContentManager;
  * @method static \Xentixar\FilamentContent\Taxonomies\TaxonomyRegistry taxonomies()
  * @method static \Xentixar\FilamentContent\Themes\ThemeRegistry themes()
  * @method static \Xentixar\FilamentContent\Search\SearchManager search()
+ * @method static \Xentixar\FilamentContent\Blocks\BlockRegistry blocks()
  * @method static mixed config(string $key, mixed $default = null)
  *
  * @see \Xentixar\FilamentContent\FilamentContentManager

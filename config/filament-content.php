@@ -140,6 +140,22 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Blocks
+    |--------------------------------------------------------------------------
+    |
+    | Register content block classes for the block builder. Each class must
+    | implement Xentixar\FilamentContent\Contracts\ContentBlock.
+    |
+    */
+
+    'blocks' => [
+        Xentixar\FilamentContent\Blocks\HeadingBlock::class,
+        Xentixar\FilamentContent\Blocks\ParagraphBlock::class,
+        Xentixar\FilamentContent\Blocks\QuoteBlock::class,
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | Revisions
     |--------------------------------------------------------------------------
     */
