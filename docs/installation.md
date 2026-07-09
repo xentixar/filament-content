@@ -4,9 +4,9 @@ This guide walks you through adding Filament Content to a Laravel application th
 
 ## Requirements
 
-- PHP 8.3 or higher
+- PHP 8.3, 8.4, or 8.5
 - Laravel 11, 12, or 13
-- Filament 4
+- Filament 4 or 5
 - A configured Filament admin panel
 
 ## Install the package

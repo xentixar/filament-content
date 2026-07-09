@@ -16,9 +16,9 @@ A modular content management plugin for [Filament](https://filamentphp.com) and 
 
 ## Requirements
 
-- PHP 8.3+
+- PHP 8.3, 8.4, or 8.5
 - Laravel 11, 12, or 13
-- Filament 4
+- Filament 4 or 5
 
 ## Quick start
 
