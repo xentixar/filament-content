@@ -182,10 +182,13 @@ class ContentEntry extends Model
         $revision = $this->revisions()->create([
             'user_id' => auth()->id(),
             'title' => $this->title,
+            'slug' => $this->slug,
             'status' => $this->status->value,
             'data' => $this->data,
             'seo' => $this->seo,
             'taxonomy_terms' => $this->taxonomySnapshot(),
+            'published_at' => $this->published_at,
+            'scheduled_at' => $this->scheduled_at,
         ]);
 
         $this->pruneRevisions();
@@ -195,12 +198,20 @@ class ContentEntry extends Model
 
     public function restoreFromRevision(ContentRevision $revision): void
     {
-        $this->update([
+        $attributes = [
             'title' => $revision->title,
             'status' => $revision->status,
             'data' => $revision->data,
             'seo' => $revision->seo,
-        ]);
+        ];
+
+        if (filled($revision->slug) || $revision->published_at !== null || $revision->scheduled_at !== null) {
+            $attributes['slug'] = $revision->slug;
+            $attributes['published_at'] = $revision->published_at;
+            $attributes['scheduled_at'] = $revision->scheduled_at;
+        }
+
+        $this->update($attributes);
 
         $this->restoreTaxonomySnapshot($revision->taxonomy_terms ?? []);
     }

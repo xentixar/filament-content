@@ -13,6 +13,9 @@ class RevisionTest extends TestCase
 {
     public function test_store_revision_snapshots_entry_state(): void
     {
+        $publishedAt = now()->subDay();
+        $scheduledAt = now()->addDay();
+
         $entry = ContentEntry::query()->create([
             'content_type' => BlogPost::slug(),
             'slug' => 'hello-world',
@@ -20,25 +23,64 @@ class RevisionTest extends TestCase
             'status' => 'draft',
             'data' => ['excerpt' => 'Original excerpt.'],
             'seo' => ['meta_title' => 'Original SEO'],
+            'published_at' => $publishedAt,
+            'scheduled_at' => $scheduledAt,
         ]);
 
         $revision = $entry->storeRevision();
 
         $this->assertInstanceOf(ContentRevision::class, $revision);
         $this->assertSame('Hello World', $revision->title);
+        $this->assertSame('hello-world', $revision->slug);
         $this->assertSame('draft', $revision->status);
         $this->assertSame('Original excerpt.', $revision->data['excerpt']);
         $this->assertSame('Original SEO', $revision->seo['meta_title']);
+        $this->assertEquals($publishedAt->toDateTimeString(), $revision->published_at->toDateTimeString());
+        $this->assertEquals($scheduledAt->toDateTimeString(), $revision->scheduled_at->toDateTimeString());
     }
 
     public function test_restore_revision_updates_entry(): void
     {
         $entry = ContentEntry::query()->create([
             'content_type' => BlogPost::slug(),
-            'slug' => 'hello-world',
+            'slug' => 'updated-slug',
             'title' => 'Updated Title',
             'status' => 'published',
             'data' => ['excerpt' => 'Updated excerpt.'],
+            'published_at' => now(),
+        ]);
+
+        $revision = ContentRevision::query()->create([
+            'content_entry_id' => $entry->id,
+            'title' => 'Original Title',
+            'slug' => 'original-slug',
+            'status' => 'draft',
+            'data' => ['excerpt' => 'Original excerpt.'],
+            'seo' => ['meta_title' => 'Restored SEO'],
+            'published_at' => null,
+            'scheduled_at' => null,
+        ]);
+
+        $entry->restoreFromRevision($revision);
+        $entry->refresh();
+
+        $this->assertSame('Original Title', $entry->title);
+        $this->assertSame('original-slug', $entry->slug);
+        $this->assertSame('draft', $entry->status->value);
+        $this->assertSame('Original excerpt.', $entry->excerpt());
+        $this->assertSame('Restored SEO', $entry->seo['meta_title']);
+        $this->assertNull($entry->published_at);
+        $this->assertNull($entry->scheduled_at);
+    }
+
+    public function test_restore_legacy_revision_without_publishing_fields_keeps_current_slug(): void
+    {
+        $entry = ContentEntry::query()->create([
+            'content_type' => BlogPost::slug(),
+            'slug' => 'current-slug',
+            'title' => 'Updated Title',
+            'status' => 'published',
+            'published_at' => now(),
         ]);
 
         $revision = ContentRevision::query()->create([
@@ -46,16 +88,14 @@ class RevisionTest extends TestCase
             'title' => 'Original Title',
             'status' => 'draft',
             'data' => ['excerpt' => 'Original excerpt.'],
-            'seo' => ['meta_title' => 'Restored SEO'],
         ]);
 
         $entry->restoreFromRevision($revision);
         $entry->refresh();
 
         $this->assertSame('Original Title', $entry->title);
-        $this->assertSame('draft', $entry->status->value);
-        $this->assertSame('Original excerpt.', $entry->excerpt());
-        $this->assertSame('Restored SEO', $entry->seo['meta_title']);
+        $this->assertSame('current-slug', $entry->slug);
+        $this->assertNotNull($entry->published_at);
     }
 
     public function test_restore_revision_restores_categories_and_tags(): void

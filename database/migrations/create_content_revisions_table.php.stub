@@ -13,10 +13,13 @@ return new class extends Migration
             $table->foreignId('content_entry_id')->constrained('content_entries')->cascadeOnDelete();
             $table->foreignId('user_id')->nullable()->constrained('users')->nullOnDelete();
             $table->string('title');
+            $table->string('slug')->nullable();
             $table->string('status');
             $table->json('data')->nullable();
             $table->json('seo')->nullable();
             $table->json('taxonomy_terms')->nullable();
+            $table->timestamp('published_at')->nullable();
+            $table->timestamp('scheduled_at')->nullable();
             $table->timestamps();
         });
     }

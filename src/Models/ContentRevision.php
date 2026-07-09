@@ -13,10 +13,13 @@ class ContentRevision extends Model
         'content_entry_id',
         'user_id',
         'title',
+        'slug',
         'status',
         'data',
         'seo',
         'taxonomy_terms',
+        'published_at',
+        'scheduled_at',
     ];
 
     protected function casts(): array
@@ -25,6 +28,8 @@ class ContentRevision extends Model
             'data' => 'array',
             'seo' => 'array',
             'taxonomy_terms' => 'array',
+            'published_at' => 'datetime',
+            'scheduled_at' => 'datetime',
         ];
     }
 
