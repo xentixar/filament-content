@@ -90,6 +90,25 @@ class ContentEntry extends Model
             ->latest();
     }
 
+    public function views(): HasMany
+    {
+        return $this->hasMany(ContentEntryView::class);
+    }
+
+    public function viewCount(): int
+    {
+        if ($this->relationLoaded('views_count')) {
+            return (int) $this->views_count;
+        }
+
+        return $this->views()->count();
+    }
+
+    public function recordView(): void
+    {
+        ContentEntryView::record($this);
+    }
+
     public function scopePublished(Builder $query): Builder
     {
         return $query

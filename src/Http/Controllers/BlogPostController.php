@@ -34,6 +34,13 @@ class BlogPostController extends Controller
     {
         $post = $this->findPublishedPost($slug);
 
+        if (
+            FilamentContent::modules()->enabled('analytics')
+            && config('filament-content.analytics.track_views', true)
+        ) {
+            $post->recordView();
+        }
+
         $theme = FilamentContent::themes()->active();
 
         if ($post->isPasswordProtected() && ! $post->hasPasswordAccess()) {

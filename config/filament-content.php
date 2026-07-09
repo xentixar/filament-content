@@ -201,4 +201,15 @@ return [
         'guest' => env('FILAMENT_CONTENT_COMMENTS_GUEST', true),
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Analytics
+    |--------------------------------------------------------------------------
+    */
+
+    'analytics' => [
+        'track_views' => env('FILAMENT_CONTENT_ANALYTICS_TRACK_VIEWS', true),
+        'google_analytics_id' => env('FILAMENT_CONTENT_GOOGLE_ANALYTICS_ID'),
+    ],
+
 ];

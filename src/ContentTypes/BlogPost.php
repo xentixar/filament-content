@@ -82,38 +82,47 @@ class BlogPost extends BaseContentType
 
     public function table(Table $table): Table
     {
-        return parent::table($table)
-            ->columns([
-                TextColumn::make('title')
-                    ->searchable()
-                    ->sortable(),
-                TextColumn::make('data.excerpt')
-                    ->label('Excerpt')
-                    ->limit(50)
-                    ->toggleable(),
-                TextColumn::make('terms.name')
-                    ->label('Categories')
-                    ->badge()
-                    ->toggleable()
-                    ->getStateUsing(fn ($record) => $record->terms()->where('taxonomy', Category::slug())->pluck('name')),
-                TextColumn::make('tags')
-                    ->label('Tags')
-                    ->badge()
-                    ->toggleable()
-                    ->getStateUsing(fn ($record) => $record->terms()->where('taxonomy', Tag::slug())->pluck('name')),
-                TextColumn::make('status')
-                    ->badge()
-                    ->formatStateUsing(fn ($state) => $state->getLabel()),
-                TextColumn::make('author.name')
-                    ->label('Author')
-                    ->toggleable(),
-                TextColumn::make('published_at')
-                    ->dateTime()
-                    ->sortable(),
-                TextColumn::make('updated_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
-            ]);
+        $columns = [
+            TextColumn::make('title')
+                ->searchable()
+                ->sortable(),
+            TextColumn::make('data.excerpt')
+                ->label('Excerpt')
+                ->limit(50)
+                ->toggleable(),
+            TextColumn::make('terms.name')
+                ->label('Categories')
+                ->badge()
+                ->toggleable()
+                ->getStateUsing(fn ($record) => $record->terms()->where('taxonomy', Category::slug())->pluck('name')),
+            TextColumn::make('tags')
+                ->label('Tags')
+                ->badge()
+                ->toggleable()
+                ->getStateUsing(fn ($record) => $record->terms()->where('taxonomy', Tag::slug())->pluck('name')),
+            TextColumn::make('status')
+                ->badge()
+                ->formatStateUsing(fn ($state) => $state->getLabel()),
+            TextColumn::make('author.name')
+                ->label('Author')
+                ->toggleable(),
+            TextColumn::make('published_at')
+                ->dateTime()
+                ->sortable(),
+        ];
+
+        if (FilamentContent::modules()->enabled('analytics')) {
+            $columns[] = TextColumn::make('views_count')
+                ->counts('views')
+                ->label('Views')
+                ->sortable();
+        }
+
+        $columns[] = TextColumn::make('updated_at')
+            ->dateTime()
+            ->sortable()
+            ->toggleable(isToggledHiddenByDefault: true);
+
+        return parent::table($table)->columns($columns);
     }
 }

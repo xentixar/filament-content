@@ -219,6 +219,9 @@
         }
     </style>
     @stack('styles')
+    @if (\Xentixar\FilamentContent\Facades\FilamentContent::modules()->enabled('analytics'))
+        @include('filament-content-themes.default::components.analytics-scripts')
+    @endif
 </head>
 <body>
     <div class="container">
