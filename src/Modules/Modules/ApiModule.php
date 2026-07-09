@@ -2,6 +2,8 @@
 
 namespace Xentixar\FilamentContent\Modules\Modules;
 
+use Illuminate\Support\Facades\Route;
+use Xentixar\FilamentContent\Http\Controllers\Api\BlogPostController;
 use Xentixar\FilamentContent\Modules\BaseModule;
 
 class ApiModule extends BaseModule
@@ -9,5 +11,18 @@ class ApiModule extends BaseModule
     public static function name(): string
     {
         return 'api';
+    }
+
+    public function boot(): void
+    {
+        Route::middleware(config('filament-content.api.middleware', ['api']))
+            ->prefix(config('filament-content.api.prefix', 'api/content'))
+            ->name('filament-content.api.')
+            ->group(function (): void {
+                Route::get('/posts', [BlogPostController::class, 'index'])->name('posts.index');
+                Route::get('/posts/{slug}', [BlogPostController::class, 'show'])
+                    ->name('posts.show')
+                    ->where('slug', '[a-z0-9\-]+');
+            });
     }
 }
