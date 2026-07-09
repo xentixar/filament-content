@@ -50,8 +50,12 @@ abstract class TermResource extends Resource
         return static::$taxonomy::navigationSort();
     }
 
+    /** @return Builder<Term> */
     public static function getEloquentQuery(): Builder
     {
-        return parent::getEloquentQuery()->forTaxonomy(static::$taxonomy::slug());
+        /** @var Builder<Term> $query */
+        $query = parent::getEloquentQuery();
+
+        return $query->forTaxonomy(static::$taxonomy::slug());
     }
 }

@@ -3,10 +3,14 @@
 namespace Xentixar\FilamentContent\Search\Drivers;
 
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Facades\DB;
 use Xentixar\FilamentContent\Models\ContentEntry;
 
 class DatabaseSearchQuery
 {
+    /**
+     * @return Builder<ContentEntry>
+     */
     public function apply(string $query, ?string $contentType = null, ?string $locale = null): Builder
     {
         $builder = ContentEntry::query()
@@ -30,9 +34,9 @@ class DatabaseSearchQuery
             $builder
                 ->where('title', 'like', $like)
                 ->orWhere('slug', 'like', $like)
-                ->orWhere('data->excerpt', 'like', $like)
-                ->orWhere('data->body', 'like', $like)
-                ->orWhere('data->blocks', 'like', $like);
+                ->orWhere(DB::raw('json_extract(data, "$.excerpt")'), 'like', $like)
+                ->orWhere(DB::raw('json_extract(data, "$.body")'), 'like', $like)
+                ->orWhere(DB::raw('json_extract(data, "$.blocks")'), 'like', $like);
         });
     }
 }

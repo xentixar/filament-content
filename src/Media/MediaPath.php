@@ -13,7 +13,13 @@ class MediaPath
         }
 
         if (is_array($path)) {
-            $path = $path[array_key_first($path)] ?? null;
+            $firstKey = array_key_first($path);
+
+            if (! is_int($firstKey) && ! is_string($firstKey)) {
+                return null;
+            }
+
+            $path = $path[$firstKey] ?? null;
         }
 
         if (! is_string($path) || $path === '') {

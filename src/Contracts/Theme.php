@@ -12,5 +12,6 @@ interface Theme
 
     public function component(string $name): string;
 
+    /** @return array<int, string> */
     public function assets(): array;
 }

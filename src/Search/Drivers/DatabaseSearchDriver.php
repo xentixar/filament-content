@@ -4,6 +4,7 @@ namespace Xentixar\FilamentContent\Search\Drivers;
 
 use Illuminate\Database\Eloquent\Builder;
 use Xentixar\FilamentContent\Contracts\SearchDriver;
+use Xentixar\FilamentContent\Models\ContentEntry;
 
 class DatabaseSearchDriver implements SearchDriver
 {
@@ -12,6 +13,9 @@ class DatabaseSearchDriver implements SearchDriver
         return 'database';
     }
 
+    /**
+     * @return Builder<ContentEntry>
+     */
     public function search(string $query, ?string $contentType = null, ?string $locale = null): Builder
     {
         return app(DatabaseSearchQuery::class)->apply($query, $contentType, $locale);

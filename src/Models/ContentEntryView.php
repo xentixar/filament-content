@@ -4,7 +4,14 @@ namespace Xentixar\FilamentContent\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Carbon;
 
+/**
+ * @property int $id
+ * @property int $content_entry_id
+ * @property Carbon $viewed_at
+ * @property-read ContentEntry $entry
+ */
 class ContentEntryView extends Model
 {
     public $timestamps = false;
@@ -23,6 +30,7 @@ class ContentEntryView extends Model
         ];
     }
 
+    /** @return BelongsTo<ContentEntry, $this> */
     public function entry(): BelongsTo
     {
         return $this->belongsTo(ContentEntry::class, 'content_entry_id');

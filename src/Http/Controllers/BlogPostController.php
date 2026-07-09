@@ -2,10 +2,11 @@
 
 namespace Xentixar\FilamentContent\Http\Controllers;
 
-use Illuminate\Contracts\View\View;
+use Illuminate\Contracts\View\View as ViewContract;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\View;
 use Xentixar\FilamentContent\ContentTypes\BlogPost;
 use Xentixar\FilamentContent\Facades\FilamentContent;
 use Xentixar\FilamentContent\Models\ContentEntry;
@@ -15,7 +16,7 @@ use Xentixar\FilamentContent\Taxonomies\Tag;
 
 class BlogPostController extends Controller
 {
-    public function index(): View
+    public function index(): ViewContract
     {
         $posts = ContentEntry::query()
             ->published()
@@ -27,10 +28,10 @@ class BlogPostController extends Controller
 
         $theme = FilamentContent::themes()->active();
 
-        return view($theme->page('blog.index'), compact('posts'));
+        return View::make($theme->page('blog.index'), compact('posts'));
     }
 
-    public function show(string $slug): View
+    public function show(string $slug): ViewContract
     {
         $post = $this->findPublishedPost($slug);
 
@@ -44,10 +45,10 @@ class BlogPostController extends Controller
         $theme = FilamentContent::themes()->active();
 
         if ($post->isPasswordProtected() && ! $post->hasPasswordAccess()) {
-            return view($theme->page('blog.password'), compact('post'));
+            return View::make($theme->page('blog.password'), compact('post'));
         }
 
-        return view($theme->page('blog.show'), compact('post'));
+        return View::make($theme->page('blog.show'), compact('post'));
     }
 
     public function unlock(Request $request, string $slug): RedirectResponse
@@ -73,17 +74,17 @@ class BlogPostController extends Controller
         return redirect()->route('filament-content.blog.show', $slug);
     }
 
-    public function categoryArchive(string $slug): View
+    public function categoryArchive(string $slug): ViewContract
     {
         return $this->taxonomyArchive(Category::slug(), $slug);
     }
 
-    public function tagArchive(string $slug): View
+    public function tagArchive(string $slug): ViewContract
     {
         return $this->taxonomyArchive(Tag::slug(), $slug);
     }
 
-    protected function taxonomyArchive(string $taxonomy, string $slug): View
+    protected function taxonomyArchive(string $taxonomy, string $slug): ViewContract
     {
         $term = Term::query()
             ->forTaxonomy($taxonomy)
@@ -101,7 +102,7 @@ class BlogPostController extends Controller
 
         $theme = FilamentContent::themes()->active();
 
-        return view($theme->page('blog.taxonomy'), compact('term', 'posts'));
+        return View::make($theme->page('blog.taxonomy'), compact('term', 'posts'));
     }
 
     protected function findPublishedPost(string $slug): ContentEntry

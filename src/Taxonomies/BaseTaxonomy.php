@@ -88,9 +88,11 @@ abstract class BaseTaxonomy implements Taxonomy
                 ->label('Parent category')
                 ->searchable()
                 ->options(function (?Term $record): array {
+                    $excludeId = $record?->id;
+
                     return Term::query()
                         ->forTaxonomy(static::slug())
-                        ->when($record, fn ($query) => $query->where('id', '!=', $record->id))
+                        ->when($excludeId !== null, fn ($query) => $query->where('id', '!=', $excludeId))
                         ->orderBy('name')
                         ->pluck('name', 'id')
                         ->all();

@@ -28,7 +28,7 @@ class SitemapController extends Controller
         foreach ($posts as $post) {
             $urls->push([
                 'loc' => $post->url(),
-                'lastmod' => $post->updated_at->toAtomString(),
+                'lastmod' => $post->updated_at?->toAtomString() ?? now()->toAtomString(),
             ]);
         }
 

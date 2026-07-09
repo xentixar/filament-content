@@ -50,8 +50,12 @@ abstract class ContentEntryResource extends Resource
         return static::$contentType::navigationSort();
     }
 
+    /** @return Builder<ContentEntry> */
     public static function getEloquentQuery(): Builder
     {
-        return parent::getEloquentQuery()->ofType(static::$contentType::slug());
+        /** @var Builder<ContentEntry> $query */
+        $query = parent::getEloquentQuery();
+
+        return $query->ofType(static::$contentType::slug());
     }
 }

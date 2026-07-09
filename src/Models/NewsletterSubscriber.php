@@ -3,9 +3,20 @@
 namespace Xentixar\FilamentContent\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
 use Xentixar\FilamentContent\Enums\NewsletterStatus;
 
+/**
+ * @property int $id
+ * @property string $email
+ * @property NewsletterStatus $status
+ * @property string $unsubscribe_token
+ * @property Carbon|null $subscribed_at
+ * @property Carbon|null $unsubscribed_at
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ */
 class NewsletterSubscriber extends Model
 {
     protected $fillable = [

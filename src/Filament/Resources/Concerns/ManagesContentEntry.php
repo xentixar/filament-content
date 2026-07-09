@@ -14,6 +14,10 @@ trait ManagesContentEntry
 
     protected bool $shouldSyncTaxonomies = false;
 
+    /**
+     * @param  array<string, mixed>  $data
+     * @return array<string, mixed>
+     */
     protected function mutateFormDataBeforeCreate(array $data): array
     {
         $this->pendingTaxonomyIds = $this->extractTaxonomyIds($data);
@@ -29,9 +33,13 @@ trait ManagesContentEntry
 
     protected function afterCreate(): void
     {
-        $this->syncTaxonomies($this->record, $this->pendingTaxonomyIds);
+        $this->syncTaxonomies($this->contentEntryRecord(), $this->pendingTaxonomyIds);
     }
 
+    /**
+     * @param  array<string, mixed>  $data
+     * @return array<string, mixed>
+     */
     protected function mutateFormDataBeforeFill(array $data): array
     {
         if ($this->record instanceof ContentEntry) {
@@ -44,6 +52,10 @@ trait ManagesContentEntry
         return $data;
     }
 
+    /**
+     * @param  array<string, mixed>  $data
+     * @return array<string, mixed>
+     */
     protected function mutateFormDataBeforeSave(array $data): array
     {
         if ($this->record instanceof ContentEntry && $this->record->exists) {
@@ -64,12 +76,15 @@ trait ManagesContentEntry
     protected function afterSave(): void
     {
         if ($this->shouldSyncTaxonomies) {
-            $this->syncTaxonomies($this->record, $this->pendingTaxonomyIds);
+            $this->syncTaxonomies($this->contentEntryRecord(), $this->pendingTaxonomyIds);
             $this->shouldSyncTaxonomies = false;
         }
     }
 
-    /** @return array<string, array<int>> */
+    /**
+     * @param  array<string, mixed>  $data
+     * @return array<string, array<int>>
+     */
     protected function extractTaxonomyIds(array &$data): array
     {
         $ids = [];
@@ -95,5 +110,16 @@ trait ManagesContentEntry
         foreach ($taxonomyIds as $taxonomy => $termIds) {
             $entry->syncTaxonomyTerms($taxonomy, $termIds);
         }
+    }
+
+    protected function contentEntryRecord(): ContentEntry
+    {
+        $record = $this->record ?? null;
+
+        if (! $record instanceof ContentEntry) {
+            throw new \LogicException('Expected a content entry record.');
+        }
+
+        return $record;
     }
 }

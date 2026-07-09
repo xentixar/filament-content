@@ -52,16 +52,23 @@ class BlogPostController extends Controller
     public function store(UpsertBlogPostRequest $request): JsonResponse
     {
         $data = $request->validated();
+        $user = $request->user();
+
+        if ($user === null) {
+            abort(401);
+        }
+
         $attributes = $this->entryAttributes($data);
         $attributes['content_type'] = BlogPost::slug();
-        $attributes['author_id'] = $request->user()->getKey();
-        $attributes['slug'] ??= Str::slug($attributes['title']);
+        $attributes['author_id'] = $user->getKey();
+        $attributes['slug'] ??= Str::slug((string) $attributes['title']);
 
         if (FilamentContent::modules()->enabled('localization')) {
             $attributes['locale'] ??= FilamentContent::locale()->default();
         }
 
-        $post = ContentEntry::query()->create($attributes);
+        $post = new ContentEntry($attributes);
+        $post->save();
         $this->syncTaxonomies($post, $data);
 
         return (new ContentEntryResource($post->load(['author', 'terms'])))

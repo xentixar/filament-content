@@ -66,8 +66,7 @@
         "test:coverage": "phpunit --coverage-text",
         "format": "pint",
         "format:check": "pint --test",
-        "analyse": "phpstan analyse --configuration=phpstan.neon.dist --memory-limit=512M",
-        "analyse:baseline": "phpstan analyse --configuration=phpstan.neon.dist --memory-limit=512M --generate-baseline=phpstan-baseline.neon"
+        "analyse": "phpstan analyse --configuration=phpstan.neon.dist --memory-limit=512M"
     },
     "minimum-stability": "stable",
     "prefer-stable": true

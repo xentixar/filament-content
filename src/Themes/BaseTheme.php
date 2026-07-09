@@ -21,6 +21,7 @@ abstract class BaseTheme implements Theme
         return $this->viewNamespace().'::components.'.$name;
     }
 
+    /** @return array<int, string> */
     public function assets(): array
     {
         return [];

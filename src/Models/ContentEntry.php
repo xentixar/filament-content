@@ -3,11 +3,13 @@
 namespace Xentixar\FilamentContent\Models;
 
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Hash;
 use Xentixar\FilamentContent\Blocks\BlockRegistry;
 use Xentixar\FilamentContent\Enums\CommentStatus;
@@ -16,6 +18,38 @@ use Xentixar\FilamentContent\Localization\LocaleManager;
 use Xentixar\FilamentContent\Media\MediaPath;
 use Xentixar\FilamentContent\Taxonomies\TaxonomyRegistry;
 
+/**
+ * @property int $id
+ * @property string $content_type
+ * @property string $slug
+ * @property string $title
+ * @property PublicationStatus $status
+ * @property array<string, mixed>|null $data
+ * @property array<string, mixed>|null $seo
+ * @property int|null $author_id
+ * @property int|null $parent_id
+ * @property string|null $locale
+ * @property string|null $password
+ * @property Carbon|null $published_at
+ * @property Carbon|null $scheduled_at
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ * @property Carbon|null $deleted_at
+ * @property-read int|null $views_count
+ * @property-read Model|null $author
+ * @property-read ContentEntry|null $parent
+ * @property-read Collection<int, ContentEntry> $children
+ * @property-read Collection<int, Term> $terms
+ * @property-read Collection<int, ContentRevision> $revisions
+ * @property-read Collection<int, ContentComment> $comments
+ * @property-read Collection<int, ContentEntryView> $views
+ *
+ * @method static Builder<static> query()
+ * @method static Builder<static> published()
+ * @method static Builder<static> ofType(string $contentType)
+ * @method static Builder<static> forTerm(Term $term)
+ * @method static Builder<static> forLocale(?string $locale = null)
+ */
 class ContentEntry extends Model
 {
     use SoftDeletes;
@@ -53,36 +87,46 @@ class ContentEntry extends Model
         ];
     }
 
+    /** @return BelongsTo<Model, $this> */
     public function author(): BelongsTo
     {
-        return $this->belongsTo(config('auth.providers.users.model'));
+        /** @var class-string<Model> $model */
+        $model = config('auth.providers.users.model');
+
+        return $this->belongsTo($model, 'author_id');
     }
 
+    /** @return BelongsTo<ContentEntry, $this> */
     public function parent(): BelongsTo
     {
         return $this->belongsTo(self::class, 'parent_id');
     }
 
+    /** @return HasMany<ContentEntry, $this> */
     public function children(): HasMany
     {
         return $this->hasMany(self::class, 'parent_id');
     }
 
+    /** @return BelongsToMany<Term, $this> */
     public function terms(): BelongsToMany
     {
         return $this->belongsToMany(Term::class, 'content_entry_term');
     }
 
+    /** @return HasMany<ContentRevision, $this> */
     public function revisions(): HasMany
     {
         return $this->hasMany(ContentRevision::class);
     }
 
+    /** @return HasMany<ContentComment, $this> */
     public function comments(): HasMany
     {
         return $this->hasMany(ContentComment::class);
     }
 
+    /** @return HasMany<ContentComment, $this> */
     public function approvedComments(): HasMany
     {
         return $this->comments()
@@ -90,6 +134,7 @@ class ContentEntry extends Model
             ->latest();
     }
 
+    /** @return HasMany<ContentEntryView, $this> */
     public function views(): HasMany
     {
         return $this->hasMany(ContentEntryView::class);
@@ -109,7 +154,11 @@ class ContentEntry extends Model
         ContentEntryView::record($this);
     }
 
-    public function scopePublished(Builder $query): Builder
+    /**
+     * @param  Builder<ContentEntry>  $query
+     * @return Builder<ContentEntry>
+     */
+    protected function scopePublished(Builder $query): Builder
     {
         return $query
             ->where('status', PublicationStatus::Published)
@@ -120,17 +169,29 @@ class ContentEntry extends Model
             });
     }
 
-    public function scopeOfType(Builder $query, string $contentType): Builder
+    /**
+     * @param  Builder<ContentEntry>  $query
+     * @return Builder<ContentEntry>
+     */
+    protected function scopeOfType(Builder $query, string $contentType): Builder
     {
         return $query->where('content_type', $contentType);
     }
 
-    public function scopeForTerm(Builder $query, Term $term): Builder
+    /**
+     * @param  Builder<ContentEntry>  $query
+     * @return Builder<ContentEntry>
+     */
+    protected function scopeForTerm(Builder $query, Term $term): Builder
     {
         return $query->whereHas('terms', fn (Builder $query) => $query->whereKey($term->getKey()));
     }
 
-    public function scopeForLocale(Builder $query, ?string $locale = null): Builder
+    /**
+     * @param  Builder<ContentEntry>  $query
+     * @return Builder<ContentEntry>
+     */
+    protected function scopeForLocale(Builder $query, ?string $locale = null): Builder
     {
         $manager = app(LocaleManager::class);
 
@@ -175,7 +236,7 @@ class ContentEntry extends Model
 
     public function checkPassword(string $password): bool
     {
-        return $this->isPasswordProtected() && Hash::check($password, $this->password);
+        return $this->isPasswordProtected() && is_string($this->password) && Hash::check($password, $this->password);
     }
 
     public function setPasswordAttribute(?string $value): void
@@ -216,7 +277,15 @@ class ContentEntry extends Model
             return $custom;
         }
 
-        return $this->author?->name;
+        $author = $this->author;
+
+        if (! $author instanceof Model) {
+            return null;
+        }
+
+        $name = trim((string) ($author->getAttribute('name') ?? ''));
+
+        return $name !== '' ? $name : null;
     }
 
     public function featuredImageUrl(): ?string
@@ -304,7 +373,7 @@ class ContentEntry extends Model
     {
         return $this->terms()
             ->where('taxonomy', $taxonomy)
-            ->pluck('content_terms.id')
+            ->pluck('id')
             ->all();
     }
 
@@ -313,7 +382,7 @@ class ContentEntry extends Model
     {
         $keep = $this->terms()
             ->where('taxonomy', '!=', $taxonomy)
-            ->pluck('content_terms.id');
+            ->pluck('id');
 
         $this->terms()->sync($keep->merge($termIds)->unique()->values()->all());
     }
@@ -345,7 +414,7 @@ class ContentEntry extends Model
     {
         $attributes = [
             'title' => $revision->title,
-            'status' => $revision->status,
+            'status' => PublicationStatus::from($revision->status),
             'data' => $revision->data,
             'seo' => $revision->seo,
         ];

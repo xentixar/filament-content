@@ -2,10 +2,13 @@
 
 namespace Xentixar\FilamentContent\Http\Resources;
 
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Support\Collection;
 use Xentixar\FilamentContent\Facades\FilamentContent;
 use Xentixar\FilamentContent\Models\ContentEntry;
+use Xentixar\FilamentContent\Models\Term;
 
 /** @mixin ContentEntry */
 class ContentEntryResource extends JsonResource
@@ -37,15 +40,25 @@ class ContentEntryResource extends JsonResource
             'updated_at' => $this->updated_at?->toIso8601String(),
             'url' => $this->url(),
             'author_name' => $this->authorName(),
-            'author' => $this->whenLoaded('author', fn (): ?array => $this->author ? [
-                'id' => $this->author->id,
-                'name' => $this->author->name,
-            ] : null),
-            'terms' => $this->whenLoaded('terms', fn () => $this->terms->map(fn ($term): array => [
-                'taxonomy' => $term->taxonomy,
-                'slug' => $term->slug,
-                'name' => $term->name,
-            ])->values()),
+            'author' => $this->whenLoaded('author', function (): ?array {
+                $author = $this->author;
+
+                if (! $author instanceof Model) {
+                    return null;
+                }
+
+                return [
+                    'id' => $author->getKey(),
+                    'name' => $author->getAttribute('name'),
+                ];
+            }),
+            'terms' => $this->whenLoaded('terms', function (): Collection {
+                return $this->terms->map(fn (Term $term): array => [
+                    'taxonomy' => $term->taxonomy,
+                    'slug' => $term->slug,
+                    'name' => $term->name,
+                ])->values();
+            }),
         ];
     }
 }

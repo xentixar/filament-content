@@ -10,15 +10,17 @@ use Filament\Forms\Components\Select;
 use Filament\Notifications\Notification;
 use Filament\Resources\Pages\EditRecord;
 use Xentixar\FilamentContent\Filament\Resources\BlogPosts\BlogPostResource;
-use Xentixar\FilamentContent\Filament\Resources\Concerns\HasIconFormActions;
+use Xentixar\FilamentContent\Filament\Resources\Concerns\HasIconEditFormActions;
 use Xentixar\FilamentContent\Filament\Resources\Concerns\ManagesContentEntry;
 use Xentixar\FilamentContent\Filament\Resources\Concerns\ProvidesAiActions;
 use Xentixar\FilamentContent\Filament\StandardActions;
+use Xentixar\FilamentContent\Models\ContentEntry;
 use Xentixar\FilamentContent\Models\ContentRevision;
 
+/** @extends EditRecord<ContentEntry> */
 class EditBlogPost extends EditRecord
 {
-    use HasIconFormActions;
+    use HasIconEditFormActions;
     use ManagesContentEntry;
     use ProvidesAiActions;
 
@@ -45,7 +47,7 @@ class EditBlogPost extends EditRecord
                 Select::make('revision_id')
                     ->label('Revision')
                     ->required()
-                    ->options(fn (): array => $this->record
+                    ->options(fn (): array => $this->contentEntry()
                         ->revisions()
                         ->latest()
                         ->get()
@@ -57,10 +59,10 @@ class EditBlogPost extends EditRecord
             ->action(function (array $data): void {
                 $revision = ContentRevision::query()
                     ->whereKey($data['revision_id'])
-                    ->where('content_entry_id', $this->record->getKey())
+                    ->where('content_entry_id', $this->contentEntry()->getKey())
                     ->firstOrFail();
 
-                $this->record->restoreFromRevision($revision);
+                $this->contentEntry()->restoreFromRevision($revision);
                 $this->fillForm();
 
                 Notification::make()
@@ -68,5 +70,10 @@ class EditBlogPost extends EditRecord
                     ->title('Revision restored')
                     ->send();
             });
+    }
+
+    protected function contentEntry(): ContentEntry
+    {
+        return $this->getRecord();
     }
 }

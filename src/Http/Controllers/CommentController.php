@@ -2,6 +2,7 @@
 
 namespace Xentixar\FilamentContent\Http\Controllers;
 
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -44,11 +45,19 @@ class CommentController extends Controller
             ? CommentStatus::Pending
             : CommentStatus::Approved;
 
+        $user = auth()->user();
+        $guestName = $validated['author_name'] ?? 'Guest';
+        $guestEmail = $validated['author_email'] ?? null;
+
         ContentComment::query()->create([
             'content_entry_id' => $post->id,
             'user_id' => auth()->id(),
-            'author_name' => auth()->user()?->name ?? $validated['author_name'],
-            'author_email' => auth()->user()?->email ?? $validated['author_email'],
+            'author_name' => $user instanceof Model
+                ? (string) ($user->getAttribute('name') ?? $guestName)
+                : $guestName,
+            'author_email' => $user instanceof Model
+                ? ($user->getAttribute('email') ?? $guestEmail)
+                : $guestEmail,
             'body' => $validated['body'],
             'status' => $status,
         ]);

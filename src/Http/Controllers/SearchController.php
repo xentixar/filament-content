@@ -2,15 +2,16 @@
 
 namespace Xentixar\FilamentContent\Http\Controllers;
 
-use Illuminate\Contracts\View\View;
+use Illuminate\Contracts\View\View as ViewContract;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\View;
 use Xentixar\FilamentContent\ContentTypes\BlogPost;
 use Xentixar\FilamentContent\Facades\FilamentContent;
 
 class SearchController extends Controller
 {
-    public function index(Request $request): View
+    public function index(Request $request): ViewContract
     {
         $query = (string) $request->query('q', '');
 
@@ -23,6 +24,6 @@ class SearchController extends Controller
 
         $theme = FilamentContent::themes()->active();
 
-        return view($theme->page('blog.search'), compact('posts', 'query'));
+        return View::make($theme->page('blog.search'), compact('posts', 'query'));
     }
 }

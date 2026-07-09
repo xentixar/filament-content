@@ -33,6 +33,7 @@ class ModuleManager
 
     public function register(string $name, string $moduleClass): void
     {
+        /** @var class-string<Module> $moduleClass */
         $this->modules[$name] = $moduleClass;
     }
 
@@ -63,6 +64,12 @@ class ModuleManager
             $this->resolved->put($class, app($class));
         }
 
-        return $this->resolved->get($class);
+        $module = $this->resolved->get($class);
+
+        if (! $module instanceof Module) {
+            throw new \RuntimeException("Module [{$class}] could not be resolved.");
+        }
+
+        return $module;
     }
 }

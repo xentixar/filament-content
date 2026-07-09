@@ -16,6 +16,9 @@ class ScoutSearchDriver implements SearchDriver
         return 'scout';
     }
 
+    /**
+     * @return Builder<ContentEntry>
+     */
     public function search(string $query, ?string $contentType = null, ?string $locale = null): Builder
     {
         if (! trait_exists(Searchable::class)) {
@@ -39,14 +42,7 @@ class ScoutSearchDriver implements SearchDriver
             return $base->whereRaw('0 = 1');
         }
 
-        $ids = ScoutContentEntry::search($query)
-            ->query(fn (Builder $builder) => $builder
-                ->published()
-                ->whereNull('password')
-                ->forLocale($locale)
-                ->when($contentType !== null, fn (Builder $builder) => $builder->ofType($contentType)))
-            ->get()
-            ->pluck('id');
+        $ids = ScoutContentEntry::search($query)->get()->pluck('id');
 
         if ($ids->isEmpty()) {
             return $base->whereRaw('0 = 1');
