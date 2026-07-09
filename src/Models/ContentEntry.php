@@ -83,6 +83,11 @@ class ContentEntry extends Model
         return $query->where('content_type', $contentType);
     }
 
+    public function scopeForTerm(Builder $query, Term $term): Builder
+    {
+        return $query->whereHas('terms', fn (Builder $query) => $query->whereKey($term->getKey()));
+    }
+
     public function isPasswordProtected(): bool
     {
         return filled($this->password);

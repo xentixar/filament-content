@@ -25,7 +25,11 @@
             @if ($post->terms->isNotEmpty())
                 <p>
                     @foreach ($post->terms as $term)
-                        <span class="badge">{{ $term->name }}</span>
+                        @if ($url = $term->url())
+                            <a href="{{ $url }}" class="badge">{{ $term->name }}</a>
+                        @else
+                            <span class="badge">{{ $term->name }}</span>
+                        @endif
                     @endforeach
                 </p>
             @endif

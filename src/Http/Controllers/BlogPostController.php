@@ -7,6 +7,9 @@ use Illuminate\Routing\Controller;
 use Xentixar\FilamentContent\ContentTypes\BlogPost;
 use Xentixar\FilamentContent\Facades\FilamentContent;
 use Xentixar\FilamentContent\Models\ContentEntry;
+use Xentixar\FilamentContent\Models\Term;
+use Xentixar\FilamentContent\Taxonomies\Category;
+use Xentixar\FilamentContent\Taxonomies\Tag;
 
 class BlogPostController extends Controller
 {
@@ -36,5 +39,35 @@ class BlogPostController extends Controller
         $theme = FilamentContent::themes()->active();
 
         return view($theme->page('blog.show'), compact('post'));
+    }
+
+    public function categoryArchive(string $slug): View
+    {
+        return $this->taxonomyArchive(Category::slug(), $slug);
+    }
+
+    public function tagArchive(string $slug): View
+    {
+        return $this->taxonomyArchive(Tag::slug(), $slug);
+    }
+
+    protected function taxonomyArchive(string $taxonomy, string $slug): View
+    {
+        $term = Term::query()
+            ->forTaxonomy($taxonomy)
+            ->where('slug', $slug)
+            ->firstOrFail();
+
+        $posts = ContentEntry::query()
+            ->published()
+            ->ofType(BlogPost::slug())
+            ->forTerm($term)
+            ->with('author')
+            ->latest('published_at')
+            ->paginate(12);
+
+        $theme = FilamentContent::themes()->active();
+
+        return view($theme->page('blog.taxonomy'), compact('term', 'posts'));
     }
 }

@@ -20,6 +20,12 @@ class FrontendModule extends BaseModule
             ->name('filament-content.')
             ->group(function (): void {
                 Route::get('/', [BlogPostController::class, 'index'])->name('blog.index');
+                Route::get('/category/{slug}', [BlogPostController::class, 'categoryArchive'])
+                    ->name('taxonomy.category')
+                    ->where('slug', '[a-z0-9\-]+');
+                Route::get('/tag/{slug}', [BlogPostController::class, 'tagArchive'])
+                    ->name('taxonomy.tag')
+                    ->where('slug', '[a-z0-9\-]+');
                 Route::get('/{slug}', [BlogPostController::class, 'show'])
                     ->name('blog.show')
                     ->where('slug', '[a-z0-9\-]+');

@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\Route;
 
 class Term extends Model
 {
@@ -46,5 +47,16 @@ class Term extends Model
     public function scopeForTaxonomy(Builder $query, string $taxonomy): Builder
     {
         return $query->where('taxonomy', $taxonomy);
+    }
+
+    public function url(): ?string
+    {
+        $route = "filament-content.taxonomy.{$this->taxonomy}";
+
+        if (! Route::has($route)) {
+            return null;
+        }
+
+        return route($route, $this->slug);
     }
 }

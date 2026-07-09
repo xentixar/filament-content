@@ -90,6 +90,16 @@
             margin-right: 0.25rem;
         }
 
+        a.badge {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        a.badge:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
         .pagination {
             display: flex;
             gap: 0.5rem;
