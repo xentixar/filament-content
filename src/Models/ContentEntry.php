@@ -4,14 +4,14 @@ namespace Xentixar\FilamentContent\Models;
 
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Facades\Hash;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Facades\Hash;
+use Xentixar\FilamentContent\Blocks\BlockRegistry;
 use Xentixar\FilamentContent\Enums\CommentStatus;
 use Xentixar\FilamentContent\Enums\PublicationStatus;
-use Xentixar\FilamentContent\Blocks\BlockRegistry;
 use Xentixar\FilamentContent\Localization\LocaleManager;
 use Xentixar\FilamentContent\Media\MediaPath;
 use Xentixar\FilamentContent\Taxonomies\TaxonomyRegistry;

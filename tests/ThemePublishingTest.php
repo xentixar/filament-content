@@ -2,6 +2,7 @@
 
 namespace Xentixar\FilamentContent\Tests;
 
+use Xentixar\FilamentContent\FilamentContentServiceProvider;
 use Xentixar\FilamentContent\Themes\ThemeRegistry;
 
 class ThemePublishingTest extends TestCase
@@ -29,7 +30,7 @@ class ThemePublishingTest extends TestCase
 
     public function test_theme_views_are_publishable(): void
     {
-        $provider = new \ReflectionClass(\Xentixar\FilamentContent\FilamentContentServiceProvider::class);
+        $provider = new \ReflectionClass(FilamentContentServiceProvider::class);
         $packageRoot = dirname($provider->getFileName(), 2);
         $defaultThemeViews = $packageRoot.'/resources/themes/default/views';
 

@@ -4,6 +4,8 @@ namespace Xentixar\FilamentContent\Tests;
 
 use Xentixar\FilamentContent\ContentTypes\BlogPost;
 use Xentixar\FilamentContent\Models\ContentEntry;
+use Xentixar\FilamentContent\Models\Term;
+use Xentixar\FilamentContent\Taxonomies\Category;
 
 class SeoTest extends TestCase
 {
@@ -113,8 +115,8 @@ class SeoTest extends TestCase
 
     public function test_taxonomy_page_includes_page_meta_tags(): void
     {
-        $term = \Xentixar\FilamentContent\Models\Term::query()->create([
-            'taxonomy' => \Xentixar\FilamentContent\Taxonomies\Category::slug(),
+        $term = Term::query()->create([
+            'taxonomy' => Category::slug(),
             'slug' => 'news',
             'name' => 'News',
             'description' => 'Latest news and updates.',

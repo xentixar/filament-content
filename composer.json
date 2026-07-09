@@ -60,6 +60,12 @@
     "config": {
         "sort-packages": true
     },
+    "scripts": {
+        "test": "phpunit",
+        "test:coverage": "phpunit --coverage-text",
+        "format": "pint",
+        "format:check": "pint --test"
+    },
     "minimum-stability": "stable",
     "prefer-stable": true
 }

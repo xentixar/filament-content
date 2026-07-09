@@ -6,7 +6,7 @@ use Filament\Support\Contracts\HasColor;
 use Filament\Support\Contracts\HasIcon;
 use Filament\Support\Contracts\HasLabel;
 
-enum PublicationStatus: string implements HasColor, HasLabel, HasIcon
+enum PublicationStatus: string implements HasColor, HasIcon, HasLabel
 {
     case Draft = 'draft';
     case PendingReview = 'pending_review';
@@ -46,7 +46,7 @@ enum PublicationStatus: string implements HasColor, HasLabel, HasIcon
             self::PendingReview => 'heroicon-o-clock',
             self::Scheduled => 'heroicon-o-calendar',
             self::Published => 'heroicon-o-check-circle',
-            self::Archived => 'heroicon-o-archive',  
+            self::Archived => 'heroicon-o-archive',
             self::Private => 'heroicon-o-lock',
         };
     }

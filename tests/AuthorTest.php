@@ -4,7 +4,6 @@ namespace Xentixar\FilamentContent\Tests;
 
 use Xentixar\FilamentContent\ContentTypes\BlogPost;
 use Xentixar\FilamentContent\Models\ContentEntry;
-use Xentixar\FilamentContent\Tests\User;
 
 class AuthorTest extends TestCase
 {

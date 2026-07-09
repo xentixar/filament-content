@@ -6,12 +6,12 @@ use Filament\Forms\Components\Builder;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Textarea;
-use Xentixar\FilamentContent\Media\MediaPath;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Xentixar\FilamentContent\Facades\FilamentContent;
 use Xentixar\FilamentContent\Filament\Resources\BlogPosts\BlogPostResource;
 use Xentixar\FilamentContent\Filament\StandardActions;
+use Xentixar\FilamentContent\Media\MediaPath;
 use Xentixar\FilamentContent\Taxonomies\Category;
 use Xentixar\FilamentContent\Taxonomies\Tag;
 

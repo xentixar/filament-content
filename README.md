@@ -1,5 +1,8 @@
 # Filament Content
 
+[![Tests](https://github.com/xentixar/filament-content/actions/workflows/tests.yml/badge.svg)](https://github.com/xentixar/filament-content/actions/workflows/tests.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 A modular content management plugin for [Filament](https://filamentphp.com) and Laravel. Manage blog posts, categories, tags, and more from your admin panel, with an optional public frontend, SEO tools, and a headless API.
 
 ## Features

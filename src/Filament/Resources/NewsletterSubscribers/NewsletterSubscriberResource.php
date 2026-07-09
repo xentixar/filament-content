@@ -11,6 +11,7 @@ use Filament\Schemas\Schema;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
+use Illuminate\Contracts\Support\Htmlable;
 use Xentixar\FilamentContent\Enums\NewsletterStatus;
 use Xentixar\FilamentContent\Filament\Resources\Concerns\UsesAdminPanelNavigation;
 use Xentixar\FilamentContent\Filament\Resources\NewsletterSubscribers\Pages\ListNewsletterSubscribers;
@@ -20,6 +21,7 @@ use Xentixar\FilamentContent\Models\NewsletterSubscriber;
 class NewsletterSubscriberResource extends Resource
 {
     use UsesAdminPanelNavigation;
+
     protected static ?string $model = NewsletterSubscriber::class;
 
     protected static ?string $navigationLabel = 'Newsletter';
@@ -30,7 +32,7 @@ class NewsletterSubscriberResource extends Resource
 
     protected static ?int $navigationSort = 25;
 
-    public static function getNavigationIcon(): string|\BackedEnum|\Illuminate\Contracts\Support\Htmlable|null
+    public static function getNavigationIcon(): string|\BackedEnum|Htmlable|null
     {
         return 'heroicon-o-envelope';
     }

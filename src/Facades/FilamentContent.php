@@ -15,7 +15,7 @@ use Xentixar\FilamentContent\FilamentContentManager;
  * @method static \Xentixar\FilamentContent\Localization\LocaleManager locale()
  * @method static mixed config(string $key, mixed $default = null)
  *
- * @see \Xentixar\FilamentContent\FilamentContentManager
+ * @see FilamentContentManager
  */
 class FilamentContent extends Facade
 {

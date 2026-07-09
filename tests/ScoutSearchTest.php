@@ -2,6 +2,7 @@
 
 namespace Xentixar\FilamentContent\Tests;
 
+use Laravel\Scout\ScoutServiceProvider;
 use Xentixar\FilamentContent\ContentTypes\BlogPost;
 use Xentixar\FilamentContent\Models\ContentEntry;
 use Xentixar\FilamentContent\Models\ScoutContentEntry;
@@ -13,7 +14,7 @@ class ScoutSearchTest extends TestCase
     {
         return [
             ...parent::getPackageProviders($app),
-            \Laravel\Scout\ScoutServiceProvider::class,
+            ScoutServiceProvider::class,
         ];
     }
 

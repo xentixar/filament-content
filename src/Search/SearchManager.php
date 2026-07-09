@@ -2,6 +2,7 @@
 
 namespace Xentixar\FilamentContent\Search;
 
+use Illuminate\Database\Eloquent\Builder;
 use InvalidArgumentException;
 use Xentixar\FilamentContent\Contracts\SearchDriver;
 use Xentixar\FilamentContent\Search\Drivers\DatabaseSearchDriver;
@@ -29,7 +30,7 @@ class SearchManager
         return app($class);
     }
 
-    public function search(string $query, ?string $contentType = null, ?string $locale = null): \Illuminate\Database\Eloquent\Builder
+    public function search(string $query, ?string $contentType = null, ?string $locale = null): Builder
     {
         return $this->driver()->search($query, $contentType, $locale);
     }

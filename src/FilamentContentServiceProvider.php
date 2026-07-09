@@ -4,8 +4,8 @@ namespace Xentixar\FilamentContent;
 
 use Spatie\LaravelPackageTools\Package;
 use Spatie\LaravelPackageTools\PackageServiceProvider;
-use Xentixar\FilamentContent\Commands\InstallCommand;
 use Xentixar\FilamentContent\Blocks\BlockRegistry;
+use Xentixar\FilamentContent\Commands\InstallCommand;
 use Xentixar\FilamentContent\ContentTypes\ContentTypeRegistry;
 use Xentixar\FilamentContent\Localization\LocaleManager;
 use Xentixar\FilamentContent\Modules\ModuleManager;

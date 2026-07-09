@@ -16,6 +16,7 @@ use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
+use Filament\Schemas\Components\Component;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
@@ -30,6 +31,7 @@ use Xentixar\FilamentContent\Contracts\ContentType;
 use Xentixar\FilamentContent\Contracts\Taxonomy;
 use Xentixar\FilamentContent\Enums\PublicationStatus;
 use Xentixar\FilamentContent\Facades\FilamentContent;
+use Xentixar\FilamentContent\Filament\AdminPanel;
 use Xentixar\FilamentContent\Filament\StandardActions;
 use Xentixar\FilamentContent\Models\ContentEntry;
 use Xentixar\FilamentContent\Models\Term;
@@ -48,7 +50,7 @@ abstract class BaseContentType implements ContentType
 
     public static function navigationGroup(): ?string
     {
-        return \Xentixar\FilamentContent\Filament\AdminPanel::navigationGroup();
+        return AdminPanel::navigationGroup();
     }
 
     public static function navigationSort(): ?int
@@ -170,7 +172,7 @@ abstract class BaseContentType implements ContentType
         ];
     }
 
-    /** @return array<int, \Filament\Schemas\Components\Component> */
+    /** @return array<int, Component> */
     protected function publishingFields(): array
     {
         $fields = [];
@@ -232,13 +234,13 @@ abstract class BaseContentType implements ContentType
         return $fields;
     }
 
-    /** @return array<int, \Filament\Schemas\Components\Component> */
+    /** @return array<int, Component> */
     protected function contentFields(): array
     {
         return [];
     }
 
-    /** @return array<int, \Filament\Schemas\Components\Component> */
+    /** @return array<int, Component> */
     protected function taxonomyFields(): array
     {
         return FilamentContent::taxonomies()

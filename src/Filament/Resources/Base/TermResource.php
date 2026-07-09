@@ -3,6 +3,7 @@
 namespace Xentixar\FilamentContent\Filament\Resources\Base;
 
 use Filament\Resources\Resource;
+use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Database\Eloquent\Builder;
 use Xentixar\FilamentContent\Contracts\Taxonomy;
 use Xentixar\FilamentContent\Filament\Resources\Concerns\UsesAdminPanelNavigation;
@@ -11,6 +12,7 @@ use Xentixar\FilamentContent\Models\Term;
 abstract class TermResource extends Resource
 {
     use UsesAdminPanelNavigation;
+
     protected static ?string $model = Term::class;
 
     protected static ?string $recordTitleAttribute = 'name';
@@ -38,7 +40,7 @@ abstract class TermResource extends Resource
         return static::$taxonomy::pluralLabel();
     }
 
-    public static function getNavigationIcon(): string|\BackedEnum|\Illuminate\Contracts\Support\Htmlable|null
+    public static function getNavigationIcon(): string|\BackedEnum|Htmlable|null
     {
         return static::$taxonomy::navigationIcon();
     }

@@ -10,6 +10,7 @@ use Filament\Actions\EditAction;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
+use Filament\Schemas\Components\Component;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 use Filament\Tables\Columns\TextColumn;
@@ -55,7 +56,7 @@ abstract class BaseTaxonomy implements Taxonomy
             ]);
     }
 
-    /** @return array<int, \Filament\Schemas\Components\Component> */
+    /** @return array<int, Component> */
     protected function termFields(): array
     {
         return [
@@ -75,7 +76,7 @@ abstract class BaseTaxonomy implements Taxonomy
         ];
     }
 
-    /** @return array<int, \Filament\Schemas\Components\Component> */
+    /** @return array<int, Component> */
     protected function hierarchyFields(): array
     {
         if (! static::hierarchical()) {

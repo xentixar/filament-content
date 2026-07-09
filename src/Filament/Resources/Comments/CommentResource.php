@@ -10,6 +10,7 @@ use Filament\Schemas\Schema;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
+use Illuminate\Contracts\Support\Htmlable;
 use Xentixar\FilamentContent\Enums\CommentStatus;
 use Xentixar\FilamentContent\Filament\Resources\Comments\Pages\ListComments;
 use Xentixar\FilamentContent\Filament\Resources\Concerns\UsesAdminPanelNavigation;
@@ -19,11 +20,12 @@ use Xentixar\FilamentContent\Models\ContentComment;
 class CommentResource extends Resource
 {
     use UsesAdminPanelNavigation;
+
     protected static ?string $model = ContentComment::class;
 
     protected static ?int $navigationSort = 20;
 
-    public static function getNavigationIcon(): string|\BackedEnum|\Illuminate\Contracts\Support\Htmlable|null
+    public static function getNavigationIcon(): string|\BackedEnum|Htmlable|null
     {
         return 'heroicon-o-chat-bubble-left-right';
     }

@@ -3,7 +3,6 @@
 namespace Xentixar\FilamentContent\Tests;
 
 use Xentixar\FilamentContent\ContentTypes\BlogPost;
-use Xentixar\FilamentContent\Facades\FilamentContent;
 use Xentixar\FilamentContent\Localization\LocaleManager;
 use Xentixar\FilamentContent\Models\ContentEntry;
 

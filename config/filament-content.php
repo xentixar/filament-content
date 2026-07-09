@@ -1,5 +1,13 @@
 <?php
 
+use Xentixar\FilamentContent\Blocks\HeadingBlock;
+use Xentixar\FilamentContent\Blocks\ParagraphBlock;
+use Xentixar\FilamentContent\Blocks\QuoteBlock;
+use Xentixar\FilamentContent\ContentTypes\BlogPost;
+use Xentixar\FilamentContent\Taxonomies\Category;
+use Xentixar\FilamentContent\Taxonomies\Tag;
+use Xentixar\FilamentContent\Themes\DefaultTheme;
+
 return [
 
     /*
@@ -37,7 +45,7 @@ return [
     */
 
     'content_types' => [
-        Xentixar\FilamentContent\ContentTypes\BlogPost::class,
+        BlogPost::class,
     ],
 
     /*
@@ -51,8 +59,8 @@ return [
     */
 
     'taxonomies' => [
-        Xentixar\FilamentContent\Taxonomies\Category::class,
-        Xentixar\FilamentContent\Taxonomies\Tag::class,
+        Category::class,
+        Tag::class,
     ],
 
     /*
@@ -90,7 +98,7 @@ return [
     */
 
     'themes' => [
-        Xentixar\FilamentContent\Themes\DefaultTheme::class,
+        DefaultTheme::class,
     ],
 
     /*
@@ -177,9 +185,9 @@ return [
     */
 
     'blocks' => [
-        Xentixar\FilamentContent\Blocks\HeadingBlock::class,
-        Xentixar\FilamentContent\Blocks\ParagraphBlock::class,
-        Xentixar\FilamentContent\Blocks\QuoteBlock::class,
+        HeadingBlock::class,
+        ParagraphBlock::class,
+        QuoteBlock::class,
     ],
 
     /*
