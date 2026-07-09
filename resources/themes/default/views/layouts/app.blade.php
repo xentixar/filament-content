@@ -113,9 +113,24 @@
 <body>
     <div class="container">
         <header class="site-header">
-            <h1 class="site-title">
-                <a href="{{ route('filament-content.blog.index') }}">{{ config('app.name') }}</a>
-            </h1>
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;">
+                <h1 class="site-title">
+                    <a href="{{ route('filament-content.blog.index') }}">{{ config('app.name') }}</a>
+                </h1>
+
+                @if (\Xentixar\FilamentContent\Facades\FilamentContent::modules()->enabled('search'))
+                    <form method="get" action="{{ route('filament-content.blog.search') }}" style="display: flex; gap: 0.5rem;">
+                        <input
+                            type="search"
+                            name="q"
+                            value="{{ request('q') }}"
+                            placeholder="Search..."
+                            aria-label="Search"
+                            style="padding: 0.375rem 0.75rem; border: 1px solid var(--border); border-radius: 0.375rem; background: var(--surface); color: var(--text);"
+                        >
+                    </form>
+                @endif
+            </div>
         </header>
 
         <main>

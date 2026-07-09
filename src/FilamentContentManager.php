@@ -4,6 +4,7 @@ namespace Xentixar\FilamentContent;
 
 use Xentixar\FilamentContent\ContentTypes\ContentTypeRegistry;
 use Xentixar\FilamentContent\Modules\ModuleManager;
+use Xentixar\FilamentContent\Search\SearchManager;
 use Xentixar\FilamentContent\Taxonomies\TaxonomyRegistry;
 use Xentixar\FilamentContent\Themes\ThemeRegistry;
 
@@ -14,6 +15,7 @@ class FilamentContentManager
         protected ContentTypeRegistry $contentTypes,
         protected TaxonomyRegistry $taxonomies,
         protected ThemeRegistry $themes,
+        protected SearchManager $search,
     ) {}
 
     public function modules(): ModuleManager
@@ -34,6 +36,11 @@ class FilamentContentManager
     public function themes(): ThemeRegistry
     {
         return $this->themes;
+    }
+
+    public function search(): SearchManager
+    {
+        return $this->search;
     }
 
     public function config(string $key, mixed $default = null): mixed

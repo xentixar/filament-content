@@ -3,7 +3,9 @@
 namespace Xentixar\FilamentContent\Modules\Modules;
 
 use Illuminate\Support\Facades\Route;
+use Xentixar\FilamentContent\Facades\FilamentContent;
 use Xentixar\FilamentContent\Http\Controllers\BlogPostController;
+use Xentixar\FilamentContent\Http\Controllers\SearchController;
 use Xentixar\FilamentContent\Modules\BaseModule;
 
 class FrontendModule extends BaseModule
@@ -26,6 +28,11 @@ class FrontendModule extends BaseModule
                 Route::get('/tag/{slug}', [BlogPostController::class, 'tagArchive'])
                     ->name('taxonomy.tag')
                     ->where('slug', '[a-z0-9\-]+');
+
+                if (FilamentContent::modules()->enabled('search')) {
+                    Route::get('/search', [SearchController::class, 'index'])->name('blog.search');
+                }
+
                 Route::get('/{slug}', [BlogPostController::class, 'show'])
                     ->name('blog.show')
                     ->where('slug', '[a-z0-9\-]+');

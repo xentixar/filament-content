@@ -1,0 +1,33 @@
+<?php
+
+namespace Xentixar\FilamentContent\Search;
+
+use InvalidArgumentException;
+use Xentixar\FilamentContent\Contracts\SearchDriver;
+use Xentixar\FilamentContent\Search\Drivers\DatabaseSearchDriver;
+
+class SearchManager
+{
+    /** @var array<string, class-string<SearchDriver>> */
+    protected array $drivers = [
+        'database' => DatabaseSearchDriver::class,
+    ];
+
+    public function driver(?string $name = null): SearchDriver
+    {
+        $name ??= (string) config('filament-content.search.driver', 'database');
+
+        $class = $this->drivers[$name] ?? null;
+
+        if ($class === null) {
+            throw new InvalidArgumentException("Search driver [{$name}] is not registered.");
+        }
+
+        return app($class);
+    }
+
+    public function search(string $query, ?string $contentType = null): \Illuminate\Database\Eloquent\Builder
+    {
+        return $this->driver()->search($query, $contentType);
+    }
+}
