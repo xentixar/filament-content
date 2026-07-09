@@ -208,6 +208,17 @@ class ContentEntry extends Model
         return $this->data['excerpt'] ?? null;
     }
 
+    public function authorName(): ?string
+    {
+        $custom = trim((string) ($this->data['author_name'] ?? ''));
+
+        if ($custom !== '') {
+            return $custom;
+        }
+
+        return $this->author?->name;
+    }
+
     public function featuredImageUrl(): ?string
     {
         return MediaPath::url($this->data['featured_image'] ?? null);
@@ -274,10 +285,10 @@ class ContentEntry extends Model
             $data['datePublished'] = $this->published_at->toIso8601String();
         }
 
-        if ($this->author) {
+        if ($authorName = $this->authorName()) {
             $data['author'] = [
                 '@type' => 'Person',
-                'name' => $this->author->name,
+                'name' => $authorName,
             ];
         }
 

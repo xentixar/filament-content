@@ -4,11 +4,14 @@ namespace Xentixar\FilamentContent\Filament\Resources\Tags\Pages;
 
 use Filament\Actions\DeleteAction;
 use Filament\Resources\Pages\EditRecord;
+use Xentixar\FilamentContent\Filament\Resources\Concerns\HasIconFormActions;
 use Xentixar\FilamentContent\Filament\Resources\Concerns\RedirectsToResourceIndex;
 use Xentixar\FilamentContent\Filament\Resources\Tags\TagResource;
+use Xentixar\FilamentContent\Filament\StandardActions;
 
 class EditTag extends EditRecord
 {
+    use HasIconFormActions;
     use RedirectsToResourceIndex;
 
     protected static string $resource = TagResource::class;
@@ -16,7 +19,7 @@ class EditTag extends EditRecord
     protected function getHeaderActions(): array
     {
         return [
-            DeleteAction::make(),
+            StandardActions::delete(DeleteAction::make()),
         ];
     }
 }

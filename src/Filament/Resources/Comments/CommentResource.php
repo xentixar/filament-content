@@ -12,10 +12,13 @@ use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 use Xentixar\FilamentContent\Enums\CommentStatus;
 use Xentixar\FilamentContent\Filament\Resources\Comments\Pages\ListComments;
+use Xentixar\FilamentContent\Filament\Resources\Concerns\UsesAdminPanelNavigation;
+use Xentixar\FilamentContent\Filament\StandardActions;
 use Xentixar\FilamentContent\Models\ContentComment;
 
 class CommentResource extends Resource
 {
+    use UsesAdminPanelNavigation;
     protected static ?string $model = ContentComment::class;
 
     protected static ?int $navigationSort = 20;
@@ -23,11 +26,6 @@ class CommentResource extends Resource
     public static function getNavigationIcon(): string|\BackedEnum|\Illuminate\Contracts\Support\Htmlable|null
     {
         return 'heroicon-o-chat-bubble-left-right';
-    }
-
-    public static function getNavigationGroup(): ?string
-    {
-        return 'Content';
     }
 
     public static function form(Schema $schema): Schema
@@ -74,10 +72,10 @@ class CommentResource extends Resource
                     ->color('danger')
                     ->visible(fn (ContentComment $record): bool => $record->status !== CommentStatus::Spam)
                     ->action(fn (ContentComment $record) => $record->update(['status' => CommentStatus::Spam])),
-                DeleteAction::make(),
+                StandardActions::delete(DeleteAction::make()),
             ])
             ->toolbarActions([
-                DeleteBulkAction::make(),
+                StandardActions::deleteBulk(DeleteBulkAction::make()),
             ]);
     }
 

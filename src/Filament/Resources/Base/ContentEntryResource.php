@@ -5,10 +5,12 @@ namespace Xentixar\FilamentContent\Filament\Resources\Base;
 use Filament\Resources\Resource;
 use Illuminate\Database\Eloquent\Builder;
 use Xentixar\FilamentContent\Contracts\ContentType;
+use Xentixar\FilamentContent\Filament\Resources\Concerns\UsesAdminPanelNavigation;
 use Xentixar\FilamentContent\Models\ContentEntry;
 
 abstract class ContentEntryResource extends Resource
 {
+    use UsesAdminPanelNavigation;
     protected static ?string $model = ContentEntry::class;
 
     protected static ?string $recordTitleAttribute = 'title';
@@ -39,11 +41,6 @@ abstract class ContentEntryResource extends Resource
     public static function getNavigationIcon(): string|\BackedEnum|\Illuminate\Contracts\Support\Htmlable|null
     {
         return static::$contentType::navigationIcon();
-    }
-
-    public static function getNavigationGroup(): ?string
-    {
-        return static::$contentType::navigationGroup();
     }
 
     public static function getNavigationSort(): ?int

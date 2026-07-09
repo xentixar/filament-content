@@ -12,16 +12,7 @@
             <header>
                 <h1>{{ $post->title }}</h1>
 
-                <p class="article-meta">
-                    @if ($post->published_at)
-                        <time datetime="{{ $post->published_at->toDateString() }}">{{ $post->published_at->format('j F Y') }}</time>
-                        <span aria-hidden="true"> · </span>
-                    @endif
-                    {{ $post->readingTime() }} min
-                    @if ($post->author)
-                        <span aria-hidden="true"> · </span>{{ $post->author->name }}
-                    @endif
-                </p>
+                @include($fcTheme->component('post-meta'), ['post' => $post])
 
                 @if ($post->terms->isNotEmpty())
                     <div class="badge-row">

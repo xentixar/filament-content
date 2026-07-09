@@ -12,11 +12,14 @@ use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 use Xentixar\FilamentContent\Enums\NewsletterStatus;
+use Xentixar\FilamentContent\Filament\Resources\Concerns\UsesAdminPanelNavigation;
 use Xentixar\FilamentContent\Filament\Resources\NewsletterSubscribers\Pages\ListNewsletterSubscribers;
+use Xentixar\FilamentContent\Filament\StandardActions;
 use Xentixar\FilamentContent\Models\NewsletterSubscriber;
 
 class NewsletterSubscriberResource extends Resource
 {
+    use UsesAdminPanelNavigation;
     protected static ?string $model = NewsletterSubscriber::class;
 
     protected static ?string $navigationLabel = 'Newsletter';
@@ -30,11 +33,6 @@ class NewsletterSubscriberResource extends Resource
     public static function getNavigationIcon(): string|\BackedEnum|\Illuminate\Contracts\Support\Htmlable|null
     {
         return 'heroicon-o-envelope';
-    }
-
-    public static function getNavigationGroup(): ?string
-    {
-        return 'Content';
     }
 
     public static function form(Schema $schema): Schema
@@ -91,10 +89,10 @@ class NewsletterSubscriberResource extends Resource
                         'subscribed_at' => now(),
                         'unsubscribed_at' => null,
                     ])),
-                DeleteAction::make(),
+                StandardActions::delete(DeleteAction::make()),
             ])
             ->toolbarActions([
-                DeleteBulkAction::make(),
+                StandardActions::deleteBulk(DeleteBulkAction::make()),
             ]);
     }
 

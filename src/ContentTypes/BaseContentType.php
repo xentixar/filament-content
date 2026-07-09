@@ -30,6 +30,7 @@ use Xentixar\FilamentContent\Contracts\ContentType;
 use Xentixar\FilamentContent\Contracts\Taxonomy;
 use Xentixar\FilamentContent\Enums\PublicationStatus;
 use Xentixar\FilamentContent\Facades\FilamentContent;
+use Xentixar\FilamentContent\Filament\StandardActions;
 use Xentixar\FilamentContent\Models\ContentEntry;
 use Xentixar\FilamentContent\Models\Term;
 
@@ -47,7 +48,7 @@ abstract class BaseContentType implements ContentType
 
     public static function navigationGroup(): ?string
     {
-        return 'Content';
+        return \Xentixar\FilamentContent\Filament\AdminPanel::navigationGroup();
     }
 
     public static function navigationSort(): ?int
@@ -84,9 +85,10 @@ abstract class BaseContentType implements ContentType
                 TextColumn::make('status')
                     ->badge()
                     ->formatStateUsing(fn (PublicationStatus $state): string => $state->getLabel()),
-                TextColumn::make('author.name')
+                TextColumn::make('author_display_name')
                     ->label('Author')
-                    ->toggleable(),
+                    ->toggleable()
+                    ->getStateUsing(fn (ContentEntry $record): ?string => $record->authorName()),
                 TextColumn::make('published_at')
                     ->dateTime()
                     ->sortable(),
@@ -104,16 +106,16 @@ abstract class BaseContentType implements ContentType
                 TrashedFilter::make(),
             ])
             ->recordActions([
-                EditAction::make(),
-                DeleteAction::make(),
-                ForceDeleteAction::make(),
-                RestoreAction::make(),
+                StandardActions::edit(EditAction::make()),
+                StandardActions::delete(DeleteAction::make()),
+                StandardActions::forceDelete(ForceDeleteAction::make()),
+                StandardActions::restore(RestoreAction::make()),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
-                    DeleteBulkAction::make(),
-                    ForceDeleteBulkAction::make(),
-                    RestoreBulkAction::make(),
+                    StandardActions::deleteBulk(DeleteBulkAction::make()),
+                    StandardActions::forceDeleteBulk(ForceDeleteBulkAction::make()),
+                    StandardActions::restoreBulk(RestoreBulkAction::make()),
                 ]),
             ]);
     }
@@ -207,6 +209,11 @@ abstract class BaseContentType implements ContentType
             ))
             ->default(PublicationStatus::Draft)
             ->required();
+        $fields[] = TextInput::make('data.author_name')
+            ->label('Author display name')
+            ->maxLength(255)
+            ->columnSpanFull()
+            ->helperText('Optional. When set, this is shown on the blog instead of your account name.');
         $fields[] = DateTimePicker::make('published_at');
         $fields[] = DateTimePicker::make('scheduled_at');
         $fields[] = TextInput::make('password')

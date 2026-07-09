@@ -5,6 +5,7 @@ namespace Xentixar\FilamentContent\Filament\Resources\Tags\Pages;
 use Filament\Actions\CreateAction;
 use Filament\Resources\Pages\ListRecords;
 use Xentixar\FilamentContent\Filament\Resources\Tags\TagResource;
+use Xentixar\FilamentContent\Filament\StandardActions;
 
 class ListTags extends ListRecords
 {
@@ -13,7 +14,7 @@ class ListTags extends ListRecords
     protected function getHeaderActions(): array
     {
         return [
-            CreateAction::make(),
+            StandardActions::create(CreateAction::make()),
         ];
     }
 }

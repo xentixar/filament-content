@@ -10,12 +10,15 @@ use Filament\Forms\Components\Select;
 use Filament\Notifications\Notification;
 use Filament\Resources\Pages\EditRecord;
 use Xentixar\FilamentContent\Filament\Resources\BlogPosts\BlogPostResource;
+use Xentixar\FilamentContent\Filament\Resources\Concerns\HasIconFormActions;
 use Xentixar\FilamentContent\Filament\Resources\Concerns\ManagesContentEntry;
 use Xentixar\FilamentContent\Filament\Resources\Concerns\ProvidesAiActions;
+use Xentixar\FilamentContent\Filament\StandardActions;
 use Xentixar\FilamentContent\Models\ContentRevision;
 
 class EditBlogPost extends EditRecord
 {
+    use HasIconFormActions;
     use ManagesContentEntry;
     use ProvidesAiActions;
 
@@ -26,9 +29,9 @@ class EditBlogPost extends EditRecord
         return [
             ...$this->aiHeaderActions(),
             $this->restoreRevisionAction(),
-            DeleteAction::make(),
-            ForceDeleteAction::make(),
-            RestoreAction::make(),
+            StandardActions::delete(DeleteAction::make()),
+            StandardActions::forceDelete(ForceDeleteAction::make()),
+            StandardActions::restore(RestoreAction::make()),
         ];
     }
 

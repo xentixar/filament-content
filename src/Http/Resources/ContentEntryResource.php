@@ -36,6 +36,7 @@ class ContentEntryResource extends JsonResource
             'published_at' => $this->published_at?->toIso8601String(),
             'updated_at' => $this->updated_at?->toIso8601String(),
             'url' => $this->url(),
+            'author_name' => $this->authorName(),
             'author' => $this->whenLoaded('author', fn (): ?array => $this->author ? [
                 'id' => $this->author->id,
                 'name' => $this->author->name,

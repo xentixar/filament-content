@@ -42,6 +42,7 @@ class UpsertBlogPostRequest extends FormRequest
             'status' => ['required', Rule::enum(PublicationStatus::class)],
             'data' => ['nullable', 'array'],
             'data.excerpt' => ['nullable', 'string', 'max:500'],
+            'data.author_name' => ['nullable', 'string', 'max:255'],
             'data.body' => ['nullable', 'string'],
             'seo' => ['nullable', 'array'],
             'seo.meta_title' => ['nullable', 'string', 'max:255'],

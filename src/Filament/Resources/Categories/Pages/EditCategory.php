@@ -5,10 +5,13 @@ namespace Xentixar\FilamentContent\Filament\Resources\Categories\Pages;
 use Filament\Actions\DeleteAction;
 use Filament\Resources\Pages\EditRecord;
 use Xentixar\FilamentContent\Filament\Resources\Categories\CategoryResource;
+use Xentixar\FilamentContent\Filament\Resources\Concerns\HasIconFormActions;
 use Xentixar\FilamentContent\Filament\Resources\Concerns\RedirectsToResourceIndex;
+use Xentixar\FilamentContent\Filament\StandardActions;
 
 class EditCategory extends EditRecord
 {
+    use HasIconFormActions;
     use RedirectsToResourceIndex;
 
     protected static string $resource = CategoryResource::class;
@@ -16,7 +19,7 @@ class EditCategory extends EditRecord
     protected function getHeaderActions(): array
     {
         return [
-            DeleteAction::make(),
+            StandardActions::delete(DeleteAction::make()),
         ];
     }
 }

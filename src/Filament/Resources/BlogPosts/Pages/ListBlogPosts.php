@@ -5,6 +5,7 @@ namespace Xentixar\FilamentContent\Filament\Resources\BlogPosts\Pages;
 use Filament\Actions\CreateAction;
 use Filament\Resources\Pages\ListRecords;
 use Xentixar\FilamentContent\Filament\Resources\BlogPosts\BlogPostResource;
+use Xentixar\FilamentContent\Filament\StandardActions;
 
 class ListBlogPosts extends ListRecords
 {
@@ -13,7 +14,7 @@ class ListBlogPosts extends ListRecords
     protected function getHeaderActions(): array
     {
         return [
-            CreateAction::make(),
+            StandardActions::create(CreateAction::make()),
         ];
     }
 }

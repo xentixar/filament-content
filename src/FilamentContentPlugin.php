@@ -5,6 +5,7 @@ namespace Xentixar\FilamentContent;
 use Filament\Contracts\Plugin;
 use Filament\Panel;
 use Xentixar\FilamentContent\Facades\FilamentContent;
+use Xentixar\FilamentContent\Filament\AdminPanel;
 use Xentixar\FilamentContent\Filament\Resources\Comments\CommentResource;
 use Xentixar\FilamentContent\Filament\Resources\NewsletterSubscribers\NewsletterSubscriberResource;
 
@@ -31,7 +32,7 @@ class FilamentContentPlugin implements Plugin
     public function register(Panel $panel): void
     {
         $panel->navigationGroups([
-            'Content',
+            AdminPanel::navigationGroup(),
         ]);
 
         $resources = [

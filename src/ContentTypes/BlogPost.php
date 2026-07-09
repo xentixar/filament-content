@@ -11,6 +11,7 @@ use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Xentixar\FilamentContent\Facades\FilamentContent;
 use Xentixar\FilamentContent\Filament\Resources\BlogPosts\BlogPostResource;
+use Xentixar\FilamentContent\Filament\StandardActions;
 use Xentixar\FilamentContent\Taxonomies\Category;
 use Xentixar\FilamentContent\Taxonomies\Tag;
 
@@ -64,6 +65,8 @@ class BlogPost extends BaseContentType
                 ->label('Content blocks')
                 ->blocks(FilamentContent::blocks()->filamentBlocks())
                 ->collapsible()
+                ->addAction(fn ($action) => StandardActions::add($action))
+                ->deleteAction(fn ($action) => StandardActions::remove($action))
                 ->columnSpanFull();
         } else {
             $fields[] = RichEditor::make('body')
@@ -89,23 +92,24 @@ class BlogPost extends BaseContentType
             TextColumn::make('data.excerpt')
                 ->label('Excerpt')
                 ->limit(50)
-                ->toggleable(),
+                ->toggleable(isToggledHiddenByDefault: true),
             TextColumn::make('terms.name')
                 ->label('Categories')
                 ->badge()
-                ->toggleable()
+                ->toggleable(isToggledHiddenByDefault: true)
                 ->getStateUsing(fn ($record) => $record->terms()->where('taxonomy', Category::slug())->pluck('name')),
             TextColumn::make('tags')
                 ->label('Tags')
                 ->badge()
-                ->toggleable()
+                ->toggleable(isToggledHiddenByDefault: true)
                 ->getStateUsing(fn ($record) => $record->terms()->where('taxonomy', Tag::slug())->pluck('name')),
             TextColumn::make('status')
                 ->badge()
                 ->formatStateUsing(fn ($state) => $state->getLabel()),
-            TextColumn::make('author.name')
+            TextColumn::make('author_display_name')
                 ->label('Author')
-                ->toggleable(),
+                ->toggleable(isToggledHiddenByDefault: true)
+                ->getStateUsing(fn ($record) => $record->authorName()),
             TextColumn::make('published_at')
                 ->dateTime()
                 ->sortable(),
@@ -115,6 +119,7 @@ class BlogPost extends BaseContentType
             $columns[] = TextColumn::make('views_count')
                 ->counts('views')
                 ->label('Views')
+                ->badge()
                 ->sortable();
         }
 

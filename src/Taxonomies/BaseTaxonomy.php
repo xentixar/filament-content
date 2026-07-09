@@ -18,6 +18,7 @@ use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rules\Unique;
 use Xentixar\FilamentContent\Contracts\Taxonomy;
+use Xentixar\FilamentContent\Filament\StandardActions;
 use Xentixar\FilamentContent\Models\Term;
 
 abstract class BaseTaxonomy implements Taxonomy
@@ -109,6 +110,7 @@ abstract class BaseTaxonomy implements Taxonomy
                 TextColumn::make('entries_count')
                     ->counts('entries')
                     ->label('Used by')
+                    ->badge()
                     ->sortable(),
                 TextColumn::make('updated_at')
                     ->dateTime()
@@ -117,12 +119,12 @@ abstract class BaseTaxonomy implements Taxonomy
             ])
             ->defaultSort('name')
             ->recordActions([
-                EditAction::make(),
-                DeleteAction::make(),
+                StandardActions::edit(EditAction::make()),
+                StandardActions::delete(DeleteAction::make()),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
-                    DeleteBulkAction::make(),
+                    StandardActions::deleteBulk(DeleteBulkAction::make()),
                 ]),
             ]);
     }
