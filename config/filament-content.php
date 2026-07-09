@@ -212,4 +212,17 @@ return [
         'google_analytics_id' => env('FILAMENT_CONTENT_GOOGLE_ANALYTICS_ID'),
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | AI
+    |--------------------------------------------------------------------------
+    */
+
+    'ai' => [
+        'api_key' => env('FILAMENT_CONTENT_AI_API_KEY'),
+        'base_url' => env('FILAMENT_CONTENT_AI_BASE_URL', 'https://api.openai.com/v1'),
+        'model' => env('FILAMENT_CONTENT_AI_MODEL', 'gpt-4o-mini'),
+        'timeout' => env('FILAMENT_CONTENT_AI_TIMEOUT', 30),
+    ],
+
 ];

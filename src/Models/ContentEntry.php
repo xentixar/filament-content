@@ -230,6 +230,13 @@ class ContentEntry extends Model
         return $this->data['body'] ?? null;
     }
 
+    public function plainTextBody(): string
+    {
+        $html = $this->body() ?? '';
+
+        return trim(html_entity_decode(strip_tags($html), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+    }
+
     public function metaTitle(): string
     {
         return $this->seo['meta_title'] ?? $this->title;
