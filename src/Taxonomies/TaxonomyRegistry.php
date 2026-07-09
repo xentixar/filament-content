@@ -39,4 +39,19 @@ class TaxonomyRegistry
     {
         return $this->taxonomies;
     }
+
+    public function has(string $slug): bool
+    {
+        return $this->taxonomies->has($slug);
+    }
+
+    /** @return array<int, class-string> */
+    public function resources(): array
+    {
+        return $this->taxonomies
+            ->map(fn (Taxonomy $taxonomy) => $taxonomy::resource())
+            ->unique()
+            ->values()
+            ->all();
+    }
 }

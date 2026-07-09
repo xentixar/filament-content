@@ -50,8 +50,8 @@ return [
     */
 
     'taxonomies' => [
-        // Xentixar\FilamentContent\Taxonomies\Category::class,
-        // Xentixar\FilamentContent\Taxonomies\Tag::class,
+        Xentixar\FilamentContent\Taxonomies\Category::class,
+        Xentixar\FilamentContent\Taxonomies\Tag::class,
     ],
 
     /*

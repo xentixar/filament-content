@@ -6,7 +6,9 @@ use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Textarea;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
-use Xentixar\FilamentContent\Filament\Resources\BlogPostResource;
+use Xentixar\FilamentContent\Filament\Resources\BlogPosts\BlogPostResource;
+use Xentixar\FilamentContent\Taxonomies\Category;
+use Xentixar\FilamentContent\Taxonomies\Tag;
 
 class BlogPost extends BaseContentType
 {
@@ -40,7 +42,8 @@ class BlogPost extends BaseContentType
         return [
             Textarea::make('excerpt')
                 ->rows(3)
-                ->maxLength(500),
+                ->maxLength(500)
+                ->columnSpanFull(),
             RichEditor::make('body')
                 ->columnSpanFull()
                 ->extraInputAttributes(['style' => 'min-height: 20rem']),
@@ -58,6 +61,16 @@ class BlogPost extends BaseContentType
                     ->label('Excerpt')
                     ->limit(50)
                     ->toggleable(),
+                TextColumn::make('terms.name')
+                    ->label('Categories')
+                    ->badge()
+                    ->toggleable()
+                    ->getStateUsing(fn ($record) => $record->terms()->where('taxonomy', Category::slug())->pluck('name')),
+                TextColumn::make('tags')
+                    ->label('Tags')
+                    ->badge()
+                    ->toggleable()
+                    ->getStateUsing(fn ($record) => $record->terms()->where('taxonomy', Tag::slug())->pluck('name')),
                 TextColumn::make('status')
                     ->badge()
                     ->formatStateUsing(fn ($state) => $state->label()),

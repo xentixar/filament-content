@@ -1,10 +1,8 @@
 <?php
 
-namespace Xentixar\FilamentContent\Filament\Resources;
+namespace Xentixar\FilamentContent\Filament\Resources\Base;
 
 use Filament\Resources\Resource;
-use Filament\Schemas\Schema;
-use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Xentixar\FilamentContent\Contracts\ContentType;
 use Xentixar\FilamentContent\Models\ContentEntry;
@@ -51,16 +49,6 @@ abstract class ContentEntryResource extends Resource
     public static function getNavigationSort(): ?int
     {
         return static::$contentType::navigationSort();
-    }
-
-    public static function form(Schema $schema): Schema
-    {
-        return static::getContentType()->form($schema);
-    }
-
-    public static function table(Table $table): Table
-    {
-        return static::getContentType()->table($table);
     }
 
     public static function getEloquentQuery(): Builder

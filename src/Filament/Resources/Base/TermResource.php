@@ -1,0 +1,58 @@
+<?php
+
+namespace Xentixar\FilamentContent\Filament\Resources\Base;
+
+use Filament\Resources\Resource;
+use Illuminate\Database\Eloquent\Builder;
+use Xentixar\FilamentContent\Contracts\Taxonomy;
+use Xentixar\FilamentContent\Models\Term;
+
+abstract class TermResource extends Resource
+{
+    protected static ?string $model = Term::class;
+
+    protected static ?string $recordTitleAttribute = 'name';
+
+    /** @var class-string<Taxonomy> */
+    protected static string $taxonomy;
+
+    public static function getTaxonomySlug(): string
+    {
+        return static::$taxonomy::slug();
+    }
+
+    public static function getTaxonomy(): Taxonomy
+    {
+        return app(static::$taxonomy);
+    }
+
+    public static function getModelLabel(): string
+    {
+        return static::$taxonomy::label();
+    }
+
+    public static function getPluralModelLabel(): string
+    {
+        return static::$taxonomy::pluralLabel();
+    }
+
+    public static function getNavigationIcon(): string|\BackedEnum|\Illuminate\Contracts\Support\Htmlable|null
+    {
+        return static::$taxonomy::navigationIcon();
+    }
+
+    public static function getNavigationGroup(): ?string
+    {
+        return 'Content';
+    }
+
+    public static function getNavigationSort(): ?int
+    {
+        return static::$taxonomy::navigationSort();
+    }
+
+    public static function getEloquentQuery(): Builder
+    {
+        return parent::getEloquentQuery()->forTaxonomy(static::$taxonomy::slug());
+    }
+}

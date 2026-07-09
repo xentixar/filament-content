@@ -32,7 +32,10 @@ class FilamentContentPlugin implements Plugin
             'Content',
         ]);
 
-        $resources = FilamentContent::contentTypes()->resources();
+        $resources = [
+            ...FilamentContent::contentTypes()->resources(),
+            ...FilamentContent::taxonomies()->resources(),
+        ];
 
         if ($resources !== []) {
             $panel->resources($resources);

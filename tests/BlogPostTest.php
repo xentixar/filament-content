@@ -4,7 +4,7 @@ namespace Xentixar\FilamentContent\Tests;
 
 use Xentixar\FilamentContent\ContentTypes\BlogPost;
 use Xentixar\FilamentContent\ContentTypes\ContentTypeRegistry;
-use Xentixar\FilamentContent\Filament\Resources\BlogPostResource;
+use Xentixar\FilamentContent\Filament\Resources\BlogPosts\BlogPostResource;
 use Xentixar\FilamentContent\Models\ContentEntry;
 
 class BlogPostTest extends TestCase

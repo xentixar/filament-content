@@ -25,9 +25,11 @@ use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rules\Unique;
 use Xentixar\FilamentContent\Contracts\ContentType;
+use Xentixar\FilamentContent\Contracts\Taxonomy;
 use Xentixar\FilamentContent\Enums\PublicationStatus;
 use Xentixar\FilamentContent\Facades\FilamentContent;
 use Xentixar\FilamentContent\Models\ContentEntry;
+use Xentixar\FilamentContent\Models\Term;
 
 abstract class BaseContentType implements ContentType
 {
@@ -56,13 +58,16 @@ abstract class BaseContentType implements ContentType
         return $schema
             ->columns(1)
             ->components([
-                $this->titleField(),
-                Section::make('Content')
-                    ->schema($this->contentFields())
-                    ->statePath('data'),
+                Section::make()
+                    ->schema([
+                        $this->titleField()->columnSpanFull(),
+                    ]),
+                ...$this->contentSections(),
                 Section::make('Publishing')
+                    ->description('URL slug, visibility, and publication schedule.')
                     ->columns(2)
                     ->schema($this->publishingFields()),
+                ...$this->taxonomySections(),
                 ...$this->seoSections(),
             ]);
     }
@@ -126,6 +131,41 @@ abstract class BaseContentType implements ContentType
             });
     }
 
+    /** @return array<int, Section> */
+    protected function contentSections(): array
+    {
+        $fields = $this->contentFields();
+
+        if ($fields === []) {
+            return [];
+        }
+
+        return [
+            Section::make('Content')
+                ->description('Main content for this entry.')
+                ->columns(1)
+                ->schema($fields)
+                ->statePath('data'),
+        ];
+    }
+
+    /** @return array<int, Section> */
+    protected function taxonomySections(): array
+    {
+        $fields = $this->taxonomyFields();
+
+        if ($fields === []) {
+            return [];
+        }
+
+        return [
+            Section::make('Organization')
+                ->description('Categories and tags used to classify this entry.')
+                ->columns(1)
+                ->schema($fields),
+        ];
+    }
+
     /** @return array<int, \Filament\Schemas\Components\Component> */
     protected function publishingFields(): array
     {
@@ -158,6 +198,30 @@ abstract class BaseContentType implements ContentType
         return [];
     }
 
+    /** @return array<int, \Filament\Schemas\Components\Component> */
+    protected function taxonomyFields(): array
+    {
+        return FilamentContent::taxonomies()
+            ->all()
+            ->map(function (Taxonomy $taxonomy): Select {
+                $slug = $taxonomy::slug();
+
+                return Select::make("{$slug}_ids")
+                    ->label($taxonomy::pluralLabel())
+                    ->multiple()
+                    ->searchable()
+                    ->preload()
+                    ->columnSpanFull()
+                    ->options(fn (): array => Term::query()
+                        ->forTaxonomy($slug)
+                        ->orderBy('name')
+                        ->pluck('name', 'id')
+                        ->all());
+            })
+            ->values()
+            ->all();
+    }
+
     /** @return array<int, Section> */
     protected function seoSections(): array
     {
@@ -167,13 +231,17 @@ abstract class BaseContentType implements ContentType
 
         return [
             Section::make('SEO')
+                ->description('Search engine title and description. Leave blank to use defaults.')
                 ->collapsed()
+                ->columns(1)
                 ->schema([
                     TextInput::make('meta_title')
-                        ->maxLength(255),
+                        ->maxLength(255)
+                        ->columnSpanFull(),
                     Textarea::make('meta_description')
                         ->rows(3)
-                        ->maxLength(320),
+                        ->maxLength(320)
+                        ->columnSpanFull(),
                 ])
                 ->statePath('seo'),
         ];

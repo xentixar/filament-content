@@ -2,12 +2,13 @@
 
 namespace Xentixar\FilamentContent\Filament\Resources\Concerns;
 
-trait MutatesContentEntryData
+trait CreatesTerm
 {
+    use RedirectsToResourceIndex;
+
     protected function mutateFormDataBeforeCreate(array $data): array
     {
-        $data['content_type'] = static::getResource()::getContentTypeSlug();
-        $data['author_id'] ??= auth()->id();
+        $data['taxonomy'] = static::getResource()::getTaxonomySlug();
 
         return $data;
     }

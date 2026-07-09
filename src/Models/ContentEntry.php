@@ -87,4 +87,23 @@ class ContentEntry extends Model
     {
         return filled($this->password);
     }
+
+    /** @return array<int> */
+    public function termIdsForTaxonomy(string $taxonomy): array
+    {
+        return $this->terms()
+            ->where('taxonomy', $taxonomy)
+            ->pluck('content_terms.id')
+            ->all();
+    }
+
+    /** @param  array<int>  $termIds */
+    public function syncTaxonomyTerms(string $taxonomy, array $termIds): void
+    {
+        $keep = $this->terms()
+            ->where('taxonomy', '!=', $taxonomy)
+            ->pluck('content_terms.id');
+
+        $this->terms()->sync($keep->merge($termIds)->unique()->values()->all());
+    }
 }

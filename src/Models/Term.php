@@ -2,6 +2,7 @@
 
 namespace Xentixar\FilamentContent\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -40,5 +41,10 @@ class Term extends Model
     public function entries(): BelongsToMany
     {
         return $this->belongsToMany(ContentEntry::class, 'content_entry_term');
+    }
+
+    public function scopeForTaxonomy(Builder $query, string $taxonomy): Builder
+    {
+        return $query->where('taxonomy', $taxonomy);
     }
 }
