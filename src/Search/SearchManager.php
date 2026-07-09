@@ -11,6 +11,9 @@ class SearchManager
     /** @var array<string, class-string<SearchDriver>> */
     protected array $drivers = [
         'database' => DatabaseSearchDriver::class,
+        'scout' => 'Xentixar\FilamentContent\Search\Drivers\ScoutSearchDriver',
+        'meilisearch' => 'Xentixar\FilamentContent\Search\Drivers\ScoutSearchDriver',
+        'algolia' => 'Xentixar\FilamentContent\Search\Drivers\ScoutSearchDriver',
     ];
 
     public function driver(?string $name = null): SearchDriver

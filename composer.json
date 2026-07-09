@@ -27,6 +27,7 @@
     },
     "require-dev": {
         "laravel/pint": "^1.27",
+        "laravel/scout": "^10.19",
         "orchestra/testbench": "^10.0",
         "phpunit/phpunit": "^12.0"
     },
@@ -52,6 +53,9 @@
                 "FilamentContent": "Xentixar\\FilamentContent\\Facades\\FilamentContent"
             }
         }
+    },
+    "suggest": {
+        "laravel/scout": "Required for the scout, meilisearch, and algolia search drivers."
     },
     "config": {
         "sort-packages": true
