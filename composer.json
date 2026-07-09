@@ -26,6 +26,7 @@
         "spatie/laravel-package-tools": "^1.16"
     },
     "require-dev": {
+        "larastan/larastan": "^3.0",
         "laravel/pint": "^1.27",
         "laravel/scout": "^10.19",
         "orchestra/testbench": "^10.0",
@@ -64,7 +65,9 @@
         "test": "phpunit",
         "test:coverage": "phpunit --coverage-text",
         "format": "pint",
-        "format:check": "pint --test"
+        "format:check": "pint --test",
+        "analyse": "phpstan analyse --configuration=phpstan.neon.dist --memory-limit=512M",
+        "analyse:baseline": "phpstan analyse --configuration=phpstan.neon.dist --memory-limit=512M --generate-baseline=phpstan-baseline.neon"
     },
     "minimum-stability": "stable",
     "prefer-stable": true
