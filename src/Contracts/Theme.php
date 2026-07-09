@@ -1,0 +1,14 @@
+<?php
+
+namespace Xentixar\FilamentContent\Contracts;
+
+interface Theme
+{
+    public static function name(): string;
+
+    public function layout(string $name): string;
+
+    public function component(string $name): string;
+
+    public function assets(): array;
+}

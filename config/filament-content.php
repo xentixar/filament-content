@@ -1,0 +1,126 @@
+<?php
+
+return [
+
+    /*
+    |--------------------------------------------------------------------------
+    | Modules
+    |--------------------------------------------------------------------------
+    |
+    | Enable or disable optional package modules. Core is always active.
+    |
+    */
+
+    'modules' => [
+        'frontend' => env('FILAMENT_CONTENT_FRONTEND', true),
+        'themes' => env('FILAMENT_CONTENT_THEMES', true),
+        'block_builder' => env('FILAMENT_CONTENT_BLOCK_BUILDER', true),
+        'seo' => env('FILAMENT_CONTENT_SEO', true),
+        'search' => env('FILAMENT_CONTENT_SEARCH', false),
+        'media' => env('FILAMENT_CONTENT_MEDIA', false),
+        'api' => env('FILAMENT_CONTENT_API', false),
+        'localization' => env('FILAMENT_CONTENT_LOCALIZATION', false),
+        'comments' => env('FILAMENT_CONTENT_COMMENTS', false),
+        'analytics' => env('FILAMENT_CONTENT_ANALYTICS', false),
+        'ai' => env('FILAMENT_CONTENT_AI', false),
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Content Types
+    |--------------------------------------------------------------------------
+    |
+    | Register content type classes. Each class must implement
+    | Xentixar\FilamentContent\Contracts\ContentType.
+    |
+    */
+
+    'content_types' => [
+        // Xentixar\FilamentContent\ContentTypes\BlogPost::class,
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Taxonomies
+    |--------------------------------------------------------------------------
+    |
+    | Register taxonomy classes. Each class must implement
+    | Xentixar\FilamentContent\Contracts\Taxonomy.
+    |
+    */
+
+    'taxonomies' => [
+        // Xentixar\FilamentContent\Taxonomies\Category::class,
+        // Xentixar\FilamentContent\Taxonomies\Tag::class,
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Theme
+    |--------------------------------------------------------------------------
+    */
+
+    'theme' => env('FILAMENT_CONTENT_THEME', 'default'),
+
+    /*
+    |--------------------------------------------------------------------------
+    | Frontend
+    |--------------------------------------------------------------------------
+    */
+
+    'frontend' => [
+        'enabled' => env('FILAMENT_CONTENT_FRONTEND', true),
+        'route_prefix' => env('FILAMENT_CONTENT_ROUTE_PREFIX', ''),
+        'middleware' => ['web'],
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | API
+    |--------------------------------------------------------------------------
+    */
+
+    'api' => [
+        'enabled' => env('FILAMENT_CONTENT_API', false),
+        'prefix' => env('FILAMENT_CONTENT_API_PREFIX', 'api/content'),
+        'middleware' => ['api'],
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Search
+    |--------------------------------------------------------------------------
+    |
+    | Supported drivers: database, scout, meilisearch, algolia
+    |
+    */
+
+    'search' => [
+        'driver' => env('FILAMENT_CONTENT_SEARCH_DRIVER', 'database'),
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Editor
+    |--------------------------------------------------------------------------
+    |
+    | Supported drivers: markdown, rich_text, block, html
+    |
+    */
+
+    'editor' => [
+        'driver' => env('FILAMENT_CONTENT_EDITOR_DRIVER', 'rich_text'),
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Revisions
+    |--------------------------------------------------------------------------
+    */
+
+    'revisions' => [
+        'enabled' => env('FILAMENT_CONTENT_REVISIONS', true),
+        'limit' => env('FILAMENT_CONTENT_REVISION_LIMIT', 50),
+    ],
+
+];

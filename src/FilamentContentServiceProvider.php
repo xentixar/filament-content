@@ -1,0 +1,42 @@
+<?php
+
+namespace Xentixar\FilamentContent;
+
+use Spatie\LaravelPackageTools\Package;
+use Spatie\LaravelPackageTools\PackageServiceProvider;
+use Xentixar\FilamentContent\Commands\InstallCommand;
+use Xentixar\FilamentContent\ContentTypes\ContentTypeRegistry;
+use Xentixar\FilamentContent\Modules\ModuleManager;
+use Xentixar\FilamentContent\Taxonomies\TaxonomyRegistry;
+
+class FilamentContentServiceProvider extends PackageServiceProvider
+{
+    public static string $name = 'filament-content';
+
+    public function configurePackage(Package $package): void
+    {
+        $package
+            ->name(static::$name)
+            ->hasConfigFile()
+            ->discoversMigrations()
+            ->hasRoutes(['web', 'api'])
+            ->hasViews('filament-content')
+            ->hasCommands([
+                InstallCommand::class,
+            ]);
+    }
+
+    public function packageRegistered(): void
+    {
+        $this->app->singleton(ModuleManager::class);
+        $this->app->singleton(ContentTypeRegistry::class);
+        $this->app->singleton(TaxonomyRegistry::class);
+        $this->app->singleton(FilamentContentManager::class);
+        $this->app->alias(FilamentContentManager::class, 'filament-content');
+    }
+
+    public function packageBooted(): void
+    {
+        $this->app->make(ModuleManager::class)->bootEnabledModules();
+    }
+}

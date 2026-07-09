@@ -1,0 +1,90 @@
+<?php
+
+namespace Xentixar\FilamentContent\Models;
+
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\SoftDeletes;
+use Xentixar\FilamentContent\Enums\PublicationStatus;
+
+class ContentEntry extends Model
+{
+    use SoftDeletes;
+
+    protected $table = 'content_entries';
+
+    protected $fillable = [
+        'content_type',
+        'slug',
+        'title',
+        'status',
+        'data',
+        'seo',
+        'author_id',
+        'parent_id',
+        'locale',
+        'password',
+        'published_at',
+        'scheduled_at',
+    ];
+
+    protected function casts(): array
+    {
+        return [
+            'status' => PublicationStatus::class,
+            'data' => 'array',
+            'seo' => 'array',
+            'published_at' => 'datetime',
+            'scheduled_at' => 'datetime',
+        ];
+    }
+
+    public function author(): BelongsTo
+    {
+        return $this->belongsTo(config('auth.providers.users.model'));
+    }
+
+    public function parent(): BelongsTo
+    {
+        return $this->belongsTo(self::class, 'parent_id');
+    }
+
+    public function children(): HasMany
+    {
+        return $this->hasMany(self::class, 'parent_id');
+    }
+
+    public function terms(): BelongsToMany
+    {
+        return $this->belongsToMany(Term::class, 'content_entry_term');
+    }
+
+    public function revisions(): HasMany
+    {
+        return $this->hasMany(ContentRevision::class);
+    }
+
+    public function scopePublished(Builder $query): Builder
+    {
+        return $query
+            ->where('status', PublicationStatus::Published)
+            ->where(function (Builder $query): void {
+                $query
+                    ->whereNull('published_at')
+                    ->orWhere('published_at', '<=', now());
+            });
+    }
+
+    public function scopeOfType(Builder $query, string $contentType): Builder
+    {
+        return $query->where('content_type', $contentType);
+    }
+
+    public function isPasswordProtected(): bool
+    {
+        return filled($this->password);
+    }
+}
