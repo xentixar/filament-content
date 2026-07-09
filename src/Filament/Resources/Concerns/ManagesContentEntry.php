@@ -42,6 +42,10 @@ trait ManagesContentEntry
 
     protected function mutateFormDataBeforeSave(array $data): array
     {
+        if ($this->record instanceof ContentEntry && $this->record->exists) {
+            $this->record->storeRevision();
+        }
+
         $this->pendingTaxonomyIds = $this->extractTaxonomyIds($data);
 
         return $data;

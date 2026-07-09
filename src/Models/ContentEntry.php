@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Xentixar\FilamentContent\Enums\PublicationStatus;
+use Xentixar\FilamentContent\Taxonomies\TaxonomyRegistry;
 
 class ContentEntry extends Model
 {
@@ -170,5 +171,71 @@ class ContentEntry extends Model
             ->pluck('content_terms.id');
 
         $this->terms()->sync($keep->merge($termIds)->unique()->values()->all());
+    }
+
+    public function storeRevision(): ?ContentRevision
+    {
+        if (! config('filament-content.revisions.enabled', true)) {
+            return null;
+        }
+
+        $revision = $this->revisions()->create([
+            'user_id' => auth()->id(),
+            'title' => $this->title,
+            'status' => $this->status->value,
+            'data' => $this->data,
+            'seo' => $this->seo,
+            'taxonomy_terms' => $this->taxonomySnapshot(),
+        ]);
+
+        $this->pruneRevisions();
+
+        return $revision;
+    }
+
+    public function restoreFromRevision(ContentRevision $revision): void
+    {
+        $this->update([
+            'title' => $revision->title,
+            'status' => $revision->status,
+            'data' => $revision->data,
+            'seo' => $revision->seo,
+        ]);
+
+        $this->restoreTaxonomySnapshot($revision->taxonomy_terms ?? []);
+    }
+
+    /** @return array<string, array<int>> */
+    public function taxonomySnapshot(): array
+    {
+        return $this->terms()
+            ->get()
+            ->groupBy('taxonomy')
+            ->map(fn ($terms) => $terms->pluck('id')->values()->all())
+            ->all();
+    }
+
+    /** @param  array<string, array<int>>  $snapshot */
+    public function restoreTaxonomySnapshot(array $snapshot): void
+    {
+        foreach (app(TaxonomyRegistry::class)->all() as $taxonomy) {
+            $slug = $taxonomy::slug();
+            $this->syncTaxonomyTerms($slug, $snapshot[$slug] ?? []);
+        }
+    }
+
+    public function pruneRevisions(): void
+    {
+        $limit = (int) config('filament-content.revisions.limit', 50);
+        $excess = $this->revisions()->count() - $limit;
+
+        if ($excess <= 0) {
+            return;
+        }
+
+        $this->revisions()
+            ->oldest()
+            ->limit($excess)
+            ->delete();
     }
 }

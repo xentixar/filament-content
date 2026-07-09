@@ -16,6 +16,7 @@ class ContentRevision extends Model
         'status',
         'data',
         'seo',
+        'taxonomy_terms',
     ];
 
     protected function casts(): array
@@ -23,6 +24,7 @@ class ContentRevision extends Model
         return [
             'data' => 'array',
             'seo' => 'array',
+            'taxonomy_terms' => 'array',
         ];
     }
 
