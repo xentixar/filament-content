@@ -151,6 +151,72 @@
             padding: 0;
             margin-top: 2rem;
         }
+
+        .comments {
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .comments h2 {
+            margin-top: 0;
+        }
+
+        .comment {
+            padding-block: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .comment-notice {
+            padding: 0.75rem 1rem;
+            border-radius: 0.375rem;
+            border: 1px solid var(--border);
+            background: color-mix(in srgb, var(--accent) 8%, transparent);
+        }
+
+        .comment-form {
+            display: grid;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .comment-form label {
+            display: grid;
+            gap: 0.375rem;
+            font-size: 0.875rem;
+        }
+
+        .comment-form input,
+        .comment-form textarea,
+        .comment-form button {
+            font: inherit;
+        }
+
+        .comment-form input,
+        .comment-form textarea {
+            width: 100%;
+            padding: 0.5rem 0.75rem;
+            border: 1px solid var(--border);
+            border-radius: 0.375rem;
+            background: var(--surface);
+            color: var(--text);
+        }
+
+        .comment-form button {
+            justify-self: start;
+            padding: 0.5rem 1rem;
+            border: 0;
+            border-radius: 0.375rem;
+            background: var(--accent);
+            color: #fff;
+            cursor: pointer;
+        }
+
+        .form-error {
+            margin: 0;
+            font-size: 0.875rem;
+            color: #dc2626;
+        }
     </style>
     @stack('styles')
 </head>

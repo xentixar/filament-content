@@ -190,4 +190,15 @@ return [
         ],
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Comments
+    |--------------------------------------------------------------------------
+    */
+
+    'comments' => [
+        'moderation' => env('FILAMENT_CONTENT_COMMENTS_MODERATION', true),
+        'guest' => env('FILAMENT_CONTENT_COMMENTS_GUEST', true),
+    ],
+
 ];

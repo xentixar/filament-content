@@ -5,6 +5,7 @@ namespace Xentixar\FilamentContent;
 use Filament\Contracts\Plugin;
 use Filament\Panel;
 use Xentixar\FilamentContent\Facades\FilamentContent;
+use Xentixar\FilamentContent\Filament\Resources\Comments\CommentResource;
 
 class FilamentContentPlugin implements Plugin
 {
@@ -36,6 +37,10 @@ class FilamentContentPlugin implements Plugin
             ...FilamentContent::contentTypes()->resources(),
             ...FilamentContent::taxonomies()->resources(),
         ];
+
+        if (FilamentContent::modules()->enabled('comments')) {
+            $resources[] = CommentResource::class;
+        }
 
         if ($resources !== []) {
             $panel->resources($resources);

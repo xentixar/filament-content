@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Xentixar\FilamentContent\Enums\CommentStatus;
 use Xentixar\FilamentContent\Enums\PublicationStatus;
 use Xentixar\FilamentContent\Blocks\BlockRegistry;
 use Xentixar\FilamentContent\Localization\LocaleManager;
@@ -75,6 +76,18 @@ class ContentEntry extends Model
     public function revisions(): HasMany
     {
         return $this->hasMany(ContentRevision::class);
+    }
+
+    public function comments(): HasMany
+    {
+        return $this->hasMany(ContentComment::class);
+    }
+
+    public function approvedComments(): HasMany
+    {
+        return $this->comments()
+            ->where('status', CommentStatus::Approved)
+            ->latest();
     }
 
     public function scopePublished(Builder $query): Builder

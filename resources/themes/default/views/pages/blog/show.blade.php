@@ -50,6 +50,10 @@
         @endif
     </article>
 
+    @if (\Xentixar\FilamentContent\Facades\FilamentContent::modules()->enabled('comments') && (! $post->isPasswordProtected() || $post->hasPasswordAccess()))
+        @include('filament-content-themes.default::components.comments', ['post' => $post])
+    @endif
+
     <p>
         <a href="{{ route('filament-content.blog.index') }}">← Back to blog</a>
     </p>

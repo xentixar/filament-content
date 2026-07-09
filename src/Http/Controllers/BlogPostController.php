@@ -104,7 +104,7 @@ class BlogPostController extends Controller
             ->ofType(BlogPost::slug())
             ->forLocale()
             ->where('slug', $slug)
-            ->with(['author', 'terms'])
+            ->with(['author', 'terms', 'approvedComments'])
             ->firstOrFail();
     }
 }
