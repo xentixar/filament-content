@@ -22,6 +22,11 @@ class InstallCommand extends Command
             '--force' => $this->option('force'),
         ]);
 
+        $this->call('vendor:publish', [
+            '--tag' => 'filament-content-themes',
+            '--force' => $this->option('force'),
+        ]);
+
         $this->components->info('Filament Content installed successfully.');
         $this->components->warn('Register the plugin in your panel provider:');
         $this->line('  ->plugins([\\Xentixar\\FilamentContent\\FilamentContentPlugin::make()])');

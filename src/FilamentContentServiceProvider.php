@@ -39,6 +39,21 @@ class FilamentContentServiceProvider extends PackageServiceProvider
 
     public function packageBooted(): void
     {
+        $this->registerThemePublishPaths();
+
         $this->app->make(ModuleManager::class)->bootEnabledModules();
+    }
+
+    protected function registerThemePublishPaths(): void
+    {
+        $themesPath = dirname(__DIR__).'/resources/themes';
+
+        foreach (glob($themesPath.'/*/views', GLOB_ONLYDIR) ?: [] as $viewsPath) {
+            $name = basename(dirname($viewsPath));
+
+            $this->publishes([
+                $viewsPath => resource_path("views/vendor/filament-content/themes/{$name}"),
+            ], 'filament-content-themes');
+        }
     }
 }
