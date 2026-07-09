@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation
+    url: https://github.com/xentixar/filament-content/tree/main/docs
+    about: User guides for installation, configuration, and customization.
+  - name: Security report
+    url: https://github.com/xentixar/filament-content/security/advisories/new
+    about: Report a security vulnerability privately.

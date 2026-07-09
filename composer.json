@@ -11,6 +11,11 @@
         "laravel"
     ],
     "license": "MIT",
+    "homepage": "https://github.com/xentixar/filament-content",
+    "support": {
+        "issues": "https://github.com/xentixar/filament-content/issues",
+        "source": "https://github.com/xentixar/filament-content"
+    },
     "authors": [
         {
             "name": "Xentixar",

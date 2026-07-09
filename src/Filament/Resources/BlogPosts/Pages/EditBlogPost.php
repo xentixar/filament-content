@@ -52,7 +52,7 @@ class EditBlogPost extends EditRecord
                         ->latest()
                         ->get()
                         ->mapWithKeys(fn (ContentRevision $revision): array => [
-                            $revision->id => $revision->created_at?->format('M j, Y g:i A').' — '.$revision->title,
+                            $revision->id => $revision->created_at?->format('M j, Y g:i A').' - '.$revision->title,
                         ])
                         ->all()),
             ])

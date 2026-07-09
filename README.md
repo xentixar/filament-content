@@ -81,6 +81,10 @@ Full user documentation lives in the [`docs/`](docs/) directory:
 
 Enable modules in `config/filament-content.php` or via environment variables. See [Modules](docs/modules.md) for details.
 
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Bug reports and feature requests can be opened on [GitHub Issues](https://github.com/xentixar/filament-content/issues).
+
 ## License
 
 MIT

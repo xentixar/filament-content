@@ -1,0 +1,60 @@
+name: Bug report
+description: Report something that is not working as expected.
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the bug and what you expected instead.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Minimal steps to reproduce the issue.
+      placeholder: |
+        1. Install the package
+        2. Enable module X
+        3. Visit /blog
+    validations:
+      required: true
+
+  - type: input
+    id: php
+    attributes:
+      label: PHP version
+      placeholder: "8.4"
+    validations:
+      required: true
+
+  - type: input
+    id: laravel
+    attributes:
+      label: Laravel version
+      placeholder: "12.x"
+    validations:
+      required: true
+
+  - type: input
+    id: filament
+    attributes:
+      label: Filament version
+      placeholder: "4.x or 5.x"
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Logs, screenshots, or relevant config snippets.

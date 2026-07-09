@@ -6,7 +6,7 @@ Security fixes are provided for the latest release on the `main` branch.
 
 ## Reporting a Vulnerability
 
-If you discover a security vulnerability, please email the maintainer privately rather than opening a public issue.
+If you discover a security vulnerability, please report it privately through [GitHub Security Advisories](https://github.com/xentixar/filament-content/security/advisories/new) rather than opening a public issue.
 
 Include:
 
