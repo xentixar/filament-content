@@ -3,8 +3,10 @@
 namespace Xentixar\FilamentContent\ContentTypes;
 
 use Filament\Forms\Components\Builder;
+use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Textarea;
+use Xentixar\FilamentContent\Media\MediaPath;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Xentixar\FilamentContent\Facades\FilamentContent;
@@ -41,12 +43,21 @@ class BlogPost extends BaseContentType
 
     protected function contentFields(): array
     {
-        $fields = [
-            Textarea::make('excerpt')
-                ->rows(3)
-                ->maxLength(500)
-                ->columnSpanFull(),
-        ];
+        $fields = [];
+
+        if (FilamentContent::modules()->enabled('media')) {
+            $fields[] = FileUpload::make('featured_image')
+                ->label('Featured image')
+                ->image()
+                ->disk(MediaPath::disk())
+                ->directory(MediaPath::directory())
+                ->columnSpanFull();
+        }
+
+        $fields[] = Textarea::make('excerpt')
+            ->rows(3)
+            ->maxLength(500)
+            ->columnSpanFull();
 
         if ($this->usesBlockBuilder()) {
             $fields[] = Builder::make('blocks')
@@ -92,7 +103,7 @@ class BlogPost extends BaseContentType
                     ->getStateUsing(fn ($record) => $record->terms()->where('taxonomy', Tag::slug())->pluck('name')),
                 TextColumn::make('status')
                     ->badge()
-                    ->formatStateUsing(fn ($state) => $state->label()),
+                    ->formatStateUsing(fn ($state) => $state->getLabel()),
                 TextColumn::make('author.name')
                     ->label('Author')
                     ->toggleable(),

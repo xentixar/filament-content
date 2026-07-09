@@ -67,6 +67,50 @@
             border-bottom: 1px solid var(--border);
         }
 
+        .post-card {
+            display: grid;
+            gap: 1rem;
+        }
+
+        @media (min-width: 40rem) {
+            .post-card:has(.post-card-image) {
+                grid-template-columns: 12rem minmax(0, 1fr);
+                align-items: start;
+            }
+        }
+
+        .post-card-image {
+            display: block;
+            overflow: hidden;
+            border-radius: 0.5rem;
+            border: 1px solid var(--border);
+            aspect-ratio: 16 / 10;
+        }
+
+        .post-card-image img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .post-card-body {
+            min-width: 0;
+        }
+
+        .featured-image {
+            margin: 0 0 1.5rem;
+            overflow: hidden;
+            border-radius: 0.5rem;
+            border: 1px solid var(--border);
+        }
+
+        .featured-image img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
         .post-list h2 {
             margin: 0 0 0.5rem;
             font-size: 1.25rem;

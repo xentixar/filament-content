@@ -2,7 +2,11 @@
 
 namespace Xentixar\FilamentContent\Enums;
 
-enum PublicationStatus: string
+use Filament\Support\Contracts\HasColor;
+use Filament\Support\Contracts\HasIcon;
+use Filament\Support\Contracts\HasLabel;
+
+enum PublicationStatus: string implements HasColor, HasLabel, HasIcon
 {
     case Draft = 'draft';
     case PendingReview = 'pending_review';
@@ -11,7 +15,7 @@ enum PublicationStatus: string
     case Archived = 'archived';
     case Private = 'private';
 
-    public function label(): string
+    public function getLabel(): string
     {
         return match ($this) {
             self::Draft => 'Draft',
@@ -20,6 +24,30 @@ enum PublicationStatus: string
             self::Published => 'Published',
             self::Archived => 'Archived',
             self::Private => 'Private',
+        };
+    }
+
+    public function getColor(): string
+    {
+        return match ($this) {
+            self::Draft => 'primary',
+            self::PendingReview => 'warning',
+            self::Scheduled => 'info',
+            self::Published => 'success',
+            self::Archived => 'warning',
+            self::Private => 'danger',
+        };
+    }
+
+    public function getIcon(): string
+    {
+        return match ($this) {
+            self::Draft => 'heroicon-o-document-text',
+            self::PendingReview => 'heroicon-o-clock',
+            self::Scheduled => 'heroicon-o-calendar',
+            self::Published => 'heroicon-o-check-circle',
+            self::Archived => 'heroicon-o-archive',  
+            self::Private => 'heroicon-o-lock',
         };
     }
 

@@ -83,7 +83,7 @@ abstract class BaseContentType implements ContentType
                     ->sortable(),
                 TextColumn::make('status')
                     ->badge()
-                    ->formatStateUsing(fn (PublicationStatus $state): string => $state->label()),
+                    ->formatStateUsing(fn (PublicationStatus $state): string => $state->getLabel()),
                 TextColumn::make('author.name')
                     ->label('Author')
                     ->toggleable(),
@@ -99,7 +99,7 @@ abstract class BaseContentType implements ContentType
             ->filters([
                 SelectFilter::make('status')
                     ->options(collect(PublicationStatus::cases())->mapWithKeys(
-                        fn (PublicationStatus $status) => [$status->value => $status->label()],
+                        fn (PublicationStatus $status) => [$status->value => $status->getLabel()],
                     )),
                 TrashedFilter::make(),
             ])
@@ -203,7 +203,7 @@ abstract class BaseContentType implements ContentType
         $fields[] = Select::make('status')
             ->enum(PublicationStatus::class)
             ->options(collect(PublicationStatus::cases())->mapWithKeys(
-                fn (PublicationStatus $status) => [$status->value => $status->label()],
+                fn (PublicationStatus $status) => [$status->value => $status->getLabel()],
             ))
             ->default(PublicationStatus::Draft)
             ->required();

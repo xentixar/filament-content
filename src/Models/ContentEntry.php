@@ -12,6 +12,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Xentixar\FilamentContent\Enums\PublicationStatus;
 use Xentixar\FilamentContent\Blocks\BlockRegistry;
 use Xentixar\FilamentContent\Localization\LocaleManager;
+use Xentixar\FilamentContent\Media\MediaPath;
 use Xentixar\FilamentContent\Taxonomies\TaxonomyRegistry;
 
 class ContentEntry extends Model
@@ -175,6 +176,11 @@ class ContentEntry extends Model
         return $this->data['excerpt'] ?? null;
     }
 
+    public function featuredImageUrl(): ?string
+    {
+        return MediaPath::url($this->data['featured_image'] ?? null);
+    }
+
     /** @return array<int, array<string, mixed>> */
     public function blocks(): array
     {
@@ -227,6 +233,10 @@ class ContentEntry extends Model
                 '@type' => 'Person',
                 'name' => $this->author->name,
             ];
+        }
+
+        if ($image = $this->featuredImageUrl()) {
+            $data['image'] = $image;
         }
 
         return array_filter($data, fn (mixed $value): bool => $value !== null);

@@ -37,6 +37,12 @@
             <p class="muted">{{ $post->excerpt() }}</p>
         @endif
 
+        @if ($featuredImage = $post->featuredImageUrl())
+            <figure class="featured-image">
+                <img src="{{ $featuredImage }}" alt="{{ $post->title }}" loading="lazy">
+            </figure>
+        @endif
+
         @if ($post->body())
             <div class="post-body">
                 {!! $post->body() !!}
