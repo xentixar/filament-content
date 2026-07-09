@@ -104,4 +104,38 @@ class ApiTest extends TestCase
         $this->getJson(route('filament-content.api.posts.show', 'draft-post'))
             ->assertNotFound();
     }
+
+    public function test_password_protected_post_is_not_available_via_api(): void
+    {
+        ContentEntry::query()->create([
+            'content_type' => BlogPost::slug(),
+            'slug' => 'secret-post',
+            'title' => 'Secret Post',
+            'status' => 'published',
+            'published_at' => now()->subDay(),
+            'password' => 'secret',
+            'data' => ['body' => '<p>Hidden body.</p>'],
+        ]);
+
+        $this->getJson(route('filament-content.api.posts.show', 'secret-post'))
+            ->assertForbidden();
+    }
+
+    public function test_password_protected_post_omits_excerpt_from_index(): void
+    {
+        ContentEntry::query()->create([
+            'content_type' => BlogPost::slug(),
+            'slug' => 'secret-post',
+            'title' => 'Secret Post',
+            'status' => 'published',
+            'published_at' => now()->subDay(),
+            'password' => 'secret',
+            'data' => ['excerpt' => 'Hidden excerpt.'],
+        ]);
+
+        $this->getJson(route('filament-content.api.posts.index'))
+            ->assertOk()
+            ->assertJsonPath('data.0.password_protected', true)
+            ->assertJsonMissing(['excerpt' => 'Hidden excerpt.']);
+    }
 }

@@ -4,6 +4,7 @@ namespace Xentixar\FilamentContent\Models;
 
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -16,6 +17,11 @@ class ContentEntry extends Model
     use SoftDeletes;
 
     protected $table = 'content_entries';
+
+    /** @var list<string> */
+    protected $hidden = [
+        'password',
+    ];
 
     protected $fillable = [
         'content_type',
@@ -92,6 +98,45 @@ class ContentEntry extends Model
     public function isPasswordProtected(): bool
     {
         return filled($this->password);
+    }
+
+    public function hasPasswordAccess(): bool
+    {
+        if (! $this->isPasswordProtected()) {
+            return true;
+        }
+
+        return (bool) session($this->passwordSessionKey());
+    }
+
+    public function passwordSessionKey(): string
+    {
+        return "filament-content.password.{$this->getKey()}";
+    }
+
+    public function grantPasswordAccess(): void
+    {
+        session([$this->passwordSessionKey() => true]);
+    }
+
+    public function checkPassword(string $password): bool
+    {
+        return $this->isPasswordProtected() && Hash::check($password, $this->password);
+    }
+
+    public function setPasswordAttribute(?string $value): void
+    {
+        if ($value === null) {
+            $this->attributes['password'] = null;
+
+            return;
+        }
+
+        if ($value === '') {
+            return;
+        }
+
+        $this->attributes['password'] = Hash::make($value);
     }
 
     public function getRouteKeyName(): string

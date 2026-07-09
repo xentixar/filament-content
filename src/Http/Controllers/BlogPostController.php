@@ -3,6 +3,8 @@
 namespace Xentixar\FilamentContent\Http\Controllers;
 
 use Illuminate\Contracts\View\View;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Xentixar\FilamentContent\ContentTypes\BlogPost;
 use Xentixar\FilamentContent\Facades\FilamentContent;
@@ -29,16 +31,38 @@ class BlogPostController extends Controller
 
     public function show(string $slug): View
     {
-        $post = ContentEntry::query()
-            ->published()
-            ->ofType(BlogPost::slug())
-            ->where('slug', $slug)
-            ->with(['author', 'terms'])
-            ->firstOrFail();
+        $post = $this->findPublishedPost($slug);
 
         $theme = FilamentContent::themes()->active();
 
+        if ($post->isPasswordProtected() && ! $post->hasPasswordAccess()) {
+            return view($theme->page('blog.password'), compact('post'));
+        }
+
         return view($theme->page('blog.show'), compact('post'));
+    }
+
+    public function unlock(Request $request, string $slug): RedirectResponse
+    {
+        $post = $this->findPublishedPost($slug);
+
+        if (! $post->isPasswordProtected()) {
+            return redirect()->route('filament-content.blog.show', $slug);
+        }
+
+        $validated = $request->validate([
+            'password' => ['required', 'string'],
+        ]);
+
+        if (! $post->checkPassword($validated['password'])) {
+            return redirect()
+                ->route('filament-content.blog.show', $slug)
+                ->withErrors(['password' => 'Incorrect password.']);
+        }
+
+        $post->grantPasswordAccess();
+
+        return redirect()->route('filament-content.blog.show', $slug);
     }
 
     public function categoryArchive(string $slug): View
@@ -69,5 +93,15 @@ class BlogPostController extends Controller
         $theme = FilamentContent::themes()->active();
 
         return view($theme->page('blog.taxonomy'), compact('term', 'posts'));
+    }
+
+    protected function findPublishedPost(string $slug): ContentEntry
+    {
+        return ContentEntry::query()
+            ->published()
+            ->ofType(BlogPost::slug())
+            ->where('slug', $slug)
+            ->with(['author', 'terms'])
+            ->firstOrFail();
     }
 }

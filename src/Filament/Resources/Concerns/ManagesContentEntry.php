@@ -46,6 +46,12 @@ trait ManagesContentEntry
             $this->record->storeRevision();
         }
 
+        if (! empty($data['remove_password'])) {
+            $data['password'] = null;
+        }
+
+        unset($data['remove_password']);
+
         $this->pendingTaxonomyIds = $this->extractTaxonomyIds($data);
 
         return $data;

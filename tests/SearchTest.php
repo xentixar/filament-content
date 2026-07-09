@@ -75,4 +75,24 @@ class SearchTest extends TestCase
             ->assertOk()
             ->assertJsonPath('data.0.slug', 'hello-world');
     }
+
+    public function test_search_excludes_password_protected_posts(): void
+    {
+        ContentEntry::query()->create([
+            'content_type' => BlogPost::slug(),
+            'slug' => 'secret-post',
+            'title' => 'Secret Laravel Post',
+            'status' => 'published',
+            'published_at' => now()->subDay(),
+            'password' => 'secret',
+            'data' => ['body' => '<p>Laravel secrets inside.</p>'],
+        ]);
+
+        $results = app(SearchManager::class)
+            ->search('Laravel', BlogPost::slug())
+            ->pluck('slug')
+            ->all();
+
+        $this->assertSame([], $results);
+    }
 }

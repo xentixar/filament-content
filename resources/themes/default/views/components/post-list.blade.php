@@ -17,7 +17,9 @@
                     </p>
                 @endif
 
-                @if ($post->excerpt())
+                @if ($post->isPasswordProtected())
+                    <p class="muted">Password protected.</p>
+                @elseif ($post->excerpt())
                     <p>{{ $post->excerpt() }}</p>
                 @endif
             </li>

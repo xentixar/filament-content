@@ -15,6 +15,7 @@ use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 use Filament\Tables\Columns\TextColumn;
@@ -189,6 +190,18 @@ abstract class BaseContentType implements ContentType
                 ->required(),
             DateTimePicker::make('published_at'),
             DateTimePicker::make('scheduled_at'),
+            TextInput::make('password')
+                ->password()
+                ->revealable()
+                ->maxLength(255)
+                ->columnSpanFull()
+                ->dehydrated(fn (?string $state): bool => filled($state))
+                ->helperText('Visitors must enter this password to read the post. Leave blank to keep unchanged.'),
+            Toggle::make('remove_password')
+                ->label('Remove password protection')
+                ->default(false)
+                ->visibleOn('edit')
+                ->columnSpanFull(),
         ];
     }
 

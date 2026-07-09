@@ -15,7 +15,9 @@ class DatabaseSearchDriver implements SearchDriver
 
     public function search(string $query, ?string $contentType = null): Builder
     {
-        $builder = ContentEntry::query()->published();
+        $builder = ContentEntry::query()
+            ->published()
+            ->whereNull('password');
 
         if ($contentType !== null) {
             $builder->ofType($contentType);
