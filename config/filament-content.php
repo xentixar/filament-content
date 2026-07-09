@@ -36,7 +36,7 @@ return [
     */
 
     'content_types' => [
-        // Xentixar\FilamentContent\ContentTypes\BlogPost::class,
+        Xentixar\FilamentContent\ContentTypes\BlogPost::class,
     ],
 
     /*

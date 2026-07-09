@@ -69,6 +69,13 @@ use Xentixar\FilamentContent\Facades\FilamentContent;
 FilamentContent::contentTypes()->register(BlogPost::class);
 ```
 
+A built-in `BlogPost` content type is registered by default. It provides:
+
+- Filament admin resource at `/admin/blog-posts`
+- Fields: title, slug, status, scheduling, excerpt, rich text body
+- SEO section (when the `seo` module is enabled)
+- Automatic `content_type` and `author_id` on create
+
 Each content type implements `ContentType` and defines its own Filament form schema and table.
 
 ### Taxonomies

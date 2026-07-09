@@ -44,4 +44,14 @@ class ContentTypeRegistry
     {
         return $this->types->has($slug);
     }
+
+    /** @return array<int, class-string> */
+    public function resources(): array
+    {
+        return $this->types
+            ->map(fn (ContentType $type) => $type::resource())
+            ->unique()
+            ->values()
+            ->all();
+    }
 }

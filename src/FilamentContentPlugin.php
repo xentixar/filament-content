@@ -4,6 +4,7 @@ namespace Xentixar\FilamentContent;
 
 use Filament\Contracts\Plugin;
 use Filament\Panel;
+use Xentixar\FilamentContent\Facades\FilamentContent;
 
 class FilamentContentPlugin implements Plugin
 {
@@ -27,10 +28,15 @@ class FilamentContentPlugin implements Plugin
 
     public function register(Panel $panel): void
     {
-        $panel
-            ->navigationGroups([
-                'Content',
-            ]);
+        $panel->navigationGroups([
+            'Content',
+        ]);
+
+        $resources = FilamentContent::contentTypes()->resources();
+
+        if ($resources !== []) {
+            $panel->resources($resources);
+        }
     }
 
     public function boot(Panel $panel): void
