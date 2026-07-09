@@ -20,7 +20,11 @@ class ContentEntryResource extends JsonResource
             'password_protected' => $this->isPasswordProtected(),
             'excerpt' => $this->when(! $this->isPasswordProtected(), $this->excerpt()),
             'body' => $this->when(
-                $request->routeIs('filament-content.api.posts.show') && ! $this->isPasswordProtected(),
+                $request->routeIs(
+                    'filament-content.api.posts.show',
+                    'filament-content.api.posts.store',
+                    'filament-content.api.posts.update',
+                ) && ! $this->isPasswordProtected(),
                 $this->body(),
             ),
             'seo' => $this->seo,

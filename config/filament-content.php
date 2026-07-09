@@ -108,6 +108,8 @@ return [
         'enabled' => env('FILAMENT_CONTENT_API', false),
         'prefix' => env('FILAMENT_CONTENT_API_PREFIX', 'api/content'),
         'middleware' => ['api'],
+        'write' => env('FILAMENT_CONTENT_API_WRITE', false),
+        'write_middleware' => ['auth'],
     ],
 
     /*

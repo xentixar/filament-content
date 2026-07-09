@@ -29,6 +29,19 @@ class ApiModule extends BaseModule
                 Route::get('/posts/{slug}', [BlogPostController::class, 'show'])
                     ->name('posts.show')
                     ->where('slug', '[a-z0-9\-]+');
+
+                if (config('filament-content.api.write', false)) {
+                    Route::middleware(config('filament-content.api.write_middleware', ['auth']))
+                        ->group(function (): void {
+                            Route::post('/posts', [BlogPostController::class, 'store'])->name('posts.store');
+                            Route::put('/posts/{slug}', [BlogPostController::class, 'update'])
+                                ->name('posts.update')
+                                ->where('slug', '[a-z0-9\-]+');
+                            Route::delete('/posts/{slug}', [BlogPostController::class, 'destroy'])
+                                ->name('posts.destroy')
+                                ->where('slug', '[a-z0-9\-]+');
+                        });
+                }
             });
     }
 }
