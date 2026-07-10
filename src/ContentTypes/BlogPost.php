@@ -71,6 +71,8 @@ class BlogPost extends BaseContentType
         } else {
             $fields[] = RichEditor::make('body')
                 ->columnSpanFull()
+                ->disableToolbarButtons(['h2', 'h3'])
+                ->enableToolbarButtons([['h2', 'h3', 'h4', 'h5', 'h6']])
                 ->extraInputAttributes(['style' => 'min-height: 20rem;max-height: 50rem;overflow-y: auto;']);
         }
 

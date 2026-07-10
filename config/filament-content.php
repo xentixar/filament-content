@@ -113,7 +113,7 @@ return [
         'toc' => [
             'enabled' => env('FILAMENT_CONTENT_TOC', true),
             'min_headings' => env('FILAMENT_CONTENT_TOC_MIN_HEADINGS', 2),
-            'levels' => ['h2', 'h3', 'h4'],
+            'levels' => ['h2', 'h3', 'h4', 'h5', 'h6'],
         ],
     ],
 

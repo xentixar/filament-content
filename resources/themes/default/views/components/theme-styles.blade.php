@@ -875,11 +875,13 @@
 
     .toc__item--h3 a { padding-left: calc(1.25rem + 0.625rem - 2px); }
     .toc__item--h4 a { padding-left: calc(1.25rem + 1.25rem - 2px); font-size: 0.75rem; }
+    .toc__item--h5 a { padding-left: calc(1.25rem + 1.875rem - 2px); font-size: 0.75rem; }
+    .toc__item--h6 a { padding-left: calc(1.25rem + 2.5rem - 2px); font-size: 0.75rem; }
 
     .post-body { font-size: 1.0625rem; line-height: 1.75; }
     .post-body > :first-child { margin-top: 0; }
     .post-body > :last-child { margin-bottom: 0; }
-    .post-body h2, .post-body h3, .post-body h4 { margin: 1.75rem 0 0.65rem; line-height: 1.3; font-weight: 700; scroll-margin-top: 1.5rem; }
+    .post-body h2, .post-body h3, .post-body h4, .post-body h5, .post-body h6 { margin: 1.75rem 0 0.65rem; line-height: 1.3; font-weight: 700; scroll-margin-top: 1.5rem; }
     .post-body p, .post-body ul, .post-body ol, .post-body blockquote, .post-body pre { margin: 0 0 1.15rem; }
     .post-body a { text-decoration: underline; text-underline-offset: 2px; }
     .post-body blockquote { padding-left: 1rem; border-left: 3px solid var(--border); color: var(--muted); }
