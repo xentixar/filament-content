@@ -75,4 +75,24 @@ class FrontendBlogTest extends TestCase
         $this->get(route('filament-content.blog.show', 'draft-post'))
             ->assertNotFound();
     }
+
+    public function test_blog_show_renders_colored_text(): void
+    {
+        ContentEntry::query()->create([
+            'content_type' => BlogPost::slug(),
+            'slug' => 'colored-post',
+            'title' => 'Colored Post',
+            'status' => 'published',
+            'published_at' => now()->subDay(),
+            'data' => [
+                'body' => '<p><span class="color" data-color="red" style="--color: #dc2626; --dark-color: #f87171">Colored text</span></p>',
+            ],
+        ]);
+
+        $this->get(route('filament-content.blog.show', 'colored-post'))
+            ->assertOk()
+            ->assertSee('Colored text', false)
+            ->assertSee('class="color"', false)
+            ->assertSee('--color: #dc2626', false);
+    }
 }

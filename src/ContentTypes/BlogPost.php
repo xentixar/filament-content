@@ -69,14 +69,25 @@ class BlogPost extends BaseContentType
                 ->deleteAction(fn ($action) => StandardActions::remove($action))
                 ->columnSpanFull();
         } else {
-            $fields[] = RichEditor::make('body')
-                ->columnSpanFull()
-                ->disableToolbarButtons(['h2', 'h3'])
-                ->enableToolbarButtons([['h2', 'h3', 'h4', 'h5', 'h6']])
-                ->extraInputAttributes(['style' => 'min-height: 20rem;max-height: 50rem;overflow-y: auto;']);
+            $fields[] = $this->richTextBodyField();
         }
 
         return $fields;
+    }
+
+    protected function richTextBodyField(): RichEditor
+    {
+        $field = RichEditor::make('body')
+            ->columnSpanFull()
+            ->disableToolbarButtons(['h2', 'h3'])
+            ->enableToolbarButtons([['h2', 'h3', 'h4', 'h5', 'h6'], 'textColor'])
+            ->extraInputAttributes(['style' => 'min-height: 20rem;max-height: 50rem;overflow-y: auto;']);
+
+        if (FilamentContent::config('editor.custom_text_colors', true)) {
+            $field->customTextColors();
+        }
+
+        return $field;
     }
 
     protected function usesBlockBuilder(): bool

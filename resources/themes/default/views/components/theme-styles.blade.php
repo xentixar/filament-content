@@ -7,6 +7,7 @@
         --muted: #6b7280;
         --border: #e5e7eb;
         --link: #111827;
+        --content-link: #2563eb;
         --code: #f3f4f6;
         --accent: #facc15;
         --accent-text: #111827;
@@ -21,6 +22,7 @@
         --muted: #9ca3af;
         --border: #374151;
         --link: #f9fafb;
+        --content-link: #60a5fa;
         --code: #262626;
         --accent: #eab308;
         --accent-text: #111827;
@@ -883,7 +885,15 @@
     .post-body > :last-child { margin-bottom: 0; }
     .post-body h2, .post-body h3, .post-body h4, .post-body h5, .post-body h6 { margin: 1.75rem 0 0.65rem; line-height: 1.3; font-weight: 700; scroll-margin-top: 1.5rem; }
     .post-body p, .post-body ul, .post-body ol, .post-body blockquote, .post-body pre { margin: 0 0 1.15rem; }
-    .post-body a { text-decoration: underline; text-underline-offset: 2px; }
+    .post-body a {
+        color: var(--content-link);
+        text-decoration: underline;
+        text-underline-offset: 2px;
+    }
+
+    .post-body a:hover { color: var(--content-link); opacity: 0.85; }
+    .post-body span.color { color: var(--color); }
+    [data-theme="dark"] .post-body span.color { color: var(--dark-color, var(--color)); }
     .post-body blockquote { padding-left: 1rem; border-left: 3px solid var(--border); color: var(--muted); }
     .post-body pre, .post-body code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.875em; }
     .post-body pre { padding: 1rem; overflow-x: auto; border-radius: 0.625rem; background: var(--code); border: 1px solid var(--border); }

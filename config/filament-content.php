@@ -177,6 +177,7 @@ return [
 
     'editor' => [
         'driver' => env('FILAMENT_CONTENT_EDITOR_DRIVER', 'rich_text'),
+        'custom_text_colors' => env('FILAMENT_CONTENT_EDITOR_CUSTOM_TEXT_COLORS', true),
     ],
 
     /*
