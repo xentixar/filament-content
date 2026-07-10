@@ -7,6 +7,8 @@
 @endpush
 
 @section('content')
+    @php($toc = $post->body() ? $post->tableOfContents() : [])
+
     <div class="container container--wide article-page">
         <article class="article">
             <header>
@@ -38,16 +40,22 @@
             @endif
 
             @if ($post->body())
-                <div class="post-body">
-                    {!! $post->body() !!}
+                <div @class(['article__content', 'article__content--with-toc' => $toc !== []])>
+                    @if ($toc !== [])
+                        @include($fcTheme->component('table-of-contents'), ['items' => $toc])
+                    @endif
+
+                    <div class="post-body">
+                        {!! $post->bodyWithHeadingIds() ?? $post->body() !!}
+                    </div>
                 </div>
             @endif
+
+            @if (\Xentixar\FilamentContent\Facades\FilamentContent::modules()->enabled('comments') && (! $post->isPasswordProtected() || $post->hasPasswordAccess()))
+                @include($fcTheme->component('comments'), ['post' => $post])
+            @endif
+
+            <a href="{{ route('filament-content.blog.index') }}" class="back-link">← Back to blog</a>
         </article>
-
-        @if (\Xentixar\FilamentContent\Facades\FilamentContent::modules()->enabled('comments') && (! $post->isPasswordProtected() || $post->hasPasswordAccess()))
-            @include($fcTheme->component('comments'), ['post' => $post])
-        @endif
-
-        <a href="{{ route('filament-content.blog.index') }}" class="back-link">← Back to blog</a>
     </div>
 @endsection

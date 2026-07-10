@@ -16,6 +16,7 @@ use Xentixar\FilamentContent\Enums\CommentStatus;
 use Xentixar\FilamentContent\Enums\PublicationStatus;
 use Xentixar\FilamentContent\Localization\LocaleManager;
 use Xentixar\FilamentContent\Media\MediaPath;
+use Xentixar\FilamentContent\Support\TableOfContents;
 use Xentixar\FilamentContent\Taxonomies\TaxonomyRegistry;
 
 /**
@@ -308,6 +309,46 @@ class ContentEntry extends Model
         }
 
         return $this->data['body'] ?? null;
+    }
+
+    /** @return list<array{id: string, text: string, level: int}> */
+    public function tableOfContents(): array
+    {
+        return $this->resolveTableOfContents()['items'];
+    }
+
+    public function bodyWithHeadingIds(): ?string
+    {
+        $body = $this->resolveTableOfContents()['body'];
+
+        return $body !== '' ? $body : null;
+    }
+
+    /** @var array{body: string, items: list<array{id: string, text: string, level: int}>}|null */
+    protected ?array $tableOfContentsCache = null;
+
+    /** @return array{body: string, items: list<array{id: string, text: string, level: int}>} */
+    protected function resolveTableOfContents(): array
+    {
+        if ($this->tableOfContentsCache !== null) {
+            return $this->tableOfContentsCache;
+        }
+
+        $body = $this->body();
+
+        if ($body === null || $body === '') {
+            return $this->tableOfContentsCache = ['body' => '', 'items' => []];
+        }
+
+        if (! config('filament-content.frontend.toc.enabled', true)) {
+            return $this->tableOfContentsCache = ['body' => $body, 'items' => []];
+        }
+
+        return $this->tableOfContentsCache = app(TableOfContents::class)->process(
+            $body,
+            config('filament-content.frontend.toc.levels', ['h2', 'h3', 'h4']),
+            (int) config('filament-content.frontend.toc.min_headings', 2),
+        );
     }
 
     public function plainTextBody(): string

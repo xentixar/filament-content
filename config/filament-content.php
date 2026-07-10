@@ -110,6 +110,11 @@ return [
     'frontend' => [
         'route_prefix' => env('FILAMENT_CONTENT_ROUTE_PREFIX', 'blog'),
         'middleware' => ['web'],
+        'toc' => [
+            'enabled' => env('FILAMENT_CONTENT_TOC', true),
+            'min_headings' => env('FILAMENT_CONTENT_TOC_MIN_HEADINGS', 2),
+            'levels' => ['h2', 'h3', 'h4'],
+        ],
     ],
 
     /*
