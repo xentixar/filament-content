@@ -772,9 +772,9 @@
     .featured-image img { display: block; width: 100%; height: auto; }
 
     .article-lead {
-        margin: 0 0 1.5rem;
+        margin: 1rem 0 1.5rem;
         color: var(--muted);
-        font-size: 1.125rem;
+        font-size: 0.9rem;
         line-height: 1.65;
     }
 
@@ -800,6 +800,7 @@
             grid-row: 1;
             position: sticky;
             top: 1.5rem;
+            max-height: calc(100vh - 1.5rem);
         }
     }
 
@@ -831,6 +832,17 @@
     .toc {
         padding-left: 1.25rem;
         border-left: 1px solid var(--border);
+        max-height: 100vh;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        scrollbar-width: thin;
+        scrollbar-color: var(--border) transparent;
+    }
+
+    .toc::-webkit-scrollbar { width: 4px; }
+    .toc::-webkit-scrollbar-thumb {
+        background: var(--border);
+        border-radius: 9999px;
     }
 
     .toc__title {

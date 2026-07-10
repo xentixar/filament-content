@@ -29,14 +29,14 @@
                 @endif
             </header>
 
+            @if ($post->excerpt())
+                <p class="article-lead">{{ $post->excerpt() }}</p>
+            @endif
+
             @if ($featuredImage = $post->featuredImageUrl())
                 <figure class="featured-image">
                     <img src="{{ $featuredImage }}" alt="{{ $post->title }}" loading="lazy">
                 </figure>
-            @endif
-
-            @if ($post->excerpt())
-                <p class="article-lead">{{ $post->excerpt() }}</p>
             @endif
 
             @if ($post->body())
