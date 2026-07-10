@@ -51,6 +51,10 @@
                 </div>
             @endif
 
+            @if ($post->authorName())
+                @include($fcTheme->component('author-section'), ['post' => $post])
+            @endif
+
             @if (\Xentixar\FilamentContent\Facades\FilamentContent::modules()->enabled('comments') && (! $post->isPasswordProtected() || $post->hasPasswordAccess()))
                 @include($fcTheme->component('comments'), ['post' => $post])
             @endif

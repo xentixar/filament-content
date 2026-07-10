@@ -60,7 +60,6 @@ class BlogPostController extends Controller
 
         $attributes = $this->entryAttributes($data);
         $attributes['content_type'] = BlogPost::slug();
-        $attributes['author_id'] = $user->getKey();
         $attributes['slug'] ??= Str::slug((string) $attributes['title']);
 
         if (FilamentContent::modules()->enabled('localization')) {

@@ -3,6 +3,7 @@
 namespace Xentixar\FilamentContent\Tests;
 
 use Xentixar\FilamentContent\ContentTypes\BlogPost;
+use Xentixar\FilamentContent\Models\Author;
 use Xentixar\FilamentContent\Models\ContentEntry;
 use Xentixar\FilamentContent\Models\Term;
 use Xentixar\FilamentContent\Taxonomies\Category;
@@ -36,12 +37,17 @@ class ApiWriteTest extends TestCase
             'name' => 'News',
         ]);
 
+        $author = Author::query()->create([
+            'name' => 'API User',
+        ]);
+
         $this->actingAs($user)
             ->postJson(route('filament-content.api.posts.store'), [
                 'title' => 'API Post',
                 'slug' => 'api-post',
                 'status' => 'published',
                 'published_at' => now()->toIso8601String(),
+                'author_id' => $author->id,
                 'data' => [
                     'excerpt' => 'Created via API.',
                     'body' => '<p>API body.</p>',
@@ -57,7 +63,7 @@ class ApiWriteTest extends TestCase
         $this->assertDatabaseHas('content_entries', [
             'slug' => 'api-post',
             'content_type' => BlogPost::slug(),
-            'author_id' => $user->id,
+            'author_id' => $author->id,
         ]);
     }
 
@@ -78,12 +84,14 @@ class ApiWriteTest extends TestCase
     {
         $user = $this->makeUser();
 
+        $author = Author::query()->create(['name' => 'API User']);
+
         $post = ContentEntry::query()->create([
             'content_type' => BlogPost::slug(),
             'slug' => 'hello-world',
             'title' => 'Hello World',
             'status' => 'draft',
-            'author_id' => $user->id,
+            'author_id' => $author->id,
             'data' => ['body' => '<p>Old body.</p>'],
         ]);
 
@@ -121,7 +129,6 @@ class ApiWriteTest extends TestCase
             'slug' => 'delete-me',
             'title' => 'Delete Me',
             'status' => 'draft',
-            'author_id' => $user->id,
         ]);
 
         $this->actingAs($user)

@@ -39,6 +39,7 @@ trait SyncsContentEntryTaxonomies
                 'scheduled_at',
                 'password',
                 'locale',
+                'author_id',
             ])
             ->all();
     }

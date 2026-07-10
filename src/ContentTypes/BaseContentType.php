@@ -211,11 +211,13 @@ abstract class BaseContentType implements ContentType
             ))
             ->default(PublicationStatus::Draft)
             ->required();
-        $fields[] = TextInput::make('data.author_name')
-            ->label('Author display name')
-            ->maxLength(255)
-            ->columnSpanFull()
-            ->helperText('Optional. When set, this is shown on the blog instead of your account name.');
+        $fields[] = Select::make('author_id')
+            ->label('Author')
+            ->relationship('author', 'name')
+            ->searchable()
+            ->preload()
+            ->nullable()
+            ->columnSpanFull();
         $fields[] = DateTimePicker::make('published_at');
         $fields[] = DateTimePicker::make('scheduled_at');
         $fields[] = TextInput::make('password')

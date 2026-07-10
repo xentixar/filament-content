@@ -7,6 +7,7 @@ use Illuminate\Validation\Rule;
 use Xentixar\FilamentContent\ContentTypes\BlogPost;
 use Xentixar\FilamentContent\Enums\PublicationStatus;
 use Xentixar\FilamentContent\Facades\FilamentContent;
+use Xentixar\FilamentContent\Models\Author;
 use Xentixar\FilamentContent\Models\ContentEntry;
 use Xentixar\FilamentContent\Models\Term;
 
@@ -42,8 +43,8 @@ class UpsertBlogPostRequest extends FormRequest
             'status' => ['required', Rule::enum(PublicationStatus::class)],
             'data' => ['nullable', 'array'],
             'data.excerpt' => ['nullable', 'string', 'max:500'],
-            'data.author_name' => ['nullable', 'string', 'max:255'],
             'data.body' => ['nullable', 'string'],
+            'author_id' => ['nullable', 'integer', Rule::exists(Author::class, 'id')],
             'seo' => ['nullable', 'array'],
             'seo.meta_title' => ['nullable', 'string', 'max:255'],
             'seo.meta_description' => ['nullable', 'string', 'max:320'],

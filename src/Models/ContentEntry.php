@@ -37,7 +37,7 @@ use Xentixar\FilamentContent\Taxonomies\TaxonomyRegistry;
  * @property Carbon|null $updated_at
  * @property Carbon|null $deleted_at
  * @property-read int|null $views_count
- * @property-read Model|null $author
+ * @property-read Author|null $author
  * @property-read ContentEntry|null $parent
  * @property-read Collection<int, ContentEntry> $children
  * @property-read Collection<int, Term> $terms
@@ -88,13 +88,10 @@ class ContentEntry extends Model
         ];
     }
 
-    /** @return BelongsTo<Model, $this> */
+    /** @return BelongsTo<Author, $this> */
     public function author(): BelongsTo
     {
-        /** @var class-string<Model> $model */
-        $model = config('auth.providers.users.model');
-
-        return $this->belongsTo($model, 'author_id');
+        return $this->belongsTo(Author::class, 'author_id');
     }
 
     /** @return BelongsTo<ContentEntry, $this> */
@@ -272,21 +269,21 @@ class ContentEntry extends Model
 
     public function authorName(): ?string
     {
-        $custom = trim((string) ($this->data['author_name'] ?? ''));
-
-        if ($custom !== '') {
-            return $custom;
-        }
-
-        $author = $this->author;
-
-        if (! $author instanceof Model) {
-            return null;
-        }
-
-        $name = trim((string) ($author->getAttribute('name') ?? ''));
+        $name = trim((string) ($this->author?->name ?? ''));
 
         return $name !== '' ? $name : null;
+    }
+
+    public function authorBio(): ?string
+    {
+        $bio = trim((string) ($this->author?->bio ?? ''));
+
+        return $bio !== '' ? $bio : null;
+    }
+
+    public function authorInitials(): ?string
+    {
+        return $this->author?->initials();
     }
 
     public function featuredImageUrl(): ?string

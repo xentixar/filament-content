@@ -2,11 +2,11 @@
 
 namespace Xentixar\FilamentContent\Http\Resources;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Collection;
 use Xentixar\FilamentContent\Facades\FilamentContent;
+use Xentixar\FilamentContent\Models\Author;
 use Xentixar\FilamentContent\Models\ContentEntry;
 use Xentixar\FilamentContent\Models\Term;
 
@@ -43,13 +43,14 @@ class ContentEntryResource extends JsonResource
             'author' => $this->whenLoaded('author', function (): ?array {
                 $author = $this->author;
 
-                if (! $author instanceof Model) {
+                if (! $author instanceof Author) {
                     return null;
                 }
 
                 return [
                     'id' => $author->getKey(),
-                    'name' => $author->getAttribute('name'),
+                    'name' => $author->name,
+                    'bio' => $author->bio,
                 ];
             }),
             'terms' => $this->whenLoaded('terms', function (): Collection {

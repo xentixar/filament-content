@@ -951,6 +951,50 @@
         border-radius: 0.875rem;
     }
 
+    .author-section {
+        margin-top: 2.5rem;
+        padding-top: 2.5rem;
+        border-top: 1px solid var(--border);
+    }
+
+    .author-section__heading {
+        margin: 0 0 0.75rem;
+        font-size: 1.125rem;
+        font-weight: 700;
+    }
+
+    .author-section__card {
+        display: flex;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+
+    .author-section__avatar {
+        flex-shrink: 0;
+        display: grid;
+        place-items: center;
+        width: 3rem;
+        height: 3rem;
+        border-radius: 9999px;
+        background: var(--code);
+        border: 1px solid var(--border);
+        font-size: 0.875rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+    }
+
+    .author-section__name {
+        margin: 0;
+        font-size: 1rem;
+        font-weight: 600;
+    }
+
+    .author-section__bio {
+        margin: 0.5rem 0 0;
+        color: var(--muted);
+        line-height: 1.6;
+    }
+
     .comments {
         margin-top: 2.5rem;
         padding-top: 2.5rem;

@@ -3,15 +3,16 @@
 namespace Xentixar\FilamentContent\Tests;
 
 use Xentixar\FilamentContent\ContentTypes\BlogPost;
+use Xentixar\FilamentContent\Models\Author;
 use Xentixar\FilamentContent\Models\ContentEntry;
 
 class AuthorTest extends TestCase
 {
-    public function test_custom_author_name_overrides_linked_user_on_frontend(): void
+    public function test_selected_author_name_is_shown_on_frontend(): void
     {
-        $user = User::query()->create([
-            'name' => 'Admin User',
-            'email' => 'admin@example.com',
+        $author = Author::query()->create([
+            'name' => 'Jane Doe',
+            'bio' => 'Writes about Laravel.',
         ]);
 
         ContentEntry::query()->create([
@@ -20,77 +21,59 @@ class AuthorTest extends TestCase
             'title' => 'Authored Post',
             'status' => 'published',
             'published_at' => now()->subDay(),
-            'author_id' => $user->id,
-            'data' => [
-                'author_name' => 'Guest Writer',
-                'body' => '<p>Post body.</p>',
-            ],
+            'author_id' => $author->id,
+            'data' => ['body' => '<p>Post body.</p>'],
         ]);
 
         $post = ContentEntry::query()->where('slug', 'authored-post')->first();
 
-        $this->assertSame('Guest Writer', $post->authorName());
+        $this->assertSame('Jane Doe', $post->authorName());
+        $this->assertSame('Writes about Laravel.', $post->authorBio());
+        $this->assertSame('JD', $post->authorInitials());
 
         $this->get(route('filament-content.blog.show', 'authored-post'))
             ->assertOk()
-            ->assertSee('Guest Writer')
-            ->assertDontSee('Admin User');
+            ->assertSee('About the author')
+            ->assertSee('author-section__avatar', false)
+            ->assertSee('JD', false)
+            ->assertSee('Jane Doe')
+            ->assertSee('Writes about Laravel.');
     }
 
-    public function test_linked_user_name_is_used_when_custom_author_name_is_empty(): void
+    public function test_post_without_author_shows_no_author_name(): void
     {
-        $user = User::query()->create([
-            'name' => 'Editorial Team',
-            'email' => 'editor@example.com',
-        ]);
-
         ContentEntry::query()->create([
             'content_type' => BlogPost::slug(),
-            'slug' => 'team-post',
-            'title' => 'Team Post',
+            'slug' => 'anonymous-post',
+            'title' => 'Anonymous Post',
             'status' => 'published',
             'published_at' => now()->subDay(),
-            'author_id' => $user->id,
             'data' => ['body' => '<p>Post body.</p>'],
         ]);
 
-        $this->get(route('filament-content.blog.show', 'team-post'))
-            ->assertOk()
-            ->assertSee('Editorial Team');
-    }
+        $post = ContentEntry::query()->where('slug', 'anonymous-post')->first();
 
-    public function test_custom_author_name_works_without_linked_user(): void
-    {
-        ContentEntry::query()->create([
-            'content_type' => BlogPost::slug(),
-            'slug' => 'guest-post',
-            'title' => 'Guest Post',
-            'status' => 'published',
-            'published_at' => now()->subDay(),
-            'data' => [
-                'author_name' => 'Jane Doe',
-                'body' => '<p>Post body.</p>',
-            ],
-        ]);
+        $this->assertNull($post->authorName());
+        $this->assertNull($post->authorBio());
 
-        $this->get(route('filament-content.blog.index'))
+        $this->get(route('filament-content.blog.show', 'anonymous-post'))
             ->assertOk()
-            ->assertSee('Jane Doe');
-
-        $this->get(route('filament-content.blog.show', 'guest-post'))
-            ->assertOk()
-            ->assertSee('Jane Doe');
+            ->assertDontSee('About the author');
     }
 
     public function test_structured_data_uses_resolved_author_name(): void
     {
+        $author = Author::query()->create([
+            'name' => 'Schema Author',
+        ]);
+
         ContentEntry::query()->create([
             'content_type' => BlogPost::slug(),
             'slug' => 'seo-author-post',
             'title' => 'SEO Author Post',
             'status' => 'published',
             'published_at' => now()->subDay(),
-            'data' => ['author_name' => 'Schema Author'],
+            'author_id' => $author->id,
         ]);
 
         $post = ContentEntry::query()->where('slug', 'seo-author-post')->first();

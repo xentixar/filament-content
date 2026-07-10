@@ -6,6 +6,7 @@ use Filament\Contracts\Plugin;
 use Filament\Panel;
 use Xentixar\FilamentContent\Facades\FilamentContent;
 use Xentixar\FilamentContent\Filament\AdminPanel;
+use Xentixar\FilamentContent\Filament\Resources\Authors\AuthorResource;
 use Xentixar\FilamentContent\Filament\Resources\Comments\CommentResource;
 use Xentixar\FilamentContent\Filament\Resources\NewsletterSubscribers\NewsletterSubscriberResource;
 
@@ -38,6 +39,7 @@ class FilamentContentPlugin implements Plugin
         $resources = [
             ...FilamentContent::contentTypes()->resources(),
             ...FilamentContent::taxonomies()->resources(),
+            AuthorResource::class,
         ];
 
         if (FilamentContent::modules()->enabled('comments')) {
