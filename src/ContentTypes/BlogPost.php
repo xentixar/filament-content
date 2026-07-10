@@ -5,6 +5,7 @@ namespace Xentixar\FilamentContent\ContentTypes;
 use Filament\Forms\Components\Builder;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\RichEditor;
+use Filament\Forms\Components\RichEditor\Actions\LinkAction;
 use Filament\Forms\Components\Textarea;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
@@ -86,6 +87,15 @@ class BlogPost extends BaseContentType
         if (FilamentContent::config('editor.custom_text_colors', true)) {
             $field->customTextColors();
         }
+
+        $field->registerActions([
+            LinkAction::make()->fillForm(fn (array $arguments): array => [
+                'url' => $arguments['url'] ?? null,
+                'shouldOpenInNewTab' => filled($arguments['url'] ?? null)
+                    ? (bool) ($arguments['shouldOpenInNewTab'] ?? false)
+                    : true,
+            ]),
+        ]);
 
         return $field;
     }
