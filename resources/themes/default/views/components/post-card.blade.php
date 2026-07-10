@@ -10,7 +10,7 @@
     @endif
 
     <div class="post-card__body">
-        @include($fcTheme->component('post-meta'), ['post' => $post])
+        @include($fcTheme->component('post-meta'), ['post' => $post, 'context' => 'card'])
 
         <h2 class="post-card__title">
             <a href="{{ $post->url() }}">{{ $post->title }}</a>

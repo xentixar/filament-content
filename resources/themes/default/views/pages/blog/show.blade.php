@@ -14,7 +14,7 @@
             <header>
                 <h1>{{ $post->title }}</h1>
 
-                @include($fcTheme->component('post-meta'), ['post' => $post])
+                @include($fcTheme->component('post-meta'), ['post' => $post, 'context' => 'article'])
 
                 @if ($post->terms->isNotEmpty())
                     <div class="badge-row">
