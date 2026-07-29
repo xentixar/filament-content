@@ -3,16 +3,17 @@
 namespace Xentixar\FilamentContent\Tests;
 
 use Carbon\Carbon;
-use Xentixar\FilamentContent\FilamentContentServiceProvider;
 use ReflectionMethod;
+use Xentixar\FilamentContent\FilamentContentServiceProvider;
 
 class MigrationPublishPathsTest extends TestCase
 {
-    public function testMigrationPublishPathsHaveUniqueTimePrefixes(): void
+    public function test_migration_publish_paths_have_unique_time_prefixes(): void
     {
         Carbon::setTestNow(Carbon::create(2026, 7, 29, 12, 0, 0));
 
-        $provider = new class($this->app) extends FilamentContentServiceProvider {
+        $provider = new class($this->app) extends FilamentContentServiceProvider
+        {
             public array $publishedPaths = [];
 
             public function publishes(array $paths, $groups = null): void
@@ -43,4 +44,3 @@ class MigrationPublishPathsTest extends TestCase
         }
     }
 }
-
