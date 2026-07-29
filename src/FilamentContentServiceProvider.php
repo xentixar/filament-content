@@ -52,28 +52,39 @@ class FilamentContentServiceProvider extends PackageServiceProvider
         $this->app->make(ModuleManager::class)->bootEnabledModules();
     }
 
+    // ponytail: explicit list instead of glob+sort — order satisfies foreign key dependencies.
+    protected const MIGRATION_STUBS = [
+        'create_content_authors_table',
+        'create_content_entries_table',
+        'create_content_comments_table',
+        'create_content_entry_views_table',
+        'create_content_revisions_table',
+        'create_content_terms_table',
+        'create_newsletter_subscribers_table',
+    ];
+
     protected function registerMigrationPublishPaths(): void
     {
-        $migrations = glob(dirname(__DIR__).'/database/migrations/*.stub') ?: [];
-
-        if ($migrations === []) {
-            return;
-        }
-
-        sort($migrations);
-
+        $migrationsDir = dirname(__DIR__).'/database/migrations';
         $publish = [];
         $baseTimestamp = now();
 
-        foreach ($migrations as $i => $path) {
-            $basename = str_replace('.php.stub', '.php', basename($path));
-            $publish[$path] = $this->migrationPublishPath(
-                $basename,
+        foreach (static::MIGRATION_STUBS as $i => $name) {
+            $stubPath = "{$migrationsDir}/{$name}.php.stub";
+
+            if (! file_exists($stubPath)) {
+                continue;
+            }
+
+            $publish[$stubPath] = $this->migrationPublishPath(
+                "{$name}.php",
                 $baseTimestamp->copy()->addSeconds($i)->format('Y_m_d_His'),
             );
         }
 
-        $this->publishes($publish, 'filament-content-migrations');
+        if ($publish !== []) {
+            $this->publishes($publish, 'filament-content-migrations');
+        }
     }
 
     protected function migrationPublishPath(string $basename, ?string $timestamp = null): string
