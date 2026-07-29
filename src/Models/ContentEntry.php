@@ -269,14 +269,14 @@ class ContentEntry extends Model
 
     public function authorName(): ?string
     {
-        $name = trim((string) ($this->author?->name ?? ''));
+        $name = trim((string) ($this->author->name ?? ''));
 
         return $name !== '' ? $name : null;
     }
 
     public function authorBio(): ?string
     {
-        $bio = trim((string) ($this->author?->bio ?? ''));
+        $bio = trim((string) ($this->author->bio ?? ''));
 
         return $bio !== '' ? $bio : null;
     }

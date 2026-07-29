@@ -23,7 +23,6 @@ class FilamentContentServiceProvider extends PackageServiceProvider
         $package
             ->name(static::$name)
             ->hasConfigFile()
-            ->discoversMigrations()
             ->hasRoutes(['web', 'api'])
             ->hasViews('filament-content')
             ->hasCommands([
@@ -61,17 +60,23 @@ class FilamentContentServiceProvider extends PackageServiceProvider
             return;
         }
 
-        $publish = [];
+        sort($migrations);
 
-        foreach ($migrations as $path) {
+        $publish = [];
+        $baseTimestamp = now();
+
+        foreach ($migrations as $i => $path) {
             $basename = str_replace('.php.stub', '.php', basename($path));
-            $publish[$path] = $this->migrationPublishPath($basename);
+            $publish[$path] = $this->migrationPublishPath(
+                $basename,
+                $baseTimestamp->copy()->addSeconds($i)->format('Y_m_d_His'),
+            );
         }
 
         $this->publishes($publish, 'filament-content-migrations');
     }
 
-    protected function migrationPublishPath(string $basename): string
+    protected function migrationPublishPath(string $basename, ?string $timestamp = null): string
     {
         $existing = glob(database_path('migrations/*_'.$basename)) ?: [];
 
@@ -79,7 +84,8 @@ class FilamentContentServiceProvider extends PackageServiceProvider
             return $existing[0];
         }
 
-        return database_path('migrations/'.now()->format('Y_m_d_His').'_'.$basename);
+        // Ensure each published migration gets a unique prefix even when published within the same second.
+        return database_path('migrations/'.($timestamp ?? now()->format('Y_m_d_His')).'_'.$basename);
     }
 
     protected function registerThemePublishPaths(): void

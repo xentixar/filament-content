@@ -50,9 +50,7 @@ class FilamentContentPlugin implements Plugin
             $resources[] = NewsletterSubscriberResource::class;
         }
 
-        if ($resources !== []) {
-            $panel->resources($resources);
-        }
+        $panel->resources($resources);
     }
 
     public function boot(Panel $panel): void
