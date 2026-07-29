@@ -1,0 +1,11 @@
+{
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "build:rich-editor": "esbuild resources/js/rich-editor/image-caption.js --bundle --format=esm --outfile=resources/dist/rich-editor/image-caption.js --platform=browser --minify"
+    },
+    "devDependencies": {
+        "@tiptap/extension-image": "^3.0.0",
+        "esbuild": "^0.25.0"
+    }
+}

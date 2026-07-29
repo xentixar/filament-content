@@ -2,9 +2,13 @@
 
 namespace Xentixar\FilamentContent\Http\Controllers;
 
+use Illuminate\Contracts\Pagination\LengthAwarePaginator as LengthAwarePaginatorContract;
 use Illuminate\Contracts\View\View as ViewContract;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Pagination\Paginator;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\View;
 use Xentixar\FilamentContent\ContentTypes\BlogPost;
@@ -18,13 +22,14 @@ class BlogPostController extends Controller
 {
     public function index(): ViewContract
     {
-        $posts = ContentEntry::query()
-            ->published()
-            ->ofType(BlogPost::slug())
-            ->forLocale()
-            ->with(['author', 'terms'])
-            ->latest('published_at')
-            ->paginate(12);
+        $posts = $this->paginateBlogIndex(
+            ContentEntry::query()
+                ->published()
+                ->ofType(BlogPost::slug())
+                ->forLocale()
+                ->with(['author', 'terms'])
+                ->latest('published_at')
+        );
 
         $theme = FilamentContent::themes()->active();
 
@@ -114,5 +119,40 @@ class BlogPostController extends Controller
             ->where('slug', $slug)
             ->with(['author', 'terms', 'approvedComments'])
             ->firstOrFail();
+    }
+
+    /**
+     * Page 1: 13 posts (1 recent + 12 grid). Later pages: 12 posts.
+     *
+     * @param  Builder<ContentEntry>  $query
+     * @return LengthAwarePaginatorContract<int, ContentEntry>
+     */
+    protected function paginateBlogIndex(Builder $query): LengthAwarePaginatorContract
+    {
+        $firstPageSize = 13;
+        $pageSize = 12;
+        $page = max(1, (int) Paginator::resolveCurrentPage());
+        $total = (clone $query)->toBase()->getCountForPagination();
+
+        $lastPage = $total <= $firstPageSize
+            ? 1
+            : 1 + (int) ceil(($total - $firstPageSize) / $pageSize);
+
+        $page = min($page, max($lastPage, 1));
+        $offset = $page === 1 ? 0 : $firstPageSize + ($page - 2) * $pageSize;
+        $limit = $page === 1 ? $firstPageSize : $pageSize;
+
+        $items = (clone $query)->skip($offset)->take($limit)->get();
+
+        return new class($items, $total, $limit, $page, ['path' => Paginator::resolveCurrentPath(), 'pageName' => 'page', 'query' => request()->query()], $lastPage) extends LengthAwarePaginator
+        {
+            /** @param  array<string, mixed>  $options */
+            public function __construct($items, $total, $perPage, $currentPage, array $options, int $lastPage)
+            {
+                parent::__construct($items, $total, $perPage, $currentPage, $options);
+
+                $this->lastPage = max($lastPage, 1);
+            }
+        };
     }
 }

@@ -67,6 +67,32 @@ class FrontendBlogTest extends TestCase
             ->assertSeeInOrder(['Newer Post', 'Older Post']);
     }
 
+    public function test_blog_index_paginates_thirteen_on_first_page_and_twelve_after(): void
+    {
+        foreach (range(1, 14) as $n) {
+            ContentEntry::query()->create([
+                'content_type' => BlogPost::slug(),
+                'slug' => "post-{$n}",
+                'title' => sprintf('Post %02d', $n),
+                'status' => 'published',
+                'published_at' => now()->subDays(15 - $n),
+                'data' => ['excerpt' => "Excerpt {$n}."],
+            ]);
+        }
+
+        $this->get(route('filament-content.blog.index'))
+            ->assertOk()
+            ->assertSee('Post 14')
+            ->assertSee('Post 02')
+            ->assertDontSee('Post 01');
+
+        $this->get(route('filament-content.blog.index', ['page' => 2]))
+            ->assertOk()
+            ->assertSee('Post 01')
+            ->assertDontSee('Post 14')
+            ->assertDontSee('Post 02');
+    }
+
     public function test_blog_show_displays_published_and_updated_dates(): void
     {
         $publishedAt = now()->subDays(5);

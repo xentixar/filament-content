@@ -2,6 +2,8 @@
 
 namespace Xentixar\FilamentContent;
 
+use Filament\Support\Assets\Js;
+use Filament\Support\Facades\FilamentAsset;
 use Spatie\LaravelPackageTools\Package;
 use Spatie\LaravelPackageTools\PackageServiceProvider;
 use Xentixar\FilamentContent\Blocks\BlockRegistry;
@@ -46,6 +48,7 @@ class FilamentContentServiceProvider extends PackageServiceProvider
 
     public function packageBooted(): void
     {
+        $this->registerAssets();
         $this->registerThemePublishPaths();
         $this->registerMigrationPublishPaths();
 
@@ -62,6 +65,16 @@ class FilamentContentServiceProvider extends PackageServiceProvider
         'create_content_terms_table',
         'create_newsletter_subscribers_table',
     ];
+
+    protected function registerAssets(): void
+    {
+        FilamentAsset::register([
+            Js::make(
+                'rich-editor-image-caption',
+                __DIR__.'/../resources/dist/rich-editor/image-caption.js',
+            )->loadedOnRequest(),
+        ], 'xentixar/filament-content');
+    }
 
     protected function registerMigrationPublishPaths(): void
     {

@@ -12,6 +12,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Hash;
 use Xentixar\FilamentContent\Blocks\BlockRegistry;
+use Xentixar\FilamentContent\Editor\ImageCaption;
 use Xentixar\FilamentContent\Enums\CommentStatus;
 use Xentixar\FilamentContent\Enums\PublicationStatus;
 use Xentixar\FilamentContent\Localization\LocaleManager;
@@ -305,7 +306,13 @@ class ContentEntry extends Model
             return $html !== '' ? $html : null;
         }
 
-        return $this->data['body'] ?? null;
+        $body = $this->data['body'] ?? null;
+
+        if ($body === null || $body === '') {
+            return $body;
+        }
+
+        return ImageCaption::enrichHtml($body);
     }
 
     /** @return list<array{id: string, text: string, level: int}> */

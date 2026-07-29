@@ -9,6 +9,7 @@ use Filament\Forms\Components\RichEditor\Actions\LinkAction;
 use Filament\Forms\Components\Textarea;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
+use Xentixar\FilamentContent\Editor\ImageCaptionPlugin;
 use Xentixar\FilamentContent\Facades\FilamentContent;
 use Xentixar\FilamentContent\Filament\Resources\BlogPosts\BlogPostResource;
 use Xentixar\FilamentContent\Filament\StandardActions;
@@ -48,12 +49,18 @@ class BlogPost extends BaseContentType
         $fields = [];
 
         if (FilamentContent::modules()->enabled('media')) {
-            $fields[] = FileUpload::make('featured_image')
+            $field = FileUpload::make('featured_image')
                 ->label('Featured image')
                 ->image()
                 ->disk(MediaPath::disk())
                 ->directory(MediaPath::directory())
                 ->columnSpanFull();
+
+            if (FilamentContent::config('media.preserve_filenames', true)) {
+                $field->preserveFilenames();
+            }
+
+            $fields[] = $field;
         }
 
         $fields[] = Textarea::make('excerpt')
@@ -87,6 +94,10 @@ class BlogPost extends BaseContentType
         if (FilamentContent::config('editor.custom_text_colors', true)) {
             $field->customTextColors();
         }
+
+        $field->plugins([
+            ImageCaptionPlugin::make(),
+        ]);
 
         $field->registerActions([
             LinkAction::make()->fillForm(fn (array $arguments): array => [

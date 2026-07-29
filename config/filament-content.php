@@ -164,6 +164,7 @@ return [
     'media' => [
         'disk' => env('FILAMENT_CONTENT_MEDIA_DISK', 'public'),
         'directory' => env('FILAMENT_CONTENT_MEDIA_DIRECTORY', 'content'),
+        'preserve_filenames' => env('FILAMENT_CONTENT_MEDIA_PRESERVE_FILENAMES', true),
     ],
 
     /*
