@@ -38,7 +38,7 @@ Create, edit, publish, and archive blog posts. The form is organized into sectio
 
 - **Content** - excerpt, body (rich text or blocks), and featured image (when media is enabled)
 - **Organization** - categories and tags
-- **Publishing** - slug, status, author display name, publish/schedule dates, and password
+- **Publishing** - slug, status, author display name, publish/schedule dates, and password (when password protection is enabled)
 - **SEO** - meta title and description (when SEO module is enabled)
 
 ### Categories

@@ -8,6 +8,13 @@ use Xentixar\FilamentContent\Models\ContentEntry;
 
 class PasswordProtectedPostTest extends TestCase
 {
+    protected function defineEnvironment($app): void
+    {
+        parent::defineEnvironment($app);
+
+        $app['config']->set('filament-content.modules.password_protection', true);
+    }
+
     public function test_password_protected_post_shows_password_form(): void
     {
         ContentEntry::query()->create([
@@ -95,5 +102,33 @@ class PasswordProtectedPostTest extends TestCase
             ->assertSee('Secret Post')
             ->assertSee('Password protected', false)
             ->assertDontSee('Hidden excerpt.');
+    }
+
+    public function test_password_is_ignored_when_module_disabled(): void
+    {
+        config()->set('filament-content.modules.password_protection', false);
+
+        ContentEntry::query()->create([
+            'content_type' => BlogPost::slug(),
+            'slug' => 'secret-post',
+            'title' => 'Secret Post',
+            'status' => 'published',
+            'published_at' => now()->subDay(),
+            'password' => 'secret',
+            'data' => [
+                'excerpt' => 'Visible excerpt.',
+                'body' => '<p>Visible body.</p>',
+            ],
+        ]);
+
+        $this->get(route('filament-content.blog.show', 'secret-post'))
+            ->assertOk()
+            ->assertSee('Visible body.')
+            ->assertDontSee('password protected', false);
+
+        $this->get(route('filament-content.blog.index'))
+            ->assertOk()
+            ->assertSee('Visible excerpt.')
+            ->assertDontSee('Password protected', false);
     }
 }

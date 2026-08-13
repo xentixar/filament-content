@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Builder;
 use InvalidArgumentException;
 use Laravel\Scout\Searchable;
 use Xentixar\FilamentContent\Contracts\SearchDriver;
+use Xentixar\FilamentContent\Facades\FilamentContent;
 use Xentixar\FilamentContent\Models\ContentEntry;
 use Xentixar\FilamentContent\Models\ScoutContentEntry;
 
@@ -29,8 +30,11 @@ class ScoutSearchDriver implements SearchDriver
 
         $base = ContentEntry::query()
             ->published()
-            ->whereNull('password')
             ->forLocale($locale);
+
+        if (FilamentContent::modules()->enabled('password_protection')) {
+            $base->whereNull('password');
+        }
 
         if ($contentType !== null) {
             $base->ofType($contentType);

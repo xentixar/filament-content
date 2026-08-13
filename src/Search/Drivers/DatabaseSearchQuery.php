@@ -4,6 +4,7 @@ namespace Xentixar\FilamentContent\Search\Drivers;
 
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\DB;
+use Xentixar\FilamentContent\Facades\FilamentContent;
 use Xentixar\FilamentContent\Models\ContentEntry;
 
 class DatabaseSearchQuery
@@ -15,8 +16,11 @@ class DatabaseSearchQuery
     {
         $builder = ContentEntry::query()
             ->published()
-            ->whereNull('password')
             ->forLocale($locale);
+
+        if (FilamentContent::modules()->enabled('password_protection')) {
+            $builder->whereNull('password');
+        }
 
         if ($contentType !== null) {
             $builder->ofType($contentType);

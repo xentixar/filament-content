@@ -129,7 +129,7 @@ The new resource appears in the Filament Content navigation group automatically.
 | Method | Purpose |
 |--------|---------|
 | `contentFields()` | Main content form fields (stored in `data` JSON) |
-| `publishingFields()` | Inherited - slug, status, author, dates, password |
+| `publishingFields()` | Inherited - slug, status, author, dates, password (when `password_protection` is enabled) |
 | `taxonomyFields()` | Inherited - category/tag selects |
 | `seoSections()` | Inherited - SEO fields when module enabled |
 | `table()` | Customize admin table columns |

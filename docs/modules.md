@@ -19,7 +19,7 @@ These are not toggled - they are part of the base package:
 FILAMENT_CONTENT_FRONTEND=true
 ```
 
-Serves public blog pages at your configured route prefix. Includes index, single post, taxonomy archives, and password unlock.
+Serves public blog pages at your configured route prefix. Includes index, single post, and taxonomy archives.
 
 Disable if you only need the admin panel or plan to use the API for a custom frontend.
 
@@ -52,6 +52,16 @@ Adds per-post SEO fields in admin, meta tags on the frontend, JSON-LD structured
 |---------|--------|
 | Sitemap | `seo.sitemap` (default: true) |
 | Sitemap URL | `seo.sitemap_path` (default: `sitemap.xml`) |
+
+## Password protection
+
+```env
+FILAMENT_CONTENT_PASSWORD_PROTECTION=true
+```
+
+Lets you set a per-post password in admin. Visitors must unlock the post before reading content, and password-protected posts are excluded from search and the API show endpoint.
+
+When disabled (the default), password fields are hidden and existing passwords are ignored.
 
 ## Search
 

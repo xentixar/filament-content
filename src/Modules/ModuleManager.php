@@ -21,6 +21,7 @@ class ModuleManager
         'analytics' => Modules\AnalyticsModule::class,
         'ai' => Modules\AiModule::class,
         'newsletter' => Modules\NewsletterModule::class,
+        'password_protection' => Modules\PasswordProtectionModule::class,
     ];
 
     /** @var Collection<string, Module> */

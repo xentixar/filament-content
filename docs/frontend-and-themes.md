@@ -13,7 +13,6 @@ Routes use the prefix from `config/filament-content.php` → `frontend.route_pre
 | Category archive | `GET /blog/category/{slug}` | `filament-content.taxonomy.category` |
 | Tag archive | `GET /blog/tag/{slug}` | `filament-content.taxonomy.tag` |
 | Search | `GET /blog/search` | `filament-content.blog.search` |
-| Unlock password post | `POST /blog/{slug}/unlock` | `filament-content.blog.unlock` |
 | Sitemap | `GET /sitemap.xml` | `filament-content.sitemap` |
 
 Change the prefix:
@@ -26,6 +25,7 @@ Additional routes when optional modules are enabled:
 
 | Module | Route |
 |--------|-------|
+| Password protection | `POST /blog/{slug}/unlock` |
 | Newsletter | `POST /blog/newsletter/subscribe` |
 | Newsletter | `GET /blog/newsletter/unsubscribe/{token}` |
 | Comments | `POST /blog/{slug}/comments` |

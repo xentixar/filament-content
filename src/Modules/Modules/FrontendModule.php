@@ -39,9 +39,6 @@ class FrontendModule extends BaseModule
                     Route::get('/search', [SearchController::class, 'index'])->name('blog.search');
                 }
 
-                Route::post('/{slug}/unlock', [BlogPostController::class, 'unlock'])
-                    ->name('blog.unlock')
-                    ->where('slug', '[a-z0-9\-]+');
                 Route::get('/{slug}', [BlogPostController::class, 'show'])
                     ->name('blog.show')
                     ->where('slug', '[a-z0-9\-]+');

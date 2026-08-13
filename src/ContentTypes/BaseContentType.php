@@ -220,18 +220,21 @@ abstract class BaseContentType implements ContentType
             ->columnSpanFull();
         $fields[] = DateTimePicker::make('published_at');
         $fields[] = DateTimePicker::make('scheduled_at');
-        $fields[] = TextInput::make('password')
-            ->password()
-            ->revealable()
-            ->maxLength(255)
-            ->columnSpanFull()
-            ->dehydrated(fn (?string $state): bool => filled($state))
-            ->helperText('Visitors must enter this password to read the post. Leave blank to keep unchanged.');
-        $fields[] = Toggle::make('remove_password')
-            ->label('Remove password protection')
-            ->default(false)
-            ->visibleOn('edit')
-            ->columnSpanFull();
+
+        if (FilamentContent::modules()->enabled('password_protection')) {
+            $fields[] = TextInput::make('password')
+                ->password()
+                ->revealable()
+                ->maxLength(255)
+                ->columnSpanFull()
+                ->dehydrated(fn (?string $state): bool => filled($state))
+                ->helperText('Visitors must enter this password to read the post. Leave blank to keep unchanged.');
+            $fields[] = Toggle::make('remove_password')
+                ->label('Remove password protection')
+                ->default(false)
+                ->visibleOn('edit')
+                ->columnSpanFull();
+        }
 
         return $fields;
     }

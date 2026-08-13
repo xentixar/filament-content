@@ -14,6 +14,7 @@ class SearchTest extends TestCase
 
         $app['config']->set('filament-content.modules.search', true);
         $app['config']->set('filament-content.modules.api', true);
+        $app['config']->set('filament-content.modules.password_protection', true);
     }
 
     public function test_database_search_driver_finds_published_posts(): void

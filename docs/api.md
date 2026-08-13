@@ -80,7 +80,7 @@ GET /api/content/posts/{slug}
 
 Returns a single published post with full body content.
 
-Password-protected posts return `403 Forbidden`.
+Password-protected posts return `403 Forbidden` when the password protection module is enabled.
 
 **Query parameters**
 
@@ -164,7 +164,7 @@ Requires authentication.
 | `seo.meta_description` | no | SEO description |
 | `published_at` | no | Publish datetime |
 | `scheduled_at` | no | Schedule datetime |
-| `password` | no | Password protection |
+| `password` | no | Password protection (when module enabled) |
 | `category_ids` | no | Array of category term IDs |
 | `tag_ids` | no | Array of tag term IDs |
 | `locale` | no | Locale code (when localization is enabled) |

@@ -32,6 +32,7 @@ return [
         'analytics' => env('FILAMENT_CONTENT_ANALYTICS', false),
         'ai' => env('FILAMENT_CONTENT_AI', false),
         'newsletter' => env('FILAMENT_CONTENT_NEWSLETTER', false),
+        'password_protection' => env('FILAMENT_CONTENT_PASSWORD_PROTECTION', false),
     ],
 
     /*

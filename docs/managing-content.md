@@ -102,11 +102,18 @@ Page-level SEO (blog index, search, taxonomy archives) uses sensible defaults ba
 
 ## Password-protected posts
 
+Requires the `password_protection` module:
+
+```env
+FILAMENT_CONTENT_PASSWORD_PROTECTION=true
+```
+
 Set a **Password** in the Publishing section to require visitors to enter it before reading the full post.
 
 - Password-protected posts still appear in the blog index, but content and featured images are hidden until unlocked.
 - On edit, use **Remove password protection** to clear an existing password without entering the old one.
 - To change the password, enter a new value in the password field.
+- When the module is disabled, password fields are hidden and existing passwords are ignored.
 
 ## Revisions
 

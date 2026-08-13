@@ -23,6 +23,7 @@ class ScoutSearchTest extends TestCase
         parent::defineEnvironment($app);
 
         $app['config']->set('filament-content.modules.search', true);
+        $app['config']->set('filament-content.modules.password_protection', true);
         $app['config']->set('filament-content.search.driver', 'scout');
         $app['config']->set('scout.driver', 'collection');
     }

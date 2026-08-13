@@ -17,6 +17,7 @@ use Xentixar\FilamentContent\Enums\CommentStatus;
 use Xentixar\FilamentContent\Enums\PublicationStatus;
 use Xentixar\FilamentContent\Localization\LocaleManager;
 use Xentixar\FilamentContent\Media\MediaPath;
+use Xentixar\FilamentContent\Modules\ModuleManager;
 use Xentixar\FilamentContent\Support\TableOfContents;
 use Xentixar\FilamentContent\Taxonomies\TaxonomyRegistry;
 
@@ -211,6 +212,10 @@ class ContentEntry extends Model
 
     public function isPasswordProtected(): bool
     {
+        if (! app(ModuleManager::class)->enabled('password_protection')) {
+            return false;
+        }
+
         return filled($this->password);
     }
 

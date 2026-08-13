@@ -15,6 +15,7 @@ class ApiTest extends TestCase
         parent::defineEnvironment($app);
 
         $app['config']->set('filament-content.modules.api', true);
+        $app['config']->set('filament-content.modules.password_protection', true);
     }
 
     public function test_posts_index_returns_published_posts_only(): void

@@ -50,8 +50,11 @@ class UpsertBlogPostRequest extends FormRequest
             'seo.meta_description' => ['nullable', 'string', 'max:320'],
             'published_at' => ['nullable', 'date'],
             'scheduled_at' => ['nullable', 'date'],
-            'password' => ['nullable', 'string', 'max:255'],
         ];
+
+        if (FilamentContent::modules()->enabled('password_protection')) {
+            $rules['password'] = ['nullable', 'string', 'max:255'];
+        }
 
         if (FilamentContent::modules()->enabled('localization')) {
             $rules['locale'] = [

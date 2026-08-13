@@ -28,19 +28,22 @@ trait SyncsContentEntryTaxonomies
      */
     protected function entryAttributes(array $data): array
     {
-        return collect($data)
-            ->only([
-                'title',
-                'slug',
-                'status',
-                'data',
-                'seo',
-                'published_at',
-                'scheduled_at',
-                'password',
-                'locale',
-                'author_id',
-            ])
-            ->all();
+        $keys = [
+            'title',
+            'slug',
+            'status',
+            'data',
+            'seo',
+            'published_at',
+            'scheduled_at',
+            'locale',
+            'author_id',
+        ];
+
+        if (FilamentContent::modules()->enabled('password_protection')) {
+            $keys[] = 'password';
+        }
+
+        return collect($data)->only($keys)->all();
     }
 }
