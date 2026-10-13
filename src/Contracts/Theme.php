@@ -8,6 +8,7 @@ interface Theme
 
     public function layout(string $name): string;
 
+    /** @return view-string */
     public function page(string $name): string;
 
     public function component(string $name): string;

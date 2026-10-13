@@ -11,8 +11,10 @@ abstract class BaseTheme implements Theme
         return $this->viewNamespace().'::layouts.'.$name;
     }
 
+    /** @return view-string */
     public function page(string $name): string
     {
+        // @phpstan-ignore return.type (theme view names are built at runtime from the registered namespace)
         return $this->viewNamespace().'::pages.'.$name;
     }
 
