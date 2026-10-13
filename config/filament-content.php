@@ -160,6 +160,11 @@ return [
     |--------------------------------------------------------------------------
     | Media
     |--------------------------------------------------------------------------
+    |
+    | With preserve_filenames enabled, uploads keep a slug of their original
+    | name (e.g. "My Photo.PNG" => "my-photo.png", "-2" suffix on collision).
+    | Disable it to store random filenames instead.
+    |
     */
 
     'media' => [
