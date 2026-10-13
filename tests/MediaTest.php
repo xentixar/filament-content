@@ -54,6 +54,17 @@ class MediaTest extends TestCase
         $this->assertStringContainsString(MediaPath::url('content/photo.jpg'), $html);
     }
 
+    public function test_slug_filename_is_url_safe_and_unique(): void
+    {
+        $disk = Storage::fake('public');
+        $disk->put('content/my-sample-feature-image.png', 'taken');
+
+        $this->assertSame('photo-final-v12.jpg', MediaPath::slugFilename('Photo (Final) v1.2.JPG', 'jpg', $disk, 'content'));
+        $this->assertSame('my-sample-feature-image-2.png', MediaPath::slugFilename('My Sample Feature Image.PNG', 'png', $disk, 'content/'));
+        $this->assertSame('no-extension', MediaPath::slugFilename('No Extension', null, $disk, 'content'));
+        $this->assertMatchesRegularExpression('/^[A-Za-z0-9]{40}\.png$/', MediaPath::slugFilename('日本 画像.png', 'png', $disk));
+    }
+
     public function test_featured_image_url_and_frontend_rendering(): void
     {
         Storage::fake('public');

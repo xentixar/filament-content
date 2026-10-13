@@ -9,6 +9,7 @@ use Filament\Forms\Components\RichEditor\Actions\LinkAction;
 use Filament\Forms\Components\Textarea;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
+use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 use Xentixar\FilamentContent\Editor\ImageCaptionPlugin;
 use Xentixar\FilamentContent\Facades\FilamentContent;
 use Xentixar\FilamentContent\Filament\Resources\BlogPosts\BlogPostResource;
@@ -57,7 +58,14 @@ class BlogPost extends BaseContentType
                 ->columnSpanFull();
 
             if (FilamentContent::config('media.preserve_filenames', true)) {
-                $field->preserveFilenames();
+                $field->getUploadedFileNameForStorageUsing(
+                    fn (FileUpload $component, TemporaryUploadedFile $file): string => MediaPath::slugFilename(
+                        $file->getClientOriginalName(),
+                        $file->guessExtension(),
+                        $component->getDisk(),
+                        $component->getDirectory(),
+                    ),
+                );
             }
 
             $fields[] = $field;

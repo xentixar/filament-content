@@ -2,7 +2,9 @@
 
 namespace Xentixar\FilamentContent\Media;
 
+use Illuminate\Contracts\Filesystem\Filesystem;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 class MediaPath
 {
@@ -47,5 +49,24 @@ class MediaPath
     public static function directory(): string
     {
         return (string) config('filament-content.media.directory', 'content');
+    }
+
+    /**
+     * Build a URL-safe filename from an uploaded file's original name that does not
+     * collide with an existing file in the directory.
+     */
+    public static function slugFilename(string $originalName, ?string $extension, Filesystem $disk, ?string $directory = null): string
+    {
+        $base = Str::slug(pathinfo($originalName, PATHINFO_FILENAME)) ?: Str::random(40);
+        $suffix = filled($extension) ? '.'.strtolower($extension) : '';
+        $prefix = filled($directory) ? rtrim($directory, '/').'/' : '';
+
+        $name = $base.$suffix;
+
+        for ($i = 2; $disk->exists($prefix.$name); $i++) {
+            $name = "{$base}-{$i}{$suffix}";
+        }
+
+        return $name;
     }
 }
