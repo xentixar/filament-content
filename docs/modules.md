@@ -110,6 +110,10 @@ FILAMENT_CONTENT_API_WRITE=true
 
 Write endpoints require authentication (`auth` middleware by default).
 
+## MCP
+
+Set `FILAMENT_CONTENT_MCP=true` to enable the optional authenticated MCP server. It exposes editorial tools for entries, categories, tags, authors, and enabled moderation collections. See [MCP setup](mcp.md) for dependencies, access grants, and client connections.
+
 ## Localization
 
 ```env

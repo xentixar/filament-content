@@ -27,5 +27,5 @@
 @endif
 
 <script type="application/ld+json">
-    {!! json_encode($post->structuredData(), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
+        {!! \Illuminate\Support\Js::encode($post->structuredData(), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
 </script>

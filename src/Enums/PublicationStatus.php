@@ -46,7 +46,7 @@ enum PublicationStatus: string implements HasColor, HasIcon, HasLabel
             self::PendingReview => 'heroicon-o-clock',
             self::Scheduled => 'heroicon-o-calendar',
             self::Published => 'heroicon-o-check-circle',
-            self::Archived => 'heroicon-o-archive',
+            self::Archived => 'heroicon-o-archive-box',
             self::Private => 'heroicon-o-lock',
         };
     }

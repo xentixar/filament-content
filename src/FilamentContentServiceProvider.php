@@ -7,9 +7,13 @@ use Filament\Support\Facades\FilamentAsset;
 use Spatie\LaravelPackageTools\Package;
 use Spatie\LaravelPackageTools\PackageServiceProvider;
 use Xentixar\FilamentContent\Blocks\BlockRegistry;
+use Xentixar\FilamentContent\Commands\CreateMcpToken;
 use Xentixar\FilamentContent\Commands\InstallCommand;
+use Xentixar\FilamentContent\Commands\ListMcpTokens;
+use Xentixar\FilamentContent\Commands\RevokeMcpToken;
 use Xentixar\FilamentContent\ContentTypes\ContentTypeRegistry;
 use Xentixar\FilamentContent\Localization\LocaleManager;
+use Xentixar\FilamentContent\Mcp\TokenManager;
 use Xentixar\FilamentContent\Modules\ModuleManager;
 use Xentixar\FilamentContent\Search\SearchManager;
 use Xentixar\FilamentContent\Taxonomies\TaxonomyRegistry;
@@ -53,6 +57,10 @@ class FilamentContentServiceProvider extends PackageServiceProvider
         $this->registerMigrationPublishPaths();
 
         $this->app->make(ModuleManager::class)->bootEnabledModules();
+
+        if ($this->app->runningInConsole() && TokenManager::enabled('cli')) {
+            $this->commands([CreateMcpToken::class, ListMcpTokens::class, RevokeMcpToken::class]);
+        }
     }
 
     // ponytail: explicit list instead of glob+sort — order satisfies foreign key dependencies.

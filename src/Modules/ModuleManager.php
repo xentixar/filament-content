@@ -16,6 +16,7 @@ class ModuleManager
         'search' => Modules\SearchModule::class,
         'media' => Modules\MediaModule::class,
         'api' => Modules\ApiModule::class,
+        'mcp' => Modules\McpModule::class,
         'localization' => Modules\LocalizationModule::class,
         'comments' => Modules\CommentsModule::class,
         'analytics' => Modules\AnalyticsModule::class,

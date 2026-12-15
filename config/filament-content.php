@@ -27,6 +27,7 @@ return [
         'search' => env('FILAMENT_CONTENT_SEARCH', false),
         'media' => env('FILAMENT_CONTENT_MEDIA', false),
         'api' => env('FILAMENT_CONTENT_API', false),
+        'mcp' => env('FILAMENT_CONTENT_MCP', false),
         'localization' => env('FILAMENT_CONTENT_LOCALIZATION', false),
         'comments' => env('FILAMENT_CONTENT_COMMENTS', false),
         'analytics' => env('FILAMENT_CONTENT_ANALYTICS', false),
@@ -141,6 +142,22 @@ return [
         'middleware' => ['api'],
         'write' => env('FILAMENT_CONTENT_API_WRITE', false),
         'write_middleware' => ['auth'],
+    ],
+
+    'mcp' => [
+        'path' => env('FILAMENT_CONTENT_MCP_PATH', 'mcp/content'),
+        'guard' => env('FILAMENT_CONTENT_MCP_GUARD'),
+        'middleware' => ['throttle:60,1'],
+        'write' => env('FILAMENT_CONTENT_MCP_WRITE', false),
+        'oauth' => env('FILAMENT_CONTENT_MCP_OAUTH', false),
+        'authorization_server' => env('FILAMENT_CONTENT_MCP_AUTHORIZATION_SERVER'),
+        'oauth_registration' => env('FILAMENT_CONTENT_MCP_OAUTH_REGISTRATION', false),
+        'tokens' => [
+            'dashboard' => env('FILAMENT_CONTENT_MCP_TOKEN_DASHBOARD', false),
+            'cli' => env('FILAMENT_CONTENT_MCP_TOKEN_CLI', false),
+            'default_expiration' => env('FILAMENT_CONTENT_MCP_TOKEN_EXPIRATION', '1m'),
+            'allowed_expirations' => ['1m', '3m', '12m', 'never'],
+        ],
     ],
 
     /*

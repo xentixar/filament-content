@@ -61,6 +61,8 @@
         }
     },
     "suggest": {
+        "laravel/mcp": "^1.4 is required for the optional MCP server (Laravel 12.41.1 or later).",
+        "laravel/sanctum": "^4.0 enables MCP bearer-token management in Filament and Artisan.",
         "laravel/scout": "Required for the scout, meilisearch, and algolia search drivers."
     },
     "config": {
