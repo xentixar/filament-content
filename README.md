@@ -60,6 +60,7 @@ Full user documentation lives in the [`docs/`](docs/) directory:
 | [Frontend & themes](docs/frontend-and-themes.md) | Public routes, theme publishing, and customization |
 | [Modules](docs/modules.md) | Optional features: search, API, comments, newsletter, and more |
 | [API](docs/api.md) | Headless content API |
+| [MCP](docs/mcp.md) | Manage content from Codex, Claude, and other MCP clients |
 | [Customization](docs/customization.md) | Custom content types, taxonomies, blocks, and themes |
 
 ## Default modules
@@ -73,6 +74,7 @@ Full user documentation lives in the [`docs/`](docs/) directory:
 | `search` | off | Site search (database driver by default) |
 | `media` | off | Featured image uploads |
 | `api` | off | REST API for headless use |
+| `mcp` | off | Authenticated MCP server for editorial tools |
 | `localization` | off | Multilingual content |
 | `comments` | off | Visitor comments with moderation |
 | `newsletter` | off | Email subscription form and subscriber management |

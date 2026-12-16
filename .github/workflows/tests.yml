@@ -50,7 +50,9 @@ jobs:
         run: composer update --prefer-dist --no-interaction --no-progress
 
       - name: Run PHPStan
-        run: vendor/bin/phpstan analyse --configuration=phpstan.neon.dist --memory-limit=512M
+        run: |
+          composer require --dev "laravel/mcp:^1.4" "laravel/sanctum:^4.0" --prefer-dist --no-interaction --no-progress
+          vendor/bin/phpstan analyse --configuration=phpstan.neon.dist --memory-limit=512M
 
   phpunit:
     name: PHPUnit (PHP ${{ matrix.php }}, Laravel ${{ matrix.laravel }}, Filament ${{ matrix.filament }})
@@ -102,10 +104,15 @@ jobs:
             "filament/filament:${{ matrix.filament }}" \
             "orchestra/testbench:${{ matrix.testbench }}" \
             "laravel/framework:${{ matrix.laravel }}" \
+            laravel/scout \
             --with-all-dependencies \
             --prefer-dist \
             --no-interaction \
             --no-progress
+
+      - name: Install optional MCP test dependencies
+        if: matrix.laravel != '11.*'
+        run: composer require --dev "laravel/mcp:^1.4" "laravel/sanctum:^4.0" --prefer-dist --no-interaction --no-progress
 
       - name: Run tests
         run: vendor/bin/phpunit

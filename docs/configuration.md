@@ -21,6 +21,7 @@ Enable or disable optional features under the `modules` key:
     'search' => env('FILAMENT_CONTENT_SEARCH', false),
     'media' => env('FILAMENT_CONTENT_MEDIA', false),
     'api' => env('FILAMENT_CONTENT_API', false),
+    'mcp' => env('FILAMENT_CONTENT_MCP', false),
     'localization' => env('FILAMENT_CONTENT_LOCALIZATION', false),
     'comments' => env('FILAMENT_CONTENT_COMMENTS', false),
     'analytics' => env('FILAMENT_CONTENT_ANALYTICS', false),
@@ -112,6 +113,10 @@ When enabled, a sitemap is served at the configured path (default: `/sitemap.xml
 | `write_middleware` | - | `auth` | Middleware for write endpoints |
 
 See [API](api.md) for endpoint details.
+
+## MCP
+
+The MCP module has its own endpoint, authorization gates, and write setting. See [MCP setup](mcp.md) for configuration and authentication options.
 
 ## Search
 

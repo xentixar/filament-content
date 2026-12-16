@@ -14,7 +14,8 @@ User-focused guides for installing, configuring, and using Filament Content in y
 5. [Frontend & themes](frontend-and-themes.md) - public blog pages, routes, and theme customization
 6. [Modules](modules.md) - optional features you can turn on or off
 7. [API](api.md) - consume content from a separate frontend or mobile app
+8. [MCP](mcp.md) - connect Codex, Claude, ChatGPT, and other MCP clients to your editorial tools
 
 ## Going further
 
-8. [Customization](customization.md) - custom content types, taxonomies, blocks, and themes in your app
+9. [Customization](customization.md) - custom content types, taxonomies, blocks, and themes in your app

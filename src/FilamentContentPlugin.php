@@ -6,9 +6,11 @@ use Filament\Contracts\Plugin;
 use Filament\Panel;
 use Xentixar\FilamentContent\Facades\FilamentContent;
 use Xentixar\FilamentContent\Filament\AdminPanel;
+use Xentixar\FilamentContent\Filament\Pages\McpTokens;
 use Xentixar\FilamentContent\Filament\Resources\Authors\AuthorResource;
 use Xentixar\FilamentContent\Filament\Resources\Comments\CommentResource;
 use Xentixar\FilamentContent\Filament\Resources\NewsletterSubscribers\NewsletterSubscriberResource;
+use Xentixar\FilamentContent\Mcp\TokenManager;
 
 class FilamentContentPlugin implements Plugin
 {
@@ -51,6 +53,10 @@ class FilamentContentPlugin implements Plugin
         }
 
         $panel->resources($resources);
+
+        if (TokenManager::enabled('dashboard')) {
+            $panel->pages([McpTokens::class]);
+        }
     }
 
     public function boot(Panel $panel): void
