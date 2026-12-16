@@ -7,7 +7,10 @@ use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
+use Laravel\Sanctum\PersonalAccessToken;
+use Laravel\Sanctum\TransientToken;
 use Symfony\Component\HttpFoundation\Response;
+use Xentixar\FilamentContent\Mcp\TokenManager;
 
 class AuthenticateMcp
 {
@@ -31,9 +34,16 @@ class AuthenticateMcp
 
     private function isTokenUser(?Authenticatable $user): bool
     {
-        return $user !== null && (
-            ! method_exists($user, 'currentAccessToken')
-            || ! is_a($user->currentAccessToken() ?? '', 'Laravel\\Sanctum\\TransientToken')
-        );
+        if ($user === null) {
+            return false;
+        }
+
+        $token = method_exists($user, 'currentAccessToken') ? $user->currentAccessToken() : null;
+
+        return match (true) {
+            $token instanceof TransientToken => false,
+            $token instanceof PersonalAccessToken => in_array(TokenManager::READ, $token->abilities ?? [], true),
+            default => true,
+        };
     }
 }

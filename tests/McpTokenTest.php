@@ -99,7 +99,11 @@ class McpTokenTest extends TestCase
         $manager = app(TokenManager::class);
         $reader = $manager->issue((string) $owner->getKey(), 'Reader', '3m', write: false);
         $writer = $manager->issue((string) $owner->getKey(), 'Writer', '3m', write: true);
+        $wildcardReader = $owner->createToken('MCP read and wildcard', [TokenManager::READ, '*']);
 
+        $this->callTool($unrelated->plainTextToken, 'describe_content')->assertUnauthorized();
+        $this->callTool($wildcardReader->plainTextToken, 'save_author', ['name' => 'Wildcard'])
+            ->assertJsonPath('result.isError', true);
         $this->callTool($reader->plainTextToken, 'describe_content')
             ->assertJsonPath('result.structuredContent.collections.0.writable', false);
         $this->callTool($reader->plainTextToken, 'save_author', ['name' => 'Read only'])

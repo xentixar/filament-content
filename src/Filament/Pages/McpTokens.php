@@ -58,7 +58,7 @@ class McpTokens extends Page implements HasTable
                     ->state(fn (PersonalAccessToken $record): string => $tokens->ownerLabel($record->tokenable)
                         ?? ($record->tokenable === null ? 'Deleted user' : 'Unnamed user')),
                 TextColumn::make('access')
-                    ->state(fn (PersonalAccessToken $record): string => $record->can(TokenManager::WRITE) ? 'Read and write' : 'Read'),
+                    ->state(fn (PersonalAccessToken $record): string => TokenManager::canWrite($record) ? 'Read and write' : 'Read'),
                 TextColumn::make('effective_expiration')
                     ->label('Expires')
                     ->state(fn (PersonalAccessToken $record): string => $tokens->effectiveExpiration($record)?->toDayDateTimeString() ?? 'Never'),

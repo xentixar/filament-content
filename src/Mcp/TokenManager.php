@@ -46,8 +46,12 @@ class TokenManager
         $token = $user->currentAccessToken();
 
         return ! $token instanceof PersonalAccessToken
-            || ! in_array(self::READ, $token->abilities ?? [], true)
-            || $token->can(self::WRITE);
+            || self::canWrite($token);
+    }
+
+    public static function canWrite(PersonalAccessToken $token): bool
+    {
+        return in_array(self::WRITE, $token->abilities ?? [], true);
     }
 
     /** @return array<string, string> */

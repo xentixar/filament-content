@@ -11,6 +11,7 @@ use Illuminate\Testing\TestResponse;
 use Laravel\Mcp\Facades\Mcp;
 use Laravel\Mcp\Server\McpServiceProvider;
 use Livewire\LivewireServiceProvider;
+use LogicException;
 use Xentixar\FilamentContent\Enums\NewsletterStatus;
 use Xentixar\FilamentContent\Models\ContentEntry;
 use Xentixar\FilamentContent\Models\NewsletterSubscriber;
@@ -99,7 +100,7 @@ class McpTest extends TestCase
         $this->assertDatabaseCount('content_entries', 0);
     }
 
-    public function test_external_oauth_advertises_the_configured_issuer(): void
+    public function test_external_oauth_advertises_the_configured_issuer_and_uses_the_guard(): void
     {
         config([
             'filament-content.mcp.oauth' => true,
@@ -108,15 +109,45 @@ class McpTest extends TestCase
         ]);
         app(McpModule::class)->boot();
 
-        $this->postJson('/mcp/external', ['jsonrpc' => '2.0', 'id' => 1, 'method' => 'tools/list'], [
-            'Accept' => 'application/json, text/event-stream',
-        ])->assertUnauthorized()->assertHeader('WWW-Authenticate',
-            'Bearer resource_metadata="http://localhost/.well-known/oauth-protected-resource/mcp/external"');
+        $challenge = 'Bearer resource_metadata="http://localhost/.well-known/oauth-protected-resource/mcp/external"';
+        $this->rpc('tools/list', token: null, path: '/mcp/external')
+            ->assertUnauthorized()->assertHeader('WWW-Authenticate', $challenge);
+        $this->rpc('tools/list', token: 'invalid', path: '/mcp/external')
+            ->assertUnauthorized()->assertHeader('WWW-Authenticate', $challenge);
 
         $this->getJson('/.well-known/oauth-protected-resource/mcp/external')->assertOk()
             ->assertJsonPath('resource', 'http://localhost/mcp/external')
             ->assertJsonPath('authorization_servers.0', 'https://identity.example')
             ->assertJsonPath('scopes_supported.0', 'mcp:use');
+
+        $this->rpc('tools/list', path: '/mcp/external')->assertOk()
+            ->assertJsonPath('result.tools.0._meta.securitySchemes.0.scopes.0', 'mcp:use');
+        $this->rpc('tools/call', ['name' => 'describe_content'], path: '/mcp/external')->assertOk()
+            ->assertJsonPath('result.structuredContent.collections.0.collection', 'authors');
+    }
+
+    public function test_oauth_requires_an_external_issuer(): void
+    {
+        config(['filament-content.mcp.oauth' => true]);
+
+        $this->expectException(LogicException::class);
+        $this->expectExceptionMessage('MCP OAuth requires an external authorization server URL.');
+
+        app(McpModule::class)->boot();
+    }
+
+    public function test_oauth_requires_a_validating_guard(): void
+    {
+        config([
+            'filament-content.mcp.oauth' => true,
+            'filament-content.mcp.authorization_server' => 'https://identity.example',
+            'filament-content.mcp.guard' => null,
+        ]);
+
+        $this->expectException(LogicException::class);
+        $this->expectExceptionMessage('External MCP OAuth requires a guard that validates resource-bound access tokens.');
+
+        app(McpModule::class)->boot();
     }
 
     public function test_editor_can_create_and_patch_linked_content_with_a_revision(): void
@@ -326,7 +357,7 @@ class McpTest extends TestCase
         return $this->rpc('tools/call', ['name' => $tool, 'arguments' => (object) $arguments], $token);
     }
 
-    private function rpc(string $method, array $params = [], ?string $token = 'editor'): TestResponse
+    private function rpc(string $method, array $params = [], ?string $token = 'editor', string $path = '/mcp/content'): TestResponse
     {
         Auth::forgetGuards();
 
@@ -336,7 +367,7 @@ class McpTest extends TestCase
             $headers['Authorization'] = 'Bearer '.$token;
         }
 
-        return $this->postJson('/mcp/content', [
+        return $this->postJson($path, [
             'jsonrpc' => '2.0', 'id' => 1, 'method' => $method, 'params' => (object) $params,
         ], $headers);
     }

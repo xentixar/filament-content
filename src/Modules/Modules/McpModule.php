@@ -25,33 +25,24 @@ class McpModule extends BaseModule
         }
 
         $oauth = config('filament-content.mcp.oauth', false);
-        $external = $oauth && filled(config('filament-content.mcp.authorization_server'));
         $path = trim(config('filament-content.mcp.path', 'mcp/content'), '/');
         $guard = config('filament-content.mcp.guard');
 
-        if ($external && blank($guard)) {
+        if ($oauth && blank(config('filament-content.mcp.authorization_server'))) {
+            throw new LogicException('MCP OAuth requires an external authorization server URL.');
+        }
+
+        if ($oauth && blank($guard)) {
             throw new LogicException('External MCP OAuth requires a guard that validates resource-bound access tokens.');
         }
 
-        $guard = $guard ?: ($oauth ? 'api' : 'sanctum');
-        $middleware = [AuthenticateMcp::class.':'.$guard];
-
-        if ($oauth && ! $external) {
-            $scopeMiddleware = 'Laravel\\Passport\\Http\\Middleware\\CheckToken';
-
-            if (! class_exists($scopeMiddleware)) {
-                throw new LogicException('Filament Content MCP OAuth requires Laravel Passport 13.');
-            }
-
-            Mcp::oauthRoutes(registration: (bool) config('filament-content.mcp.oauth_registration', false));
-            $middleware[] = $scopeMiddleware.':mcp:use';
-        }
+        $guard = $guard ?: 'sanctum';
 
         $route = Mcp::web($path, ContentServer::class)
-            ->middleware([...$middleware, ...config('filament-content.mcp.middleware', ['throttle:60,1'])])
+            ->middleware([AuthenticateMcp::class.':'.$guard, ...config('filament-content.mcp.middleware', ['throttle:60,1'])])
             ->name('filament-content.mcp');
 
-        if ($external) {
+        if ($oauth) {
             Route::get('/.well-known/oauth-protected-resource/'.$path, ProtectedResourceMetadata::class)
                 ->name('filament-content.mcp.metadata');
 

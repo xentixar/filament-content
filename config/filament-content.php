@@ -151,7 +151,6 @@ return [
         'write' => env('FILAMENT_CONTENT_MCP_WRITE', false),
         'oauth' => env('FILAMENT_CONTENT_MCP_OAUTH', false),
         'authorization_server' => env('FILAMENT_CONTENT_MCP_AUTHORIZATION_SERVER'),
-        'oauth_registration' => env('FILAMENT_CONTENT_MCP_OAUTH_REGISTRATION', false),
         'tokens' => [
             'dashboard' => env('FILAMENT_CONTENT_MCP_TOKEN_DASHBOARD', false),
             'cli' => env('FILAMENT_CONTENT_MCP_TOKEN_CLI', false),

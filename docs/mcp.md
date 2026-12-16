@@ -42,7 +42,7 @@ Enable `FILAMENT_CONTENT_MCP_WRITE=true` when you want the write tools registere
 
 ## Connect with a bearer token
 
-Use the default `sanctum` guard with [Laravel Sanctum](https://laravel.com/docs/13.x/sanctum), or set `FILAMENT_CONTENT_MCP_GUARD` to your application's bearer-token guard. With Sanctum, add `HasApiTokens` to the authenticatable user and issue a personal access token belonging to a user with the intended editorial grants. Use your application's token abilities in the gates if different tokens for the same user need different access. Keep the token in a secret store and revoke it from the application when access ends.
+Use the default `sanctum` guard with [Laravel Sanctum](https://laravel.com/docs/13.x/sanctum), or set `FILAMENT_CONTENT_MCP_GUARD` to your application's bearer-token guard. With Sanctum, add `HasApiTokens` to the authenticatable user and issue a personal access token with `filament-content:read`. Add `filament-content:write` for write access. Both abilities must be granted explicitly for a write. The token owner's collection gates still apply. Reissue any existing wildcard-only tokens with explicit MCP abilities. Keep the token in a secret store and revoke it when access ends.
 
 ### Manage MCP bearer tokens
 
@@ -111,7 +111,7 @@ Other MCP clients can use the same Streamable HTTP URL with an authorization bea
 
 In ChatGPT web, go to **Plugins → Add custom MCP server**. Enter the HTTPS URL, select **OAuth**, enter the credentials for a pre-registered client or select a registration method your issuer supports, then create and install the plugin. Copy the exact callback URI displayed on its management page into your issuer's allowlist. The installed plugin can provide MCP tools in the ChatGPT and Codex surfaces supported by your workspace. OpenAI also documents Secure MCP Tunnel for private deployments. [Add a custom MCP server](https://developers.openai.com/api/docs/guides/custom-mcp-server) · [OAuth requirements](https://developers.openai.com/plugins/build/auth)
 
-For an OpenAI-hosted connector, use an existing OAuth provider that supports authorization code with PKCE and resource-bound access tokens. Set the issuer and your application's validating bearer guard.
+Use an external OAuth provider that supports authorization code with PKCE and resource-bound access tokens. Set both the issuer and your application's validating bearer guard when enabling OAuth.
 
 ```dotenv
 FILAMENT_CONTENT_MCP_OAUTH=true
@@ -120,12 +120,6 @@ FILAMENT_CONTENT_MCP_GUARD=mcp-oauth
 ```
 
 Filament Content publishes the protected-resource metadata and advertises the `mcp:use` scope on its tools. At the issuer, register the full MCP URL, such as `https://cms.example.com/mcp/content`, as the OAuth resource and define `mcp:use`. Configure your guard to verify the token's signature or introspect it, check issuer, expiry, audience for that exact MCP URL, and the required scope. The guard must map the token's verified subject to the appropriate local user, and return no user for invalid tokens. The application gates then determine which content the user can access. [OpenAI's OAuth provider and token validation guidance](https://developers.openai.com/plugins/build/auth)
-
-### First-party Passport OAuth
-
-Set `FILAMENT_CONTENT_MCP_OAUTH=true` and leave `FILAMENT_CONTENT_MCP_AUTHORIZATION_SERVER` unset to use Laravel Passport 13 on the same application. The default guard is `api` in this mode. Set it up with Passport's driver, keys, migrations and `OAuthenticatable` user model. Configure a web login and consent screen, and follow Laravel MCP's authorization view setup. The module registers discovery routes and enforces `mcp:use`.
-
-Pre-register clients with their exact callback URI using Passport's authorization-code client setup. For clients that need automatic registration, opt in with `FILAMENT_CONTENT_MCP_OAUTH_REGISTRATION=true`. Use Passport for clients that accept its standard tokens. Use the external OAuth mode above when resource-bound audiences are required. [Laravel MCP OAuth setup](https://laravel.com/docs/12.x/mcp#oauth-21) · [Passport installation and PKCE](https://laravel.com/docs/13.x/passport)
 
 ## Tool reference
 

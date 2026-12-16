@@ -111,7 +111,7 @@ jobs:
 
       - name: Install optional MCP test dependencies
         if: matrix.laravel != '11.*'
-        run: composer require --dev "laravel/mcp:^1.4" "laravel/passport:^13.0" "laravel/sanctum:^4.0" --prefer-dist --no-interaction --no-progress
+        run: composer require --dev "laravel/mcp:^1.4" "laravel/sanctum:^4.0" --prefer-dist --no-interaction --no-progress
 
       - name: Run tests
         run: vendor/bin/phpunit
