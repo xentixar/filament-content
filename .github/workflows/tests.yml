@@ -104,6 +104,7 @@ jobs:
             "filament/filament:${{ matrix.filament }}" \
             "orchestra/testbench:${{ matrix.testbench }}" \
             "laravel/framework:${{ matrix.laravel }}" \
+            laravel/scout \
             --with-all-dependencies \
             --prefer-dist \
             --no-interaction \

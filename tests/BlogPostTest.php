@@ -9,6 +9,8 @@ use Xentixar\FilamentContent\Models\ContentEntry;
 
 class BlogPostTest extends TestCase
 {
+    protected $enablesPackageDiscoveries = true;
+
     public function test_blog_post_is_registered_by_default(): void
     {
         $registry = app(ContentTypeRegistry::class);
